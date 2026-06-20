@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Multi Agent Live Assist
 
 Self-contained Live Assist backend and compatibility UI.
@@ -22,3 +23,6 @@ PYTHONPATH=. pytest -q tests
 ```
 
 Full advanced RAG runtime requires the heavier packages in `requirements.txt`.
+=======
+# Multi_agent-main
+>>>>>>> a3eee3188b1dde4355156ee2432ecada9054f3f6
