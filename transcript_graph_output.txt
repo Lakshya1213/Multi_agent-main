@@ -1,0 +1,1028 @@
+==========================================================================================
+TURN 1
+Speaker: advisor
+Route: stage_node
+Text: Hello.
+
+Stage
+  Previous: None
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: introduced_self, introduced_company, stated_purpose, sebi_disclosure, no_return_promise
+  Next best question: Can you introduce yourself to the client?
+  Suggested question: Can you introduce yourself to the client?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 2
+Speaker: customer
+Route: rag_node
+Text: Hello.
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: introduced_self, introduced_company, stated_purpose, sebi_disclosure, no_return_promise
+  Next best question: Can you mention that you are calling from Finideas?
+  Suggested question: Can you mention that you are calling from Finideas?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 3
+Speaker: advisor
+Route: stage_node
+Text: Hello.
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: introduced_self, introduced_company, stated_purpose, sebi_disclosure, no_return_promise
+  Next best question: Can you explain the purpose of this call?
+  Suggested question: Can you explain the purpose of this call?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 4
+Speaker: customer
+Route: rag_node
+Text: Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir.
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 60.0%
+  Covered: introduced_self, introduced_company, stated_purpose
+  Missing: sebi_disclosure, no_return_promise
+  Next best question: Can you mention that Finideas is SEBI registered?
+  Suggested question: Can you mention that Finideas is SEBI registered?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 5
+Speaker: advisor
+Route: stage_node
+Text: Hi, Joise.
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 60.0%
+  Covered: introduced_self, introduced_company, stated_purpose
+  Missing: sebi_disclosure, no_return_promise
+  Next best question: Can you clarify that returns are not guaranteed?
+  Suggested question: Can you clarify that returns are not guaranteed?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 6
+Speaker: customer
+Route: rag_node
+Text: Yeah, uh, sir, you're interested in our fin raster strategy where we provide the hedging solutions to the...
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 60.0%
+  Covered: introduced_self, introduced_company, stated_purpose
+  Missing: sebi_disclosure, no_return_promise
+  Next best question: Can you mention that Finideas is SEBI registered?
+  Suggested question: Can you mention that Finideas is SEBI registered?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Process to find qualified Customer for Index Long Term Strategy: Please note that many times investors may ask you to suggest products where they can invest their money. In such cases, you can request them to first complete their KYC. Secondly, our target investors should have a minimum portfolio or funds of at least Rs. 10 Lakhs. If an investor does not meet this minimum requirement, we should clearly inform them that we cannot proceed further. If a client has a portfolio worth Rs. 10 Lakhs but no additional funds, we can still proceed with them after completing their KYC. However, if the combined value of their portfolio and funds is less than Rs. 10 Lakhs, we should advise them not to go...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "Yeah, uh, sir, you're interested in our fin raster strategy where we provide the hedging solutions to the...", "chunks": 2, "retrieve_duration_ms": 117.27650000102585, "total_duration_ms": 117.27650000102585}
+  Top chunks:
+    1. Process to find qualified Customer for Index Long Term Strategy: Please note that many times investors may ask you to suggest products where they can invest their money. In such cases, you can request them to first complete their KYC. Secondly, our t
+    2. About Finideas? Finideas Investment Advisor Pvt Ltd is known as Finideas. Finideas is a SEBI-approved investment adviser and Alternative Investment Fund based in Surat, Gujarat, India. We specialize in providing comprehensive financial planning and i
+
+==========================================================================================
+TURN 7
+Speaker: advisor
+Route: stage_node
+Text: Hello.
+
+Stage
+  Previous: Introduction
+  Active: Introduction
+  Changed: False
+  Completed: False
+  Checklist completion: 60.0%
+  Covered: introduced_self, introduced_company, stated_purpose
+  Missing: sebi_disclosure, no_return_promise
+  Next best question: Can you clarify that returns are not guaranteed?
+  Suggested question: Can you clarify that returns are not guaranteed?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 8
+Speaker: customer
+Route: rag_node
+Text: existing mutual funds and equity portfolios. Will this be a good time to discuss about that?
+
+Stage
+  Previous: Introduction
+  Active: Awareness
+  Changed: True
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: NIFTY explained?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.", "objective": "Clarify investment concepts before product discussion", "covered_items_summary": "No checklist items covered yet.", "focus_items": ["nifty", "nifty_etf", "debt"], "next_question": "Can you cover this checklist topic: NIFTY explained?", "reason": "Stage changed from Introduction to Awareness", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Question: Is it true that the Index Long Term Strategy will not be beneficial in a stable market? Answer: Yes, that's correct. We implement hedging in the Index Long Term Strategy, which involves paying a premium. In a stable market, hedging may not be effective, resulting in a small loss of the premium amount. Question: I am doing trades other than ILTS in my account. Will you include them in the taxation report? Answer: We include in the taxation report only the trades we advise for ILTS. Question: I have a mutual fund portfolio of about ₹8 lakhs in NIMF and ₹9 lakhs in SBI MF. Can I give this as collateral? Answer: Ideally these mutual funds can be put as collateral. But still need to...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "existing mutual funds and equity portfolios. Will this be a good time to discuss about that?", "chunks": 2, "retrieve_duration_ms": 1.291799999307841, "total_duration_ms": 1.291799999307841}
+  Top chunks:
+    1. Question: Is it true that the Index Long Term Strategy will not be beneficial in a stable market? Answer: Yes, that's correct. We implement hedging in the Index Long Term Strategy, which involves paying a premium. In a stable market, hedging may not 
+    2. No. Your portfolio remains in your existing demat or mutual fund account. FinRakshak only provides hedging advisory to protect the portfolio — there is no need to move or transfer any holdings. How will I receive the hedging advisory? Hedging advisor
+
+==========================================================================================
+TURN 9
+Speaker: advisor
+Route: stage_node
+Text: Good.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: NIFTY ETF explained?
+  Suggested question: Can you cover this checklist topic: NIFTY ETF explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 10
+Speaker: advisor
+Route: stage_node
+Text: Yes.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Debt instruments explained?
+  Suggested question: Can you cover this checklist topic: Debt instruments explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 11
+Speaker: customer
+Route: rag_node
+Text: Right. Did you get a chance to watch any of our webinar videos where we explained the products and
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Downside protection explained?
+  Suggested question: Can you cover this checklist topic: Downside protection explained?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 12
+Speaker: advisor
+Route: stage_node
+Text: No, actually I saw some YouTube videos.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Hedging explained?
+  Suggested question: Can you cover this checklist topic: Hedging explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 13
+Speaker: customer
+Route: rag_node
+Text: Function.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Futures explained?
+  Suggested question: Can you cover this checklist topic: Futures explained?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 14
+Speaker: advisor
+Route: stage_node
+Text: Uh, so I just want to know what is the minimum.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Synthetic futures explained?
+  Suggested question: Can you cover this checklist topic: Synthetic futures explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 15
+Speaker: customer
+Route: rag_node
+Text: Right
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Risk reward explained?
+  Suggested question: Can you cover this checklist topic: Risk reward explained?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 16
+Speaker: advisor
+Route: stage_node
+Text: amount needed for investment.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 0.0%
+  Covered: None
+  Missing: nifty, nifty_etf, debt, downside_protection, hedging, futures, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Market fluctuations explained?
+  Suggested question: Can you cover this checklist topic: Market fluctuations explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 17
+Speaker: customer
+Route: rag_node
+Text: Okay so we run two kinds of model here uh the first one is our advisory model where we create new portfolio using Nifty ETF and Nifty future and hedge it with December put options of the Nifty.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Interest arbitrage explained?
+  Suggested question: Can you cover this checklist topic: Interest arbitrage explained?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in India, based on GDP and inflation rates of around 6–7% each, can be expected to yield approximately 13–14% annually. Second, protection through put options safeguards the portfolio during market declines, such as the Bank Nifty dropping 600 points in 2 minutes or Nifty falling 4500 points during COVID-19; over the long run, the cost of these options is generally recovered, ensuring drawdowns remain minimal—historically no more than 4–5% compared to...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "Okay so we run two kinds of model here uh the first one is our advisory model where we create new portfolio using Nifty ETF and Nifty future and hedge it with December put options of the Nifty.", "chunks": 2, "retrieve_duration_ms": 3.9520999998785555, "total_duration_ms": 3.9520999998785555}
+  Top chunks:
+    1. Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in Ind
+    2. Your point is valid, and this is a common area of confusion that usually arises when we approach the December expiry each year. To understand the advisory, let us revisit the strategy we are following: 1. We are invested in Nifty for the long term, a
+
+==========================================================================================
+TURN 18
+Speaker: advisor
+Route: stage_node
+Text: And.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: SIP explained?
+  Suggested question: Can you cover this checklist topic: SIP explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 19
+Speaker: customer
+Route: rag_node
+Text: And in that minimum investment is one lot of Nifty that comes around 16 lakh rupees at present.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: SWP explained?
+  Suggested question: Can you cover this checklist topic: SWP explained?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: About ILTS: Finideas is having a Long Term Wealth Creation Solution. The logical period of Investment for Index Long Term Strategy is around 5 to 10 years. But there is no lock in period. So if an investor wants to exit before 5 years, he can easily do so. We don’t charge any exit load or penalty in ILTS. Please also note that Index Long Term Strategy and ILTS are the same product. ILTS is the short name of Index Long Term Strategy. This is an advisory product. So the investment happens in customers' own trading account, Finideas provides the advice for the trades. The ILTS has different kinds of Plans. The plan names are Relax, Basic, Comfort, Power Booster, Marathon and Dynamic Plan. The...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "And in that minimum investment is one lot of Nifty that comes around 16 lakh rupees at present.", "chunks": 2, "retrieve_duration_ms": 3.5637000000861008, "total_duration_ms": 3.5637000000861008}
+  Top chunks:
+    1. About ILTS: Finideas is having a Long Term Wealth Creation Solution. The logical period of Investment for Index Long Term Strategy is around 5 to 10 years. But there is no lock in period. So if an investor wants to exit before 5 years, he can easily 
+    2. Please note that this indicative cost may change from time to time, so kindly consult your advisor before making any investment decisions." Minimum Investment Required in Comfort Plan of ILTS: The minimum investment for one lot of Comfort Plan in ILT
+
+==========================================================================================
+TURN 20
+Speaker: advisor
+Route: stage_node
+Text: Hmm.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Downside risk disclosed?
+  Suggested question: Can you cover this checklist topic: Downside risk disclosed?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 21
+Speaker: customer
+Route: rag_node
+Text: 16 lakh ₹16 lakh.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Market fluctuation disclosed?
+  Suggested question: Can you cover this checklist topic: Market fluctuation disclosed?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 22
+Speaker: advisor
+Route: stage_node
+Text: Okay.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Hedging explained as protection, not guarantee?
+  Suggested question: Can you cover this checklist topic: Hedging explained as protection, not guarantee?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 23
+Speaker: customer
+Route: rag_node
+Text: We do provide multiple payment options in that. I mean out of 1 lakh uh out of 15 lakh, 10 percent of it, that is 1 lakh 60 thousand are going to be used for the futures and options for the entire year. That means using only 1 lakh 60 thousand.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Leverage risk explained?
+  Suggested question: Can you cover this checklist topic: Leverage risk explained?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much larger portfolio of around 10 times by investing just 10% and earning returns on the entire 10 times exposure. They reason that while we may miss out on 7% returns from debt, we could potentially earn more from the larger portfolio. The answer is that, theoretically, given the exchange margin, it is possible to create a portfolio 10 times larger. While this offers a significant advantage when the market rises, it also creates equal risk when the...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "We do provide multiple payment options in that. I mean out of 1 lakh uh out of 15 lakh, 10 percent of it, that is 1 lakh 60 thousand are going to be used for the futures and options for the entire year. That means using only 1 lakh 60 thousand.", "chunks": 2, "retrieve_duration_ms": 4.467000000659027, "total_duration_ms": 4.467000000659027}
+  Top chunks:
+    1. Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much lar
+    2. real-life situations, synthetic futures combined with puts provide more effective risk management and cost efficiency. Partial Investment in Debt Funds Sometimes people ask why we don’t invest the entire debt allocation at once. If you choose the Rel
+
+==========================================================================================
+TURN 24
+Speaker: advisor
+Route: stage_node
+Text: Hello.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 21.0%
+  Covered: nifty, nifty_etf, hedging, futures
+  Missing: debt, downside_protection, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: No guaranteed returns stated?
+  Suggested question: Can you cover this checklist topic: No guaranteed returns stated?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 25
+Speaker: customer
+Route: rag_node
+Text: We create the position equivalent to 16 lakh in the Nifty. Which is downside protected.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Suitability linked to risk profile?
+  Suggested question: Can you cover this checklist topic: Suitability linked to risk profile?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Synthetic Futures A synthetic position is a trading strategy where an investor creates an artificial position that mimics the characteristics of another position. In the context of futures, a synthetic futures position might involve combining options (call and put options) to replicate the payoff profile of a futures contract. This can be done to gain exposure to price movements in the underlying asset without directly trading the futures contract. For example, if an investor believes that the price of a stock will rise, they might create a synthetic long futures position by buying a call option (which benefits from upward price movements) and selling a put option (which benefits from...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "We create the position equivalent to 16 lakh in the Nifty. Which is downside protected.", "chunks": 2, "retrieve_duration_ms": 1.7637000000831904, "total_duration_ms": 1.7637000000831904}
+  Top chunks:
+    1. Synthetic Futures A synthetic position is a trading strategy where an investor creates an artificial position that mimics the characteristics of another position. In the context of futures, a synthetic futures position might involve combining options
+    2. an insurance premium. After that, what matters is the claim amount we receive when the market falls. In such a scenario, the Put Option guarantees us the intrinsic value below the strike price. ● This means that while the premium is a one-time expens
+
+==========================================================================================
+TURN 26
+Speaker: customer
+Route: rag_node
+Text: And to recover this cost, we park remaining funds in fixed income instruments ranging from 7.5 up to 14-15% as well.
+
+Stage
+  Previous: Awareness
+  Active: Cost
+  Changed: True
+  Completed: False
+  Checklist completion: 9.0%
+  Covered: cost_explained
+  Missing: annual_cost, advisory_cost, one_time_cost, sip_cost, net_cost, hedging_cost, forwarding_cost, brokerage_cost, tax_implication, cost_objection
+  Next best question: Can you explain the annual cost?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to explain advisory charges, brokerage, taxes, and any other costs clearly.", "objective": "Explain charges clearly", "covered_items_summary": "Covered: cost_explained", "focus_items": ["annual_cost", "advisory_cost", "one_time_cost"], "next_question": "Can you explain the annual cost?", "reason": "Stage changed from Awareness to Cost", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: So overall tax structure provides the opportunity to investors to claim the deduction in business income and here investors will have the combination of capital gain and business income. Comparison with Other investment assets ILTS Vs FD: Sometime investors ask for the comparison between ILTS and Fixed Deposit (FDs). We should explain that Index Long Term Strategy (ILTS) and Fixed Deposits are both investment options that cater to different financial goals and risk preferences. ILTS, with a safety rating of 96%, carries some market risk due to fluctuations but offers diversification across stocks in an index along with hedging through options, making it relatively safer compared to direct...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "And to recover this cost, we park remaining funds in fixed income instruments ranging from 7.5 up to 14-15% as well.", "chunks": 2, "retrieve_duration_ms": 2.314400000614114, "total_duration_ms": 2.314400000614114}
+  Top chunks:
+    1. So overall tax structure provides the opportunity to investors to claim the deduction in business income and here investors will have the combination of capital gain and business income. Comparison with Other investment assets ILTS Vs FD: Sometime in
+    2. revealed when markets fall. At that time, the puts generate a cash flow that can be used to buy more units of ETFs at lower levels or to park funds in debt and earn interest. This ultimately helps reduce the overall cost of the strategy and provides 
+
+==========================================================================================
+TURN 27
+Speaker: customer
+Route: rag_node
+Text: You get around 9 to 10% back from there, and the maximum risk that you carry in that case scenario is less than 2%.
+
+Stage
+  Previous: Cost
+  Active: Awareness
+  Changed: True
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: 5-10 year horizon explained?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.", "objective": "Clarify investment concepts before product discussion", "covered_items_summary": "Covered: nifty, nifty_etf, downside_protection, hedging, futures", "focus_items": ["debt", "synthetic_futures", "risk_reward"], "next_question": "Can you cover this checklist topic: 5-10 year horizon explained?", "reason": "Stage changed from Cost to Awareness", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much larger portfolio of around 10 times by investing just 10% and earning returns on the entire 10 times exposure. They reason that while we may miss out on 7% returns from debt, we could potentially earn more from the larger portfolio. The answer is that, theoretically, given the exchange margin, it is possible to create a portfolio 10 times larger. While this offers a significant advantage when the market rises, it also creates equal risk when the...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "You get around 9 to 10% back from there, and the maximum risk that you carry in that case scenario is less than 2%.", "chunks": 2, "retrieve_duration_ms": 4.48330000108399, "total_duration_ms": 4.48330000108399}
+  Top chunks:
+    1. Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much lar
+    2. Sometimes people ask if a new demat account is required to monitor ILTS positions. You can use your existing trading account for investing in ILTS. To make monitoring easier, your positions are tracked separately through the Finideas back office. Ent
+
+==========================================================================================
+TURN 28
+Speaker: advisor
+Route: stage_node
+Text: Hmm.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Debt instruments explained?
+  Suggested question: Can you cover this checklist topic: Debt instruments explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 29
+Speaker: customer
+Route: rag_node
+Text: That means if market even if market goes down by 50 percent, you are not going to lose more than 2 percent on your entire 16 lakh investment.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Synthetic futures explained?
+  Suggested question: Can you cover this checklist topic: Synthetic futures explained?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: around 23%. However, with direct equity investment, losses could be as high as 33% if the market falls and about 10% even if it remains the same, but the returns could reach 38% if the market rises. Hence, debt investment offers a low-risk and more stable returns profile, whereas direct equity entails a high-risk, high-returns approach. Question: What happens if the markets don’t move for a year due to volatility and remain around the same level? In that case, the index will not generate any returns, and we may lose the value of the put options. With no index gains but a loss in options, does it mean we end up losing overall? How do you tackle such a scenario? Answer: Yes, you are right...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "That means if market even if market goes down by 50 percent, you are not going to lose more than 2 percent on your entire 16 lakh investment.", "chunks": 2, "retrieve_duration_ms": 4.735100001198589, "total_duration_ms": 4.735100001198589}
+  Top chunks:
+    1. around 23%. However, with direct equity investment, losses could be as high as 33% if the market falls and about 10% even if it remains the same, but the returns could reach 38% if the market rises. Hence, debt investment offers a low-risk and more s
+    2. Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much lar
+
+==========================================================================================
+TURN 30
+Speaker: advisor
+Route: stage_node
+Text: So that's the minimum amount needed for an investor, right?
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Risk reward explained?
+  Suggested question: Can you cover this checklist topic: Risk reward explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 31
+Speaker: customer
+Route: rag_node
+Text: definitely means. So indirectly that also means if you are able to create a position of 16 lakhs using just 10 percent funds, then remaining 9 percent funds if you wish to manage at your end, that is also possible. But you should have a source where you can easily generate more than 9 percent annual returns.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Market fluctuations explained?
+  Suggested question: Can you cover this checklist topic: Market fluctuations explained?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Process to find qualified Customer for Index Long Term Strategy: Please note that many times investors may ask you to suggest products where they can invest their money. In such cases, you can request them to first complete their KYC. Secondly, our target investors should have a minimum portfolio or funds of at least Rs. 10 Lakhs. If an investor does not meet this minimum requirement, we should clearly inform them that we cannot proceed further. If a client has a portfolio worth Rs. 10 Lakhs but no additional funds, we can still proceed with them after completing their KYC. However, if the combined value of their portfolio and funds is less than Rs. 10 Lakhs, we should advise them not to go...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "definitely means. So indirectly that also means if you are able to create a position of 16 lakhs using just 10 percent funds, then remaining 9 percent funds if you wish to manage at your end, that is also possible. But you should have a source where you can easily generate more than 9 percent annual returns.", "chunks": 2, "retrieve_duration_ms": 5.486400001245784, "total_duration_ms": 5.486400001245784}
+  Top chunks:
+    1. Process to find qualified Customer for Index Long Term Strategy: Please note that many times investors may ask you to suggest products where they can invest their money. In such cases, you can request them to first complete their KYC. Secondly, our t
+    2. Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much lar
+
+==========================================================================================
+TURN 32
+Speaker: customer
+Route: rag_node
+Text: If you're not sure about that, then you better invest full 16 lakh and protect it downside.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Interest arbitrage explained?
+  Suggested question: Can you cover this checklist topic: Interest arbitrage explained?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 33
+Speaker: advisor
+Route: stage_node
+Text: Okay. Um.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: SIP explained?
+  Suggested question: Can you cover this checklist topic: SIP explained?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 34
+Speaker: advisor
+Route: stage_node
+Text: You said after 16 lakh you put 10% into for foot options, right?
+
+Stage
+  Previous: Awareness
+  Active: Plan Discussion
+  Changed: True
+  Completed: False
+  Checklist completion: 14.0%
+  Covered: minimum_investment, allocation_structure
+  Missing: product_name, product_structure, trading_account_requirement, outside_investment_requirement, sip_requirement, swp_availability, investment_horizon, risk_explained, withdrawal_explained, suitability_explained, product_comparison, plan_clarity
+  Next best question: Can you explain the product or plan name?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.", "objective": "Discuss suitable Finideas plans", "covered_items_summary": "Covered: minimum_investment, allocation_structure", "focus_items": ["product_name", "product_structure", "trading_account_requirement"], "next_question": "Can you explain the product or plan name?", "reason": "Stage changed from Awareness to Plan Discussion", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 35
+Speaker: customer
+Route: rag_node
+Text: Futures and options. So we buy one lot of futures. We buy one lot of put options.
+
+Stage
+  Previous: Plan Discussion
+  Active: Plan Discussion
+  Changed: False
+  Completed: False
+  Checklist completion: 14.0%
+  Covered: minimum_investment, allocation_structure
+  Missing: product_name, product_structure, trading_account_requirement, outside_investment_requirement, sip_requirement, swp_availability, investment_horizon, risk_explained, withdrawal_explained, suitability_explained, product_comparison, plan_clarity
+  Next best question: Can you explain the product structure?
+  Suggested question: Can you explain the product structure?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Marathon Plan of ILTS: The investor allocates 50% of their funds in the trading account and not required to put the remaining 50% outside the trading account. For an investment of Rs 100 Marathon Plan of ILTS: ● Investment in Index ETFs & Hedging: Rs. 100 is invested in an ETF & Hedging. This amount is used as collateral to support further investments. ● Buying Futures: Using the collaterals, we buy Index Futures worth Rs.100, creating a portfolio of Rs. 200 in the index. The annual Indicative costs associated with the Marathon Plan are as follows: ● Hedging Cost: 10% of the total exposure value (Double Exposure). ● Futures Forwarding Cost: 5% on full exposure. ● Interest Earned from Debt:...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "Futures and options. So we buy one lot of futures. We buy one lot of put options.", "chunks": 2, "retrieve_duration_ms": 1.797499999156571, "total_duration_ms": 1.797499999156571}
+  Top chunks:
+    1. Marathon Plan of ILTS: The investor allocates 50% of their funds in the trading account and not required to put the remaining 50% outside the trading account. For an investment of Rs 100 Marathon Plan of ILTS: ● Investment in Index ETFs & Hedging: Rs
+    2. Minimum Investment Required in Basic Plan of ILTS: The minimum investment for one lot of Basic Plan in ILTS is approximately ₹20 lakhs, based on the current Index price and lot size. To create one lot of ILTS under the Basic Plan, here's how your cas
+
+==========================================================================================
+TURN 36
+Speaker: customer
+Route: rag_node
+Text: And they annually goes for that.
+
+Stage
+  Previous: Plan Discussion
+  Active: Cost
+  Changed: True
+  Completed: False
+  Checklist completion: 18.0%
+  Covered: annual_cost, cost_explained
+  Missing: advisory_cost, one_time_cost, sip_cost, net_cost, hedging_cost, forwarding_cost, brokerage_cost, tax_implication, cost_objection
+  Next best question: Can you explain the advisory charges?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to explain advisory charges, brokerage, taxes, and any other costs clearly.", "objective": "Explain charges clearly", "covered_items_summary": "Covered: annual_cost, cost_explained", "focus_items": ["advisory_cost", "one_time_cost", "sip_cost"], "next_question": "Can you explain the advisory charges?", "reason": "Stage changed from Plan Discussion to Cost", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 37
+Speaker: advisor
+Route: stage_node
+Text: Okay.
+
+Stage
+  Previous: Cost
+  Active: Cost
+  Changed: False
+  Completed: False
+  Checklist completion: 18.0%
+  Covered: annual_cost, cost_explained
+  Missing: advisory_cost, one_time_cost, sip_cost, net_cost, hedging_cost, forwarding_cost, brokerage_cost, tax_implication, cost_objection
+  Next best question: Can you explain any one-time cost?
+  Suggested question: Can you explain any one-time cost?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 38
+Speaker: advisor
+Route: stage_node
+Text: ആ മാൻ യൂൾ പ്രോസസ് ഉണ്ട്.
+
+Stage
+  Previous: Cost
+  Active: Cost
+  Changed: False
+  Completed: False
+  Checklist completion: 18.0%
+  Covered: annual_cost, cost_explained
+  Missing: advisory_cost, one_time_cost, sip_cost, net_cost, hedging_cost, forwarding_cost, brokerage_cost, tax_implication, cost_objection
+  Next best question: Can you explain the SIP cost?
+  Suggested question: Can you explain the SIP cost?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 39
+Speaker: advisor
+Route: stage_node
+Text: And how much you invest in ETF?
+
+Stage
+  Previous: Cost
+  Active: Awareness
+  Changed: True
+  Completed: False
+  Checklist completion: 26.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, hedging_disclosure, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: SWP explained?
+  Suggested question: None
+  Stage pitch: {"pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.", "objective": "Clarify investment concepts before product discussion", "covered_items_summary": "Covered: nifty, nifty_etf, downside_protection, hedging, futures", "focus_items": ["debt", "synthetic_futures", "risk_reward"], "next_question": "Can you cover this checklist topic: SWP explained?", "reason": "Stage changed from Cost to Awareness", "llm_usage": {"agent": "stage_pitch_agent", "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 40
+Speaker: customer
+Route: rag_node
+Text: In one lot we don't buy the Nifty ETF, reason being you can buy the Nifty ETF of 4 lakh 5 lakh as well. But protection is not available for 4 lakh, the protection is available for 16 lakh directly.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 32.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures, hedging_disclosure
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Downside risk disclosed?
+  Suggested question: Can you cover this checklist topic: Downside risk disclosed?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: SIF, or Specialised Investment Fund , is a new Indian investment category by SEBI, bridging traditional mutual funds and Portfolio Management Services (PMS) for HNIs, allowing greater strategy flexibility (like shorting, derivatives) with a ₹10 lakh minimum, offering enhanced returns potential beyond standard funds but within strict mutual fund-like regulations and tax treatment. Key Features of SIF, or Specialised Investment Fund: ● Hybrid Nature: Combines mutual fund structure (transparency, tax efficiency) with PMS flexibility. ● Strategy Freedom: Fund managers can use strategies like short-selling, arbitrage, and derivatives more aggressively. ● Target Investors: High-net-worth...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "In one lot we don't buy the Nifty ETF, reason being you can buy the Nifty ETF of 4 lakh 5 lakh as well. But protection is not available for 4 lakh, the protection is available for 16 lakh directly.", "chunks": 2, "retrieve_duration_ms": 3.7505000000237487, "total_duration_ms": 3.7505000000237487}
+  Top chunks:
+    1. SIF, or Specialised Investment Fund , is a new Indian investment category by SEBI, bridging traditional mutual funds and Portfolio Management Services (PMS) for HNIs, allowing greater strategy flexibility (like shorting, derivatives) with a ₹10 lakh 
+    2. Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in Ind
+
+==========================================================================================
+TURN 41
+Speaker: advisor
+Route: stage_node
+Text: But protection.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 32.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures, hedging_disclosure
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Market fluctuation disclosed?
+  Suggested question: Can you cover this checklist topic: Market fluctuation disclosed?
+  Stage pitch: null
+
+RAG
+  Status: None
+  Answer: None
+  Metadata: null
+
+==========================================================================================
+TURN 42
+Speaker: customer
+Route: rag_node
+Text: सो दैट दैट पोजीशन विल लुक लाइक ओवरहिट. बट द ऑब्जेक्टिव ऑफ क्रिएटिंग व्हेन वी से दैट वन वन लॉट ऑर 16 लाख इस द ऑब्जेक्टिव.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 32.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures, hedging_disclosure
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: Leverage risk explained?
+  Suggested question: Can you cover this checklist topic: Leverage risk explained?
+  Stage pitch: null
+
+RAG
+  Status: skipped
+  Answer: NO_MATCH
+  Metadata: {"reason": "no_search_terms", "mode": "fast_direct"}
+
+==========================================================================================
+TURN 43
+Speaker: customer
+Route: rag_node
+Text: That is being met using Nifty futures. So the one lot Nifty future that we buy has an equivalent value or exposure in the market.
+
+Stage
+  Previous: Awareness
+  Active: Awareness
+  Changed: False
+  Completed: False
+  Checklist completion: 32.0%
+  Covered: nifty, nifty_etf, downside_protection, hedging, futures, hedging_disclosure
+  Missing: debt, synthetic_futures, risk_reward, market_fluctuation, interest_arbitrage, sip, swp, downside_risk, market_risk, leverage_risk, no_guaranteed_returns, risk_profile_match, investment_horizon_disclosure
+  Next best question: Can you cover this checklist topic: No guaranteed returns stated?
+  Suggested question: Can you cover this checklist topic: No guaranteed returns stated?
+  Stage pitch: null
+
+RAG
+  Status: ok
+  Answer: Relevant knowledge found in the uploaded document: Relax Plan of ILTS: Here’s how the Relax Plan works: The investor keeps the full amount in their trading account. This plan provides a straightforward approach where the funds remain entirely within the trading account. For an investment of Rs.100 in Relax plan of ILTS: ● Investment in Index ETFs & Hedging: Rs.30 is invested in an ETF & Hedging. This amount is used as collateral. ● Buying Futures: Using the collaterals, we buy Index Futures worth Rs.70. This creates a portfolio of Rs. 100 in the index. ● Remaining Funds in Debt: The remaining Rs.70 in your trading account is put into debt instruments to generate a higher return compared to the forwarding cost of Futures. The Annual...
+  Metadata: {"mode": "fast_direct", "provider": "bm25_file", "retrieval_mode": "bm25", "query": "That is being met using Nifty futures. So the one lot Nifty future that we buy has an equivalent value or exposure in the market.", "chunks": 2, "retrieve_duration_ms": 4.536700000244309, "total_duration_ms": 4.536700000244309}
+  Top chunks:
+    1. Relax Plan of ILTS: Here’s how the Relax Plan works: The investor keeps the full amount in their trading account. This plan provides a straightforward approach where the funds remain entirely within the trading account. For an investment of Rs.100 in
+    2. Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in Ind
+

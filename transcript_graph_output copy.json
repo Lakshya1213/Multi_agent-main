@@ -1,0 +1,1872 @@
+[
+  {
+    "turn": 1,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "Hello. Yes sir. I was saying that the one lot Nifty future that we buy, no, has an equivalent of 16 lakh exposure in the Nifty index. That means if Nifty goes up, you will be earning on 16 lakh.",
+    "previous_stage": null,
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "What is your experience in the stock market or trading?",
+    "suggested_question": "What is your experience in the stock market or trading?",
+    "stage_completed": false,
+    "checklist_completion_percent": 10.0,
+    "covered_items": [
+      "investment_amount"
+    ],
+    "missing_items": [
+      "client_experience",
+      "webinar_awareness",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Sometimes, people ask Does hedging always provide 100% protection or full protection against a fall in investment value? The answer should be explained with proper logic. Yes — when hedging is done correctly using instruments such as Put options, it can provide complete downside protection below the strike price. A live example from the COVID-19 period: During COVID, the Nifty Index was trading around 12,000 in January 2020. At that time, the December 2020 Nifty 12,000 Put option was available at approximately ₹400. During the COVID market crash, the Nifty Index fell sharply and closed at 7,610 on 23rd March 2020. This represents a decline of 4,390 points from 12,000 to 7,610. On the same...",
+    "rag_top_chunks": [
+      "Sometimes, people ask Does hedging always provide 100% protection or full protection against a fall in investment value? The answer should be explained with proper logic. Yes — when hedging is done correctly using instruments such as Put options, it can provide complete downside protection below the strike price. A live example from the COVID-19 period: During COVID, the Nifty Index was trading around 12,000 in January 2020. At that time, the December 2020 Nifty 12,000 Put option was available at approximately ₹400. During the COVID market crash, the Nifty Index fell sharply and closed at 7,610 on 23rd March 2020. This represents a decline of 4,390 points from 12,000 to 7,610. On the same date, the 12,000 Put option was trading at around ₹4,205. If an investor had purchased this Put option along with a long Nifty position, the loss in the index would have been fully offset by the gains in the Put option. The investor’s maximum risk would have been limited to the premium paid initially. Conclusion: Due to the sharp downward movement in prices, the Put option provided complete protection against the fall, ensuring that the investor remained hedged even during an abnormal and extreme market crash.",
+      "Question: WHEN PEOPLE ASKS THE DIFFERENCE BETWEEN ILTS AND SIF, THEN ANSWER THIS Answer: What it is: ILTS (Index Long Term Strategy) is a long-term, index-based investment strategy, while SIF (Specialised Investment Fund) is a fund-based product that offers specialised, strategy-driven investments. Structure: In ILTS, investments are executed in the investor’s own trading account. In contrast, SIF pools money from multiple investors and is managed by an Asset Management Company (AMC). Investment focus: ILTS focuses mainly on Nifty 50 index exposure. SIF, on the other hand, can invest across different assets depending on the strategy followed by the fund. Risk management: ILTS follows a fully hedged approach with defined downside limits. In SIF, the level of risk depends on the specific strategy and may vary from fund to fund. Use of derivatives: In ILTS, derivatives are used mainly for hedging and protection. In SIF, derivatives can be actively used as part of the investment strategy. Minimum investment: ILTS requires a minimum investment equivalent to at least one lot of Nifty 50. SIF requires a minimum investment of ₹10 lakh. Capital deployment: With ILTS, capital deployment is flexible and depends on the plan selected. In SIF, the entire invested amount is deployed into the fund."
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "Hello. Yes sir. I was saying that the one lot Nifty future that we buy, no, has an equivalent of 16 lakh exposure in the Nifty index. That means if Nifty goes up, you will be earning on 16 lakh.",
+      "chunks": 2,
+      "retrieve_duration_ms": 128.44740000218735,
+      "total_duration_ms": 128.44740000218735
+    }
+  },
+  {
+    "turn": 2,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "To have Nifty ETF account, the minimum investment is around 30 lakh rupees. So what we do, we simply buy 16 lakh of Nifty ETF. We buy one lot of Nifty futures, so that completes the 32 lakh, that is 2 lots of Nifty exposure and hedge it with 2 put options.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, hedging, futures",
+      "focus_items": [
+        "debt",
+        "downside_protection",
+        "synthetic_futures"
+      ],
+      "next_question": "Can you cover debt?",
+      "reason": "Stage changed from Client Profile to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you cover debt?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in India, based on GDP and inflation rates of around 6–7% each, can be expected to yield approximately 13–14% annually. Second, protection through put options safeguards the portfolio during market declines, such as the Bank Nifty dropping 600 points in 2 minutes or Nifty falling 4500 points during COVID-19; over the long run, the cost of these options is generally recovered, ensuring drawdowns remain minimal—historically no more than 4–5% compared to...",
+    "rag_top_chunks": [
+      "Long-Term Profit Potential of ILTS Sometimes people ask whether the Index Long Term Strategy (ILTS) generates profit in the long run. ILTS combines three key components to achieve this. First, index investment captures long-term returns, which in India, based on GDP and inflation rates of around 6–7% each, can be expected to yield approximately 13–14% annually. Second, protection through put options safeguards the portfolio during market declines, such as the Bank Nifty dropping 600 points in 2 minutes or Nifty falling 4500 points during COVID-19; over the long run, the cost of these options is generally recovered, ensuring drawdowns remain minimal—historically no more than 4–5% compared to 52% in direct index investments. Third, interest arbitrage reduces the cost of the strategy, as futures contracts have a 5% annual cost while debt funds yield around 7%, lowering net expenses by about 2%. By combining robust index exposure, downside protection, and cost-efficient interest arbitrage, ILTS aims to provide reasonable long-term returns with minimal drawdowns while maintaining portfolio safety. Question: WHY TO BUY SYNTHETIC FUTURE & PUT AND NOT BUY ONLY CALL FOR DECEMBER EXPIRY Answer: You are right when you see things theoretically. But as you understand the same thing will behave differently depending on how one uses it. An option can be used for speculation and the same thing can be used for hedging. Similarly buying a call option and buying a synthetic future with hedging works a whole lot different. To understand this, we need to understand why synthetic future was being used. We bought futures as they were having low financing costs. To avoid the disadvantages of futures we moved to a synthetic future. So the purpose of buying synthetic futures is to reduce our funding cost.Now, when you invest using synthetic future, you have a multiplicity of strikes and multiplicity of expiries. Now, say June synthetic future is cheaper than December future, then simply buying a December call will not match the results. Similar is the case when the market goes up - an OTM put will have a fast-shifting opportunity as compared to an ITM Call. So",
+      "Marathon Plan of ILTS: The investor allocates 50% of their funds in the trading account and not required to put the remaining 50% outside the trading account. For an investment of Rs 100 Marathon Plan of ILTS: ● Investment in Index ETFs & Hedging: Rs. 100 is invested in an ETF & Hedging. This amount is used as collateral to support further investments. ● Buying Futures: Using the collaterals, we buy Index Futures worth Rs.100, creating a portfolio of Rs. 200 in the index. The annual Indicative costs associated with the Marathon Plan are as follows: ● Hedging Cost: 10% of the total exposure value (Double Exposure). ● Futures Forwarding Cost: 5% on full exposure. ● Interest Earned from Debt: 0. Annual Indicative Net Cost: 15% on the Investment. Please note that Marathon is having higher cost compare to other plans because it creates the double portfolio with hedging. So when market performs, it generate double returns compare to Relax plan, Basic Plan, Comfort Plan or Power Booster Plan. For example, if the total exposure value is Rs. 2 Crore, then the investment in Marathon Plan will be Rs.1 Crore and the indicative net cost would be Rs.15 Lakhs per year. Here we have taken the example of Rs.2 Crore Exposure. Please note that this indicative cost may change from time to time, so kindly consult your advisor before making any investment decisions.\" Minimum Investment Required in Marathon Plan of ILTS: The minimum investment for one lot of Marathon Plan in ILTS is approximately ₹10 lakhs, based on the current Index price and lot size. To create one lot of ILTS under the Marathon Plan, here's how your cash flow would look: Investment Breakdown: ● Initial Investment for one lot of Marathon Plan: ○ You need to invest 50% of the exposure value upfront. For an exposure of ₹20 lakhs, this comes to ₹10 lakhs. ● Monthly SIP for one lot of Marathon Plan: ○ Monthly SIP is not required in the Marathon Plan of ILTS."
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "To have Nifty ETF account, the minimum investment is around 30 lakh rupees. So what we do, we simply buy 16 lakh of Nifty ETF. We buy one lot of Nifty futures, so that completes the 32 lakh, that is 2 lots of Nifty exposure and hedge it with 2 put options.",
+      "chunks": 2,
+      "retrieve_duration_ms": 4.119900000659982,
+      "total_duration_ms": 4.119900000659982
+    }
+  },
+  {
+    "turn": 3,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Foot and hip took.",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 4,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "And through this.",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 5,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay, so with 16 lakh you like make portfolio equivalent to 30 lakhs, right?",
+    "previous_stage": "Awareness",
+    "active_stage": "Client Profile",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to acknowledge the client and collect portfolio size, investment amount, horizon, SWP need, and broker details.",
+      "objective": "Collect important client profile details",
+      "covered_items_summary": "Covered: existing_portfolio, investment_amount",
+      "focus_items": [
+        "client_experience",
+        "webinar_awareness",
+        "preferred_plan"
+      ],
+      "next_question": "How many years have you been investing or trading?",
+      "reason": "Stage changed from Awareness to Client Profile",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "How many years have you been investing or trading?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 20.0,
+    "covered_items": [
+      "existing_portfolio",
+      "investment_amount"
+    ],
+    "missing_items": [
+      "client_experience",
+      "webinar_awareness",
+      "preferred_plan",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 6,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "So,",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you share your experience in the stock market or trading?",
+    "suggested_question": "Can you share your experience in the stock market or trading?",
+    "stage_completed": false,
+    "checklist_completion_percent": 20.0,
+    "covered_items": [
+      "existing_portfolio",
+      "investment_amount"
+    ],
+    "missing_items": [
+      "client_experience",
+      "webinar_awareness",
+      "preferred_plan",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 7,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "When we when we say that you want to create exposure of 30 lakhs. In that case investment will also be 30 lakhs.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "How many years have you been investing or trading?",
+    "suggested_question": "How many years have you been investing or trading?",
+    "stage_completed": false,
+    "checklist_completion_percent": 20.0,
+    "covered_items": [
+      "existing_portfolio",
+      "investment_amount"
+    ],
+    "missing_items": [
+      "client_experience",
+      "webinar_awareness",
+      "preferred_plan",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Please note that this indicative cost may change from time to time, so kindly consult your advisor before making any investment decisions. Minimum Investment Required in Power Booster Plan of ILTS: The minimum investment for one lot of Power Booster Plan in ILTS is approximately ₹20 lakhs, based on the current Index price and lot size. To create one lot of ILTS under the Power Booster Plan, here's how your cash flow would look: Investment Breakdown: ● Initial Investment for one lot of Power Booster Plan: ○ You need to invest 10% of the exposure value upfront. For an exposure of ₹20 lakhs, this comes to ₹2 lakhs. ○ You also need to put Collateral stock of 30% of the exposure value. For an...",
+    "rag_top_chunks": [
+      "Please note that this indicative cost may change from time to time, so kindly consult your advisor before making any investment decisions. Minimum Investment Required in Power Booster Plan of ILTS: The minimum investment for one lot of Power Booster Plan in ILTS is approximately ₹20 lakhs, based on the current Index price and lot size. To create one lot of ILTS under the Power Booster Plan, here's how your cash flow would look: Investment Breakdown: ● Initial Investment for one lot of Power Booster Plan: ○ You need to invest 10% of the exposure value upfront. For an exposure of ₹20 lakhs, this comes to ₹2 lakhs. ○ You also need to put Collateral stock of 30% of the exposure value. For an exposure of Rs.20 Lakhs, this comes to Rs.6 Lakhs. ● Monthly SIP for one lot of Power Booster Plan: ○ The remaining 90% is allocated to debt. You will need to contribute a monthly SIP of 1% of the exposure value in your Trading Account from the next month. This amounts to ₹20,000 per month. Cash Flow Summary in Trading Account for one lot of Power Booster Plan: ● Initial Investment: ₹2 lakhs (one-time) ● Collateral Margin: Rs.6 Lakhs ● Monthly SIP: ₹20,000 per month starts from next month. Cash Flow Summary outside Trading Account for one lot of Power Booster Plan: ● Invest in Debt funds : Rs.18 Lakhs Objective of Power Booster Plan of ILTS: The primary goal of the Power Booster Plan is to utilize stocks and mutual funds as collateral while simultaneously earning more interest on the remaining funds by investing in other asset classes. This approach aims to maintain limited downside risk while providing unlimited upside potential when the index moves up. Annual Fund Requirement in Power Booster Plan",
+      "Marathon Plan of ILTS: The investor allocates 50% of their funds in the trading account and not required to put the remaining 50% outside the trading account. For an investment of Rs 100 Marathon Plan of ILTS: ● Investment in Index ETFs & Hedging: Rs. 100 is invested in an ETF & Hedging. This amount is used as collateral to support further investments. ● Buying Futures: Using the collaterals, we buy Index Futures worth Rs.100, creating a portfolio of Rs. 200 in the index. The annual Indicative costs associated with the Marathon Plan are as follows: ● Hedging Cost: 10% of the total exposure value (Double Exposure). ● Futures Forwarding Cost: 5% on full exposure. ● Interest Earned from Debt: 0. Annual Indicative Net Cost: 15% on the Investment. Please note that Marathon is having higher cost compare to other plans because it creates the double portfolio with hedging. So when market performs, it generate double returns compare to Relax plan, Basic Plan, Comfort Plan or Power Booster Plan. For example, if the total exposure value is Rs. 2 Crore, then the investment in Marathon Plan will be Rs.1 Crore and the indicative net cost would be Rs.15 Lakhs per year. Here we have taken the example of Rs.2 Crore Exposure. Please note that this indicative cost may change from time to time, so kindly consult your advisor before making any investment decisions.\" Minimum Investment Required in Marathon Plan of ILTS: The minimum investment for one lot of Marathon Plan in ILTS is approximately ₹10 lakhs, based on the current Index price and lot size. To create one lot of ILTS under the Marathon Plan, here's how your cash flow would look: Investment Breakdown: ● Initial Investment for one lot of Marathon Plan: ○ You need to invest 50% of the exposure value upfront. For an exposure of ₹20 lakhs, this comes to ₹10 lakhs. ● Monthly SIP for one lot of Marathon Plan: ○ Monthly SIP is not required in the Marathon Plan of ILTS."
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "When we when we say that you want to create exposure of 30 lakhs. In that case investment will also be 30 lakhs.",
+      "chunks": 2,
+      "retrieve_duration_ms": 1.5615000011166558,
+      "total_duration_ms": 1.5615000011166558
+    }
+  },
+  {
+    "turn": 8,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched any investment-related videos?",
+    "suggested_question": "Have you attended any webinars or watched any investment-related videos?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 9,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay, okay. Okay. So, um, so if I am just investing only 16 lakhs.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": "Have you attended our webinar or watched our videos?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 10,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "Uh huh.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 11,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "How much of that money will you invest in bonds or fixed income?",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": "Have you attended our webinar or watched our videos?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 12,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "So 90% will go into fixed income and 10% in F&O.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "What is your experience with webinars or videos related to investing?",
+    "suggested_question": "What is your experience with webinars or videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 13,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "10% been less than the rough.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 14,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "So okay, but the same percentage is still into 16 lakhs.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 15,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "10%",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 16,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "करेक्ट करेक्ट करेक्ट करेक्ट.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 17,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Correct, correct, correct, correct.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 18,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "Correct",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 19,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "So when you say 90%, how much is the income generated for that fixed income?",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "How much income is generated from your fixed income investments?",
+    "suggested_question": "How much income is generated from your fixed income investments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 20,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "₹3 lakh.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "What is your preference for recurring or one-time investments?",
+    "suggested_question": "What is your preference for recurring or one-time investments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 21,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "is available.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 22,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "Around 10 lakh rupees we will invest in PTC pass through certificate and that insurance. We advise which PTCs to buy and that gives around 11 to 12 percent returns annually and 5 to 6 lakh.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": "Have you attended our webinar or watched our videos?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Sometimes people ask if a new demat account is required to monitor ILTS positions. You can use your existing trading account for investing in ILTS. To make monitoring easier, your positions are tracked separately through the Finideas back office. Entry and Exit Load in ILTS Sometimes people ask if ILTS has an entry or exit load. There is no entry or exit load, making the strategy flexible and easy to manage. Question: Will ILTS generates profit in the long run? Answer: Let's delve into its components individually. Index Investment: Typically, index returns comprise the country's GDP and inflation rate. In India, GDP and inflation rates hover around 6 to 7% each. Therefore, we can anticipate...",
+    "rag_top_chunks": [
+      "Sometimes people ask if a new demat account is required to monitor ILTS positions. You can use your existing trading account for investing in ILTS. To make monitoring easier, your positions are tracked separately through the Finideas back office. Entry and Exit Load in ILTS Sometimes people ask if ILTS has an entry or exit load. There is no entry or exit load, making the strategy flexible and easy to manage. Question: Will ILTS generates profit in the long run? Answer: Let's delve into its components individually. Index Investment: Typically, index returns comprise the country's GDP and inflation rate. In India, GDP and inflation rates hover around 6 to 7% each. Therefore, we can anticipate index returns to be around 13-14% in the long run. Protection: However, it's common knowledge that the index doesn't consistently deliver 13-14% returns every year. It fluctuates due to various factors. For instance, we observed instances such as the Bank Nifty falling 600 points in just 2 minutes last month and the Nifty dropping 4500 points in one month during COVID-19. Here, protection plays a crucial role. We hedge our position with Put Options, which safeguard our funds in a declining market. We've learned that Put options cover their cost in the long run. This implies that protection is not a cost in the long run either. (Refer to this video: https://www.youtube.com/watch?v=MZfpPCzgTH0) In essence, with ILTS, we can expect index-like returns with almost 0% drawdown in the long run. While direct index investors have experienced a 52% drawdown in previous years, ILTS investors have never encountered more than a 4-5% drawdown in their journey. Interest Arbitrage: We take exposure in Futures contracts and invest a similar value in debt funds. Because Futures have a 5% annual cost and debt funds yield around 7% interest, we reduce our overall annual cost by up to 2%. Conclusion: By investing in the Index, we have chosen a robust asset class. We protect our funds in a falling market by hedging with Put Options. Interest arbitrage helps us manage costs effectively. This approach ensures that ILTS will provide us",
+      "About ILTS: Finideas is having a Long Term Wealth Creation Solution. The logical period of Investment for Index Long Term Strategy is around 5 to 10 years. But there is no lock in period. So if an investor wants to exit before 5 years, he can easily do so. We don’t charge any exit load or penalty in ILTS. Please also note that Index Long Term Strategy and ILTS are the same product. ILTS is the short name of Index Long Term Strategy. This is an advisory product. So the investment happens in customers' own trading account, Finideas provides the advice for the trades. The ILTS has different kinds of Plans. The plan names are Relax, Basic, Comfort, Power Booster, Marathon and Dynamic Plan. The main difference between the above plans is that different plans require different amounts to invest initially in a trading account. Though overall investment requirement and minimum investment amount and lot size, fees etc. are same for Relax, Basic, Comfort, Power Booster Plan and Dynamic Plan. Please note that Marathon Plan has some other features compared to Relax, Basic, Comfort, Dynamic and Power Booster Plan in terms of minimum investment and fees. The minimum investment requirement in Relax, Basic, Comfort, Dynamic and Power Booster plan is 1 lot of Index. While Marathon Plan allows to invest 50% of 1 lot of Index as minimum Investment. So looking at the current lot size of Index is 65 and Current price of Index is around 25000. So minimum Investment required for Relax, Basic, Comfort, Dynamic or Power Booster Plan is 25000*65 = around 1625000 while minimum Investment required for Marathon plan is 50% of Relax plan i.e. 50% of 1625000 i.e. around 812500 only. That means Minimum Investment required in Index Long Term Strategy is Rs.8,12,500 if investor subscribe for Marathon Plan. Now the point comes that what is the difference between Relax and Basic Plan as far as the investment amount is concerned. So we should understand that a Relax plan requires 100% investment through its trading account only. While the Basic Plan allows investors to invest"
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "Around 10 lakh rupees we will invest in PTC pass through certificate and that insurance. We advise which PTCs to buy and that gives around 11 to 12 percent returns annually and 5 to 6 lakh.",
+      "chunks": 2,
+      "retrieve_duration_ms": 2.2938000001886394,
+      "total_duration_ms": 2.2938000001886394
+    }
+  },
+  {
+    "turn": 23,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "PTC PTC means",
+    "previous_stage": "Client Profile",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, hedging, futures",
+      "focus_items": [
+        "debt",
+        "downside_protection",
+        "synthetic_futures"
+      ],
+      "next_question": "Can you explain debt instruments?",
+      "reason": "Stage changed from Client Profile to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 24,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "पास थ्रू सर्टिफिकेट इट्स काइंड ऑफ अ इन्वॉइस डिस्काउंटिंग स्ट्रक्चर।",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 25,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Hmm hmm.",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 26,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "I'll share your detail details of that as well and the platform that we use to buy the PTCs. So you can explore those details as well. And finally up to",
+    "previous_stage": "Awareness",
+    "active_stage": "Plan Discussion",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.",
+      "objective": "Discuss suitable Finideas plans",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [],
+      "next_question": "Based on your profile, shall I explain which plan may suit you better?",
+      "reason": "Stage changed from Awareness to Plan Discussion",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 27,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay, so for PTC the returns are around 10 to 12, right?",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, hedging, futures",
+      "focus_items": [
+        "debt",
+        "downside_protection",
+        "synthetic_futures"
+      ],
+      "next_question": "Can you explain the debt instruments available for investment?",
+      "reason": "Stage changed from Plan Discussion to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you explain the debt instruments available for investment?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 28,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "Correct.",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 29,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Maximum is 12.",
+    "previous_stage": "Awareness",
+    "active_stage": "Awareness",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you explain debt instruments?",
+    "suggested_question": "Can you explain debt instruments?",
+    "stage_completed": false,
+    "checklist_completion_percent": 33.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "debt",
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 30,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "अप टू फिफ्टीन इज आल्सो देयर बट वी यूजुअली यूजुअली सजेस्ट व्हिच आर द सेफेस्ट पीटीसीज. द कंपनीज लाइक आईआरसीटीसी देयर पीटीसीज वी बाय. सो देयर इज नो डिफॉल्ट रिस्क एस सच.",
+    "previous_stage": "Awareness",
+    "active_stage": "Plan Discussion",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.",
+      "objective": "Discuss suitable Finideas plans",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [],
+      "next_question": "Based on your profile, shall I explain which plan may suit you better?",
+      "reason": "Stage changed from Awareness to Plan Discussion",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 31,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "For IRCTC. So which company offers 15%?",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 32,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "There are, I mean, when I, I mean, I share you the platform, you can explore all the features that are available.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 33,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 34,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "But in advisory, we only include the ones that we advise.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Question: Is it true that the Index Long Term Strategy will not be beneficial in a stable market? Answer: Yes, that's correct. We implement hedging in the Index Long Term Strategy, which involves paying a premium. In a stable market, hedging may not be effective, resulting in a small loss of the premium amount. Question: I am doing trades other than ILTS in my account. Will you include them in the taxation report? Answer: We include in the taxation report only the trades we advise for ILTS. Question: I have a mutual fund portfolio of about ₹8 lakhs in NIMF and ₹9 lakhs in SBI MF. Can I give this as collateral? Answer: Ideally these mutual funds can be put as collateral. But still need to...",
+    "rag_top_chunks": [
+      "Question: Is it true that the Index Long Term Strategy will not be beneficial in a stable market? Answer: Yes, that's correct. We implement hedging in the Index Long Term Strategy, which involves paying a premium. In a stable market, hedging may not be effective, resulting in a small loss of the premium amount. Question: I am doing trades other than ILTS in my account. Will you include them in the taxation report? Answer: We include in the taxation report only the trades we advise for ILTS. Question: I have a mutual fund portfolio of about ₹8 lakhs in NIMF and ₹9 lakhs in SBI MF. Can I give this as collateral? Answer: Ideally these mutual funds can be put as collateral. But still need to check with your broker, whether they accept the same as collateral or not. Question: I have Bharat Bonds in my ILTS portfolio. Do I need to sell them to pay the cost next year, or should I start a SIP so that I don't have to sell the Bharat Bonds? Answer: Yes, you need to sell the Bharat Bonds to cover the cost next year. However, starting a SIP is a wise decision to cover the cost instead of selling the Bharat Bonds, as it will help build fantastic wealth in the future. Question: I have made a good profit within a short period of time after entering ILTS. Should I receive an advisory to book the profit? Answer: Our algorithm is designed to identify cost-effective trades when sending advisories. Instead of booking profits at any level, it suggests shifting the position when the best cost-effective opportunity arises. Question: I have one query related with futures and option hedging. let's say mkt crashed to 20000 (from 22000) and we shifted put to 20000 strike price, then when jumps back to 22000 before December, do we need to shift put back to 22000 strike price? Answer: Yes, we are shifting the strikes from time to time, but not exactly as you mentioned. We also consider the cost while shifting the strikes. If we don't take",
+      "we mention. The clarification is that we are recommending buying futures worth 70%, and not futures with a margin of 70%. Buying 70% worth of futures requires only around 7% margin, so it is possible to take this position. Yes, around 50% of this margin, i.e., 3 to 4%, needs to be in cash, but we take this into account while sending the advisory of trades so that it can be managed properly. Some investors raise the concern that the execution of this strategy is only possible if we can find the exact bottom, such as exiting the hedge put at the bottom level and buying Index units at the same level, which they feel is not practically possible. To clarify, the idea of this strategy is that we are investing in the Index while protecting it on the downside. In the given example, put will automatically get encashed at the end of the year on the day of maturity. So we dont require any new skill to find the top and bottom of Index for this strategy. Some investors point out that buying a future along with a put is essentially the same as buying a call option, and question why not simply go for a long-dated call instead of combining futures"
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "But in advisory, we only include the ones that we advise.",
+      "chunks": 2,
+      "retrieve_duration_ms": 1.3266999994812068,
+      "total_duration_ms": 1.3266999994812068
+    }
+  },
+  {
+    "turn": 35,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 36,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "But that portal is open to all and as a public as well you can I mean have a look at that and can explore.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 37,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Hmm hmm.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Plan Discussion",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "",
+    "suggested_question": "",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 38,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "So you invest 10 lakh in PTC and about the rest of the money.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Client Profile",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to acknowledge the client and collect portfolio size, investment amount, horizon, SWP need, and broker details.",
+      "objective": "Collect important client profile details",
+      "covered_items_summary": "Covered: client_experience, existing_portfolio, preferred_plan, investment_amount, investment_type, swp_requirement, investment_horizon, debt_preference, existing_broker",
+      "focus_items": [
+        "webinar_awareness"
+      ],
+      "next_question": "Have you attended our webinar or watched our videos?",
+      "reason": "Stage changed from Plan Discussion to Client Profile",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 39,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "And 4 lakh around 4 lakh 40 thousand will go into BharatBonds. That the ETF available in the demat format.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": "Have you attended our webinar or watched our videos?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: No. Your portfolio remains in your existing demat or mutual fund account. FinRakshak only provides hedging advisory to protect the portfolio — there is no need to move or transfer any holdings. How will I receive the hedging advisory? Hedging advisory will be provided through the Finideas portal. You will receive trade recommendations that you execute in your own account. Can mutual funds be protected using FinRakshak? Yes. FinRakshak can be used to hedge equity portfolios, mutual fund portfolios, and global funds. FinRakshak Commercials Standard pricing: 1% of total portfolio value annually, GST extra. The fee is calculated on whichever is the lowest among two values: the Total Portfolio...",
+    "rag_top_chunks": [
+      "No. Your portfolio remains in your existing demat or mutual fund account. FinRakshak only provides hedging advisory to protect the portfolio — there is no need to move or transfer any holdings. How will I receive the hedging advisory? Hedging advisory will be provided through the Finideas portal. You will receive trade recommendations that you execute in your own account. Can mutual funds be protected using FinRakshak? Yes. FinRakshak can be used to hedge equity portfolios, mutual fund portfolios, and global funds. FinRakshak Commercials Standard pricing: 1% of total portfolio value annually, GST extra. The fee is calculated on whichever is the lowest among two values: the Total Portfolio Value, the Hedge Value (portfolio value multiplied by beta). For example: if the portfolio value is ₹20 lakhs and beta is 1.5, the hedge value will be ₹30 lakhs. The lowest among the two is ₹20 lakhs, so the 1% fee is calculated on ₹20 lakhs. Indicative Cost of Hedging Typically, the hedging cost is around 2.5% of the total equity portfolio value. This cost may change depending on market conditions. Steps to Start FinRakshak Step 1 — Show Your Interest Reach out to Finideas to express your interest in FinRakshak. Step 2 — Complete KYC Complete your KYC at https://www.finideas.com/thank-you/ to enable personalized advisory. Step 3 — Submit Portfolio Details Share your portfolio details with Finideas so we can analyze your beta and design the appropriate hedge. Step 4 — Receive Hedging Advisory Once the hedge is designed, you will receive the advisory through the Finideas portal and can begin protecting your portfolio. FinRakshak Philosophy FinRakshak is not just a product. It is a scientific philosophy of investing built on the principle of Growth with Risk Management. Markets can surprise investors with sudden crashes. FinRakshak ensures that your portfolio remains protected while allowing long-term growth —",
+      "SIF, or Specialised Investment Fund , is a new Indian investment category by SEBI, bridging traditional mutual funds and Portfolio Management Services (PMS) for HNIs, allowing greater strategy flexibility (like shorting, derivatives) with a ₹10 lakh minimum, offering enhanced returns potential beyond standard funds but within strict mutual fund-like regulations and tax treatment. Key Features of SIF, or Specialised Investment Fund: ● Hybrid Nature: Combines mutual fund structure (transparency, tax efficiency) with PMS flexibility. ● Strategy Freedom: Fund managers can use strategies like short-selling, arbitrage, and derivatives more aggressively. ● Target Investors: High-net-worth individuals (HNIs) or institutional investors (₹10 lakh minimum). ● Regulatory Oversight: Regulated by SEBI, with rules on concentration (e.g., 10% in one stock, 25% unhedged derivatives). Benefits of SIF, or Specialised Investment Fund: Access to sophisticated strategies, potential for higher returns, tax benefits. In Simple Terms: Think of SIFs as a \"Mutual Fund Plus\" – it offers the regulated comfort of a mutual fund but with the \"power\" of a PMS for more advanced, riskier strategies, targeting investors who want more than basic funds but aren't ready for full PMS."
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "And 4 lakh around 4 lakh 40 thousand will go into BharatBonds. That the ETF available in the demat format.",
+      "chunks": 2,
+      "retrieve_duration_ms": 1.4050999998289626,
+      "total_duration_ms": 1.4050999998289626
+    }
+  },
+  {
+    "turn": 40,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "9.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Plan Discussion",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.",
+      "objective": "Discuss suitable Finideas plans",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [],
+      "next_question": "Based on your profile, shall I explain which plan may suit you better?",
+      "reason": "Stage changed from Client Profile to Plan Discussion",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 41,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "And they give around 7.5% interest because you need something for the collateral as well as the margin. So as we are not buying Nifty ETF here, we'll buy debt ETF.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, debt, hedging, futures",
+      "focus_items": [
+        "downside_protection",
+        "synthetic_futures",
+        "risk_reward"
+      ],
+      "next_question": "Can you cover downside protection?",
+      "reason": "Stage changed from Plan Discussion to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you cover downside protection?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 42.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "debt",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: this flexibility by allowing investors to allocate 70% of their funds wherever they choose. The Comfort Plan allows 50% allocation elsewhere, the Power Booster Plan allows up to 90% allocation elsewhere, and even the Marathon Plan allows exposure with only 50% of the funds, and does not require remaining 50% to keep anywhere. Sometimes people ask whether Futures and Options look like speculation. Since we buy Futures, it may appear that we are playing a leverage game, which seems risky and speculative. We need to explain that in the Index Long Term Strategy, we do not play a leverage game. Instead, we use derivatives—Futures and Options—smartly. We buy Futures because the carry-forwarding...",
+    "rag_top_chunks": [
+      "this flexibility by allowing investors to allocate 70% of their funds wherever they choose. The Comfort Plan allows 50% allocation elsewhere, the Power Booster Plan allows up to 90% allocation elsewhere, and even the Marathon Plan allows exposure with only 50% of the funds, and does not require remaining 50% to keep anywhere. Sometimes people ask whether Futures and Options look like speculation. Since we buy Futures, it may appear that we are playing a leverage game, which seems risky and speculative. We need to explain that in the Index Long Term Strategy, we do not play a leverage game. Instead, we use derivatives—Futures and Options—smartly. We buy Futures because the carry-forwarding cost is lower compared to the interest earned on funds parked in debt, which improves overall efficiency. At the same time, buying Puts provides protection. Therefore, this approach is neither speculative nor over-leveraged. Sometimes people ask why their broker is charging interest on margin. We need to explain that, as per SEBI guidelines, an investor can provide 50% of the margin as collateral, while the remaining 50% must be in cash or cash equivalents. If you are using 100% collateral for margin,",
+      "Sometimes people ask why annual fund contributions are required in the Comfort Plan. In this plan, we invest 30% of funds initially to make a portfolio of 100%, and an additional 20% is allocated to manage the cost of hedging and financing in the trading account for three years. The investor still saves the interest income elsewhere on the remaining 50%. If the market does not perform for three consecutive years, investors need to regularly contribute the interest earnings to cover the cost of hedging and financing. Initial 50% Cheque in Comfort Plan Sometimes people ask why a 50% cheque is required initially in the Comfort Plan. Here, we invest 30% in ETFs and use them as collateral for margin in F&O, similar to the Basic Plan. But because investors do not want to manage monthly SIP contributions for three years, we ask for 50% of the investment amount by cheque upfront. This ensures the strategy can handle hedging and financing costs smoothly throughout the period. Question: There is no SIP in the Comfort Plan. Is this true? Answer: SIP will start after 36 months in the Comfort Plan. Sometimes investors raise the concern that ILTS may not work because the next month’s futures are always priced higher than the current month’s futures. We need to explain that we are using futures for interest arbitrage along with debt funds. The carry-forward cost of futures is around 5%, while debt funds can generate about 7–7.5% interest. If we account for this interest income, the effective cost of the strategy comes down to just 3–4%. When asked about Finideas’ role in the Index Long Term Strategy, we explain that our primary focus is on improving efficiency, reducing costs, maintaining discipline, and enabling real-time tracking. Efficiency is enhanced through the extensive use of technology and algorithms, continuous research, and the development of a smart reporting system. We reduce costs by leveraging interest arbitrage between futures and debt, as well as by identifying low-cost shifting and rollover opportunities. Discipline is ensured through a system-driven advisory process that avoids market bias. Finally, real-time tracking is"
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "And they give around 7.5% interest because you need something for the collateral as well as the margin. So as we are not buying Nifty ETF here, we'll buy debt ETF.",
+      "chunks": 2,
+      "retrieve_duration_ms": 1.6555000001972076,
+      "total_duration_ms": 1.6555000001972076
+    }
+  },
+  {
+    "turn": 42,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay.",
+    "previous_stage": "Awareness",
+    "active_stage": "Plan Discussion",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.",
+      "objective": "Discuss suitable Finideas plans",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [],
+      "next_question": "Based on your profile, shall I explain which plan may suit you better?",
+      "reason": "Stage changed from Awareness to Plan Discussion",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 43,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "आणि ते काइंड ऑफ टू गिव 7.5% एनुअल इंटरेस्ट.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, debt, hedging, futures",
+      "focus_items": [
+        "downside_protection",
+        "synthetic_futures",
+        "risk_reward"
+      ],
+      "next_question": "Can you explain downside protection?",
+      "reason": "Stage changed from Plan Discussion to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you explain downside protection?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 42.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "debt",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 44,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Hello.",
+    "previous_stage": "Awareness",
+    "active_stage": "Introduction",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to introduce themselves, mention Finideas, and explain the purpose of the call.",
+      "objective": "Start the call and set context",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [
+        "introduced_self",
+        "introduced_company",
+        "stated_purpose"
+      ],
+      "next_question": "Can you please introduce yourself?",
+      "reason": "Stage changed from Awareness to Introduction",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you please introduce yourself?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [
+      "introduced_self",
+      "introduced_company",
+      "stated_purpose",
+      "sebi_disclosure",
+      "no_return_promise"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 45,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay",
+    "previous_stage": "Introduction",
+    "active_stage": "Introduction",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Can you please introduce yourself?",
+    "suggested_question": "Can you please introduce yourself?",
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [
+      "introduced_self",
+      "introduced_company",
+      "stated_purpose",
+      "sebi_disclosure",
+      "no_return_promise"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 46,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "So this combination will give you around 9 to 10%.",
+    "previous_stage": "Introduction",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, debt, hedging, futures",
+      "focus_items": [
+        "downside_protection",
+        "synthetic_futures",
+        "risk_reward"
+      ],
+      "next_question": "Can you explain how downside protection works?",
+      "reason": "Stage changed from Introduction to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you explain how downside protection works?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 42.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "debt",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": "skipped",
+    "rag_answer": "NO_MATCH",
+    "rag_top_chunks": [],
+    "rag_metadata": {
+      "reason": "no_search_terms",
+      "mode": "fast_direct"
+    }
+  },
+  {
+    "turn": 47,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay, on.",
+    "previous_stage": "Awareness",
+    "active_stage": "Plan Discussion",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to compare the relevant plans and map one plan to the client's profile.",
+      "objective": "Discuss suitable Finideas plans",
+      "covered_items_summary": "No checklist items covered yet.",
+      "focus_items": [],
+      "next_question": "Based on your profile, shall I explain which plan may suit you better?",
+      "reason": "Stage changed from Awareness to Plan Discussion",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 0.0,
+    "covered_items": [],
+    "missing_items": [],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 48,
+    "speaker": "customer",
+    "route": "rag_node",
+    "text": "on average. So that means you are running just less than 2% risk on the entire 16 lakh investment.",
+    "previous_stage": "Plan Discussion",
+    "active_stage": "Client Profile",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to acknowledge the client and collect portfolio size, investment amount, horizon, SWP need, and broker details.",
+      "objective": "Collect important client profile details",
+      "covered_items_summary": "Covered: client_experience, existing_portfolio, preferred_plan, investment_amount, investment_type, swp_requirement, investment_horizon, debt_preference, existing_broker",
+      "focus_items": [
+        "webinar_awareness"
+      ],
+      "next_question": "Have you attended our webinar or watched our videos?",
+      "reason": "Stage changed from Plan Discussion to Client Profile",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Have you attended our webinar or watched our videos?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": "ok",
+    "rag_answer": "Relevant knowledge found in the uploaded document: Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much larger portfolio of around 10 times by investing just 10% and earning returns on the entire 10 times exposure. They reason that while we may miss out on 7% returns from debt, we could potentially earn more from the larger portfolio. The answer is that, theoretically, given the exchange margin, it is possible to create a portfolio 10 times larger. While this offers a significant advantage when the market rises, it also creates equal risk when the...",
+    "rag_top_chunks": [
+      "Some investors ask if, since we are already hedging our positions, it would be better to create the portfolio at the maximum level, as the exchange requires only around 10% margin instead of 100% that we are keeping aside, thereby creating a much larger portfolio of around 10 times by investing just 10% and earning returns on the entire 10 times exposure. They reason that while we may miss out on 7% returns from debt, we could potentially earn more from the larger portfolio. The answer is that, theoretically, given the exchange margin, it is possible to create a portfolio 10 times larger. While this offers a significant advantage when the market rises, it also creates equal risk when the market falls. The entire margin may get wiped out if the market does not perform, which could be disastrous for the investor. That is why we do not allow this. The key point to understand is why we are buying futures in the Index Long Term Strategy. We buy futures because they come at just a 5% forwarding cost, while our own funds can earn more than 7% in debt. This means we are not using futures to leverage but to take advantage of the interest arbitrage available, thereby reducing our cost. This approach allows us to sustain the strategy for 10–15 years, which is the only way to compound and multiply returns over time. Sometimes people ask why one should buy hedging when the index itself rises in the long run, as hedging involves a cost. The answer depends on the investor’s goals. If an investor is targeting a return of 13–15% and is comfortable bearing a 40–50% drop over a 10-year period—as seen during events like the Russia-Ukraine war, the Covid-19 pandemic, or the US housing bubble—then investing directly in the index may be suitable. However, if the objective is to beat the index by 2–3% while limiting downside risk to no more than 5–10%, then strategies such as the Index Long Term Strategy are the only viable option. How to buy new units from the Gain of",
+      "10. In all scenarios, your portfolio continues to track the index if the market rises, and in case the market falls, losses are limited to the indicative cost (around 3–4%) that we communicate when initiating the position. What is the Impact of Changing Interest Rates? Sometimes people raise concerns about falling or rising interest rates, as in a growing Indian economy such movements often impact debt instruments or derivatives like Index Futures. However, in the Index Long Term Strategy (ILTS), the real focus is not on the absolute level of interest rates but on the spread between Interest on Debt and Forwarding cost of Futures. Even if yields on debt instruments fall, the spread usually remains consistent because forward costs adjust accordingly. Our strategy is based on interest arbitrage, which means that when interest rates decline, debt instruments may indeed provide lower returns, but at the same time the cost of future forwarding also falls. As long as we maintain the 2% spread, our objective is to consistently capture and earn that difference, which is why ILTS relies on spreads rather than just movements in interest rates. The same rule is applicable if interest rates are rising because in that case both Interest rate of Debt and Forwarding cost of futures will rise but spread will remain intact. Where are we investing the money in debt? Answer: Sometimes people may ask where exactly their money is invested in debt. The answer is that we continuously monitor the market to identify good debt funds, both listed and non-listed, because it is important to balance risk and return. We carefully evaluate each fund’s risk profile as well as its potential return before advising investors on suitable options. However, we do not provide specific names of any debt instruments or stocks in this communication, because recommendations must remain neutral and compliant. But to take advantage of these opportunities and receive personalized guidance, it is important to complete your KYC. Once your KYC is done, you can start investing seamlessly and make your money work efficiently while following a structured strategy. Strength of Index"
+    ],
+    "rag_metadata": {
+      "mode": "fast_direct",
+      "provider": "bm25_file",
+      "retrieval_mode": "bm25",
+      "query": "on average. So that means you are running just less than 2% risk on the entire 16 lakh investment.",
+      "chunks": 2,
+      "retrieve_duration_ms": 1.9283999972685706,
+      "total_duration_ms": 1.9283999972685706
+    }
+  },
+  {
+    "turn": 49,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "Okay.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Client Profile",
+    "stage_changed": false,
+    "stage_pitch": null,
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "suggested_question": "Have you attended any webinars or watched videos related to investing?",
+    "stage_completed": false,
+    "checklist_completion_percent": 90.0,
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "missing_items": [
+      "webinar_awareness"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  },
+  {
+    "turn": 50,
+    "speaker": "advisor",
+    "route": "stage_node",
+    "text": "And the total cost will be of hedging will be around 2% or 3%.",
+    "previous_stage": "Client Profile",
+    "active_stage": "Awareness",
+    "stage_changed": true,
+    "stage_pitch": {
+      "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+      "objective": "Clarify investment concepts before product discussion",
+      "covered_items_summary": "Covered: nifty, nifty_etf, debt, hedging, futures",
+      "focus_items": [
+        "downside_protection",
+        "synthetic_futures",
+        "risk_reward"
+      ],
+      "next_question": "Can you cover downside protection?",
+      "reason": "Stage changed from Client Profile to Awareness",
+      "llm_usage": {
+        "agent": "stage_pitch_agent",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "next_best_question": "Can you cover downside protection?",
+    "suggested_question": null,
+    "stage_completed": false,
+    "checklist_completion_percent": 42.0,
+    "covered_items": [
+      "nifty",
+      "nifty_etf",
+      "debt",
+      "hedging",
+      "futures"
+    ],
+    "missing_items": [
+      "downside_protection",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "rag_status": null,
+    "rag_answer": null,
+    "rag_top_chunks": [],
+    "rag_metadata": null
+  }
+]

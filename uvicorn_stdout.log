@@ -1,0 +1,64 @@
+[LiveAssist Startup] app=C:\Users\Lenovo\Downloads\Multi_agent-main\Multi_agent-main\main.py python=C:\Users\Lenovo\Downloads\Multi_agent-main\Multi_agent-main\venv\Scripts\python.exe langgraph=True chromadb=True sentence_transformers=True bm25_docs=148 chroma_embeddings=147
+2026-06-18 17:30:31.054 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:30:31.075 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:30:31.077 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:30:31.079 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:30:33.292 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:30:37.953 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6872.8
+2026-06-18 17:30:37.954 | [APITiming] | call_id=codex_fix_test_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6876.7
+INFO:     127.0.0.1:54923 - "POST /analyze HTTP/1.1" 200 OK
+2026-06-18 17:30:50.489 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:30:50.502 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:30:50.502 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:30:50.503 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:30:50.506 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:30:53.907 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3404.3
+2026-06-18 17:30:53.908 | [APITiming] | call_id=codex_fix_test_session_raw | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3405.9
+INFO:     127.0.0.1:58658 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "GET /static/script%20copy.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58214 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "GET /documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+2026-06-18 17:42:36.310 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:42:36.339 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:42:36.340 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:42:36.341 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:42:36.353 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:42:39.062 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=2720.3
+2026-06-18 17:42:39.064 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=2724.3
+INFO:     127.0.0.1:61673 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61673 - "GET /playbooks/suggestions?status=pending HTTP/1.1" 200 OK
+2026-06-18 17:42:55.394 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:42:55.452 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:42:55.454 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:42:55.455 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:42:55.468 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:42:55.515 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=59.3
+2026-06-18 17:42:55.516 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=62.4
+INFO:     127.0.0.1:59535 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59535 - "GET /playbooks/suggestions?status=pending HTTP/1.1" 200 OK
+2026-06-18 17:43:06.506 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:43:06.559 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:43:06.560 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:43:06.561 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:43:06.571 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:43:06.579 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-18 17:43:08.603 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=2023.9 | query="What is the minimum amount needed for investment in the FinRakshak strategy?"
+2026-06-18 17:43:08.641 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-18 17:43:22.071 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=13427.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-18 17:43:22.076 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-18 17:43:25.805 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=3729.5 | answer_len=84 | fallback_used=false
+2026-06-18 17:43:25.866 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=19304.1
+2026-06-18 17:43:25.868 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=19307.8
+INFO:     127.0.0.1:50902 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50902 - "GET /playbooks/suggestions?status=pending HTTP/1.1" 200 OK
+2026-06-18 17:43:42.664 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-18 17:43:42.725 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-18 17:43:42.726 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-18 17:43:42.728 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-18 17:43:42.742 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-18 17:43:42.796 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=67.6
+2026-06-18 17:43:42.799 | [APITiming] | call_id=global_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=72.3
+INFO:     127.0.0.1:57910 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57910 - "GET /playbooks/suggestions?status=pending HTTP/1.1" 200 OK

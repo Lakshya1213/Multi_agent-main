@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finideas Sales Call Copilot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div>
+            <h2>Finideas</h2>
+            <p>Sales Call Copilot</p>
+        </div>
+        <button id="newAnalysisBtn">New Analysis</button>
+    </nav>
+
+    <header class="hero">
+        <span class="badge">Live Backend Mode</span>
+        <h1>AI Sales Call Intelligence Dashboard</h1>
+        <p>
+            Analyze customer conversations, detect call stages, track checklist progress,
+            and guide advisors on what to ask next.
+        </p>
+    </header>
+
+    <main class="container">
+
+        <section class="card input-card">
+            <h2>Customer Conversation Input</h2>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="paste">Paste Transcript</button>
+                <button class="tab" data-tab="upload">Upload Transcript</button>
+            </div>
+
+            <div id="pasteTab" class="tab-content active">
+                <label>Speaker</label>
+                <select id="speakerSelect">
+                    <option>Advisor</option>
+                    <option>Customer</option>
+                </select>
+
+                <label>Transcript</label>
+                <textarea id="transcriptInput" placeholder="Paste customer conversation here..."></textarea>
+                <p class="helper">Enter one customer/advisor message or paste a full transcript.</p>
+
+                <div class="sample-buttons">
+                    <button type="button" class="sample-btn" data-index="0">Example 1</button>
+                    <button type="button" class="sample-btn" data-index="1">Example 2</button>
+                    <button type="button" class="sample-btn" data-index="2">Example 3</button>
+                    <button type="button" class="sample-btn" data-index="3">Example 4</button>
+                    <button type="button" class="sample-btn" data-index="4">Example 5</button>
+                    <button type="button" class="sample-btn" data-index="5">Example 6</button>
+                    <button type="button" class="sample-btn" data-index="6">Example 7</button>
+                    <button type="button" class="sample-btn" data-index="7">Example 8</button>
+                    <button type="button" class="sample-btn" data-index="8">Example 9</button>
+                    <button type="button" class="sample-btn" data-index="9">Example 10</button>
+                    <button type="button" class="sample-btn" data-index="10">Example 11</button>
+                    <button type="button" class="sample-btn" data-index="11">Example 12</button>
+                    <button type="button" class="sample-btn" data-index="12">Example 13</button>
+                    <button type="button" class="sample-btn" data-index="13">Example 14</button>
+                    <button type="button" class="sample-btn" data-index="14">Example 15</button>
+                    <button type="button" class="sample-btn" data-index="15">Example 16</button>
+                    <button type="button" class="sample-btn" data-index="16">Example 17</button>
+                    <button type="button" class="sample-btn" data-index="17">Example 18</button>
+                </div>
+            </div>
+
+            <div id="uploadTab" class="tab-content">
+                <label class="upload-box">
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.txt" />
+                    <span>Click or drag file here</span>
+                    <small>PDF, DOCX, TXT supported</small>
+                </label>
+                <p id="fileName" class="helper">No file selected</p>
+                <div class="speaker-map-grid">
+                    <div>
+                        <label>Speaker 1 Role</label>
+                        <select id="speaker1Role">
+                            <option value="customer" selected>Customer</option>
+                            <option value="advisor">Agent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Speaker 2 Role</label>
+                        <select id="speaker2Role">
+                            <option value="advisor" selected>Agent</option>
+                            <option value="customer">Customer</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="helper">Uploaded transcripts are processed through the same Live Assist workflow.</p>
+            </div>
+
+            <button id="analyzeBtn" class="primary-btn">Analyze Conversation</button>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Knowledge Base PDF</h2>
+                <button id="refreshDocumentsBtn" type="button">Refresh</button>
+            </div>
+            <label class="upload-box">
+                <input type="file" id="kbFileInput" accept=".pdf" />
+                <span>Upload knowledge-base PDF</span>
+                <small>PDF only. This updates the RAG document index.</small>
+            </label>
+            <p id="kbFileName" class="helper">No knowledge-base PDF selected</p>
+            <button id="uploadKbBtn" class="primary-btn" type="button">Upload Knowledge Base</button>
+            <p id="kbUploadStatus" class="helper">Current indexed PDF list appears below.</p>
+            <div id="documentList" class="suggestion-list"></div>
+        </section>
+
+        <section id="results" class="results hidden">
+
+            <section class="card">
+                <h2>Advisor Live Guidance</h2>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <p>Current Call Stage</p>
+                        <h3 id="currentStage">-</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Detection Confidence</p>
+                        <h3 id="confidenceScore">-</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Stage Completed</p>
+                        <h3 id="stageCompleted">-</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Checklist Progress</p>
+                        <h3 id="checklistProgress">-</h3>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+
+                <div class="question-box">
+                    <p>What Advisor Should Ask Next</p>
+                    <h3 id="nextQuestion">-</h3>
+                </div>
+
+                <div class="event-panel">
+                    <h3>Live Assist Events</h3>
+                    <div id="assistEvents" class="event-list"></div>
+                </div>
+
+                <div class="event-panel">
+                    <h3>Retrieval & Source Status</h3>
+                    <div id="retrievalMeta" class="meta-grid"></div>
+                </div>
+            </section>
+
+            <section class="grid-2">
+                <div class="card">
+                    <h2>Already Covered in Conversation</h2>
+                    <ul id="coveredItems" class="checklist covered"></ul>
+                </div>
+
+                <div class="card">
+                    <h2>Things Advisor Still Needs To Cover</h2>
+                    <ul id="missingItems" class="checklist missing"></ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Conversation History</h2>
+                <div id="conversationHistory" class="chat"></div>
+            </section>
+
+            <section id="turnByTurnSection" class="card hidden">
+                <h2>Turn by Turn Analysis</h2>
+                <div id="turnByTurnAnalysis" class="turn-analysis-list"></div>
+            </section>
+
+            <section class="card">
+                <h2>Why This Suggestion Is Given</h2>
+
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>Why This Stage Was Detected</h3>
+                        <p id="whyStage">-</p>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>Why Checklist Was Updated</h3>
+                        <p id="whyChecklist">-</p>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>What Is Still Missing</h3>
+                        <p id="whatMissing">-</p>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>What Advisor Should Do Now</h3>
+                        <p id="advisorAction">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card summary-card">
+                <h2>Call Summary</h2>
+
+                <div class="summary-grid">
+                    <div>
+                        <h3>Detected Intent</h3>
+                        <p id="summaryIntent">Based on the detected call stage and customer message.</p>
+                    </div>
+
+                    <div>
+                        <h3>Missing Context</h3>
+                        <p id="summaryConcern">Checklist gaps will appear here after analysis.</p>
+                    </div>
+
+                    <div>
+                        <h3>Recommended Next Step</h3>
+                        <p id="summaryNextStep">Next-best advisor action will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <h2>Playbook Review Queue</h2>
+                    <button id="refreshPlaybookBtn" type="button">Refresh</button>
+                </div>
+                <div id="playbookSuggestions" class="suggestion-list"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="static/script copy.js"></script>
+</body>
+
+</html>

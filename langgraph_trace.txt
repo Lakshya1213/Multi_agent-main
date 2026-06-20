@@ -1,0 +1,883 @@
+======================================================================
+EXAMPLE #1
+Speaker: advisor
+Transcript: Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir.
+
+RESULT:
+{
+  "stage_detection": {
+    "stage": "Introduction",
+    "confidence": 0.95,
+    "stage_scores": {
+      "Introduction": 0.95,
+      "Client Profile": 0.05,
+      "Awareness": 0.01,
+      "Plan Discussion": 0.01,
+      "Cost": 0.01,
+      "Advisory Services": 0.01,
+      "Closing": 0.01
+    },
+    "reason": "Caller is introducing themselves and the company.",
+    "evidence": [
+      "this is Mahesh calling from Fin Ideas"
+    ],
+    "llm_usage": {
+      "agent": "call_stage_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 1026,
+      "completion_tokens": 127,
+      "total_tokens": 1153
+    },
+    "previous_stage": null,
+    "stage_changed": false,
+    "from_stage": null,
+    "to_stage": null,
+    "jump_type": "none",
+    "large_jump": false,
+    "transition_allowed": true,
+    "conversation_window_size": 0
+  },
+  "active_stage": "Introduction",
+  "stage_completed": false,
+  "checklist": {
+    "stage": "Introduction",
+    "updated_status": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ]
+    },
+    "covered_items": [
+      "introduced_self",
+      "introduced_company"
+    ],
+    "missing_items": [
+      "stated_purpose",
+      "sebi_disclosure",
+      "no_return_promise"
+    ],
+    "next_best_question": "Can you explain the purpose of this call?",
+    "reason": "The purpose of the call has not been stated.",
+    "llm_usage": {
+      "agent": "checklist_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 429,
+      "completion_tokens": 117,
+      "total_tokens": 546
+    },
+    "final_status": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    },
+    "completion_score": 0.4,
+    "completion_percent": 40.0
+  },
+  "stage_pitch": null,
+  "suggested_question": "Can you explain the purpose of this call?",
+  "checklist_status_by_stage": {
+    "Introduction": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    }
+  },
+  "next_best_question": "Can you explain the purpose of this call?",
+  "conversation_window": [
+    {
+      "speaker": "advisor",
+      "stage": "Introduction",
+      "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir."
+    }
+  ],
+  "llm_usage": null
+}
+
+Current Stage: Introduction
+Stage Completed: False
+Next Question: Can you explain the purpose of this call?
+Suggested Question: Can you explain the purpose of this call?
+
+
+======================================================================
+EXAMPLE #2
+Speaker: customer
+Transcript: I have been investing in stocks for the last 8 years.
+
+RESULT:
+{
+  "stage_detection": {
+    "stage": "Client Profile",
+    "confidence": 0.85,
+    "stage_scores": {
+      "Introduction": 0.05,
+      "Client Profile": 0.85,
+      "Awareness": 0.1,
+      "Plan Discussion": 0.05,
+      "Cost": 0.02,
+      "Advisory Services": 0.01,
+      "Closing": 0.02
+    },
+    "reason": "Customer is providing information about their investment experience.",
+    "evidence": [
+      "investing in stocks for the last 8 years"
+    ],
+    "llm_usage": {
+      "agent": "call_stage_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 1063,
+      "completion_tokens": 131,
+      "total_tokens": 1194
+    },
+    "previous_stage": "Introduction",
+    "stage_changed": true,
+    "from_stage": "Introduction",
+    "to_stage": "Client Profile",
+    "jump_type": "forward",
+    "large_jump": false,
+    "transition_allowed": true,
+    "conversation_window_size": 1
+  },
+  "active_stage": "Client Profile",
+  "stage_completed": false,
+  "checklist": {
+    "stage": "Client Profile",
+    "updated_status": {
+      "client_experience": [
+        "8 years"
+      ]
+    },
+    "covered_items": [
+      "client_experience"
+    ],
+    "missing_items": [
+      "webinar_awareness",
+      "existing_portfolio",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+    "reason": "To gather information on the client's awareness and education in investing.",
+    "llm_usage": {
+      "agent": "checklist_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 507,
+      "completion_tokens": 135,
+      "total_tokens": 642
+    },
+    "final_status": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    },
+    "completion_score": 0.1,
+    "completion_percent": 10.0
+  },
+  "stage_pitch": {
+    "pitch": "Now shift the conversation to client profiling. First acknowledge the client, then ask about their existing portfolio and how much they are planning to invest.",
+    "objective": "Collect important client profile details",
+    "covered_items_summary": "Client has already shared stock market experience.",
+    "focus_items": [
+      "existing_portfolio",
+      "investment_amount",
+      "investment_horizon"
+    ],
+    "next_question": "Can you tell me about your current portfolio size and how much you are planning to invest?",
+    "reason": "Stage changed from Introduction to Client Profile",
+    "llm_usage": {
+      "agent": "stage_pitch_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 295,
+      "completion_tokens": 117,
+      "total_tokens": 412
+    }
+  },
+  "suggested_question": null,
+  "checklist_status_by_stage": {
+    "Introduction": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    },
+    "Client Profile": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    }
+  },
+  "next_best_question": "Have you attended any webinars or watched videos related to investing?",
+  "conversation_window": [
+    {
+      "speaker": "advisor",
+      "stage": "Introduction",
+      "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I have been investing in stocks for the last 8 years."
+    }
+  ],
+  "llm_usage": null
+}
+
+Current Stage: Client Profile
+Stage Completed: False
+Next Question: Have you attended any webinars or watched videos related to investing?
+Stage Pitch:
+{
+  "pitch": "Now shift the conversation to client profiling. First acknowledge the client, then ask about their existing portfolio and how much they are planning to invest.",
+  "objective": "Collect important client profile details",
+  "covered_items_summary": "Client has already shared stock market experience.",
+  "focus_items": [
+    "existing_portfolio",
+    "investment_amount",
+    "investment_horizon"
+  ],
+  "next_question": "Can you tell me about your current portfolio size and how much you are planning to invest?",
+  "reason": "Stage changed from Introduction to Client Profile",
+  "llm_usage": {
+    "agent": "stage_pitch_agent",
+    "llm_calls": 1,
+    "prompt_tokens": 295,
+    "completion_tokens": 117,
+    "total_tokens": 412
+  }
+}
+
+
+======================================================================
+EXAMPLE #3
+Speaker: customer
+Transcript: I currently have a portfolio of around 2 crore rupees.
+
+RESULT:
+{
+  "stage_detection": {
+    "stage": "Client Profile",
+    "confidence": 0.95,
+    "stage_scores": {
+      "Introduction": 0.02,
+      "Client Profile": 0.95,
+      "Awareness": 0.05,
+      "Plan Discussion": 0.1,
+      "Cost": 0.01,
+      "Advisory Services": 0.01,
+      "Closing": 0.01
+    },
+    "reason": "Customer is providing details about their portfolio size.",
+    "evidence": [
+      "portfolio of around 2 crore rupees"
+    ],
+    "llm_usage": {
+      "agent": "call_stage_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 1101,
+      "completion_tokens": 129,
+      "total_tokens": 1230
+    },
+    "previous_stage": "Client Profile",
+    "stage_changed": false,
+    "from_stage": "Client Profile",
+    "to_stage": null,
+    "jump_type": "same",
+    "large_jump": false,
+    "transition_allowed": true,
+    "conversation_window_size": 2
+  },
+  "active_stage": "Client Profile",
+  "stage_completed": false,
+  "checklist": {
+    "stage": "Client Profile",
+    "updated_status": {
+      "existing_portfolio": [
+        "around 2 crore rupees"
+      ]
+    },
+    "covered_items": [
+      "client_experience",
+      "existing_portfolio"
+    ],
+    "missing_items": [
+      "webinar_awareness",
+      "preferred_plan",
+      "investment_amount",
+      "investment_type",
+      "swp_requirement",
+      "investment_horizon",
+      "debt_preference",
+      "existing_broker"
+    ],
+    "next_best_question": "What is your preferred investment amount?",
+    "reason": "Investment amount is crucial for understanding the client's financial capacity.",
+    "llm_usage": {
+      "agent": "checklist_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 514,
+      "completion_tokens": 131,
+      "total_tokens": 645
+    },
+    "final_status": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [
+        "around 2 crore rupees"
+      ],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    },
+    "completion_score": 0.2,
+    "completion_percent": 20.0
+  },
+  "stage_pitch": null,
+  "suggested_question": "What is your preferred investment amount?",
+  "checklist_status_by_stage": {
+    "Introduction": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    },
+    "Client Profile": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [
+        "around 2 crore rupees"
+      ],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    }
+  },
+  "next_best_question": "What is your preferred investment amount?",
+  "conversation_window": [
+    {
+      "speaker": "advisor",
+      "stage": "Introduction",
+      "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I have been investing in stocks for the last 8 years."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I currently have a portfolio of around 2 crore rupees."
+    }
+  ],
+  "llm_usage": null
+}
+
+Current Stage: Client Profile
+Stage Completed: False
+Next Question: What is your preferred investment amount?
+Suggested Question: What is your preferred investment amount?
+
+
+======================================================================
+EXAMPLE #4
+Speaker: customer
+Transcript: What is NIFTY ETF and how hedging works?
+
+RESULT:
+{
+  "stage_detection": {
+    "stage": "Awareness",
+    "confidence": 0.85,
+    "stage_scores": {
+      "Introduction": 0.02,
+      "Client Profile": 0.05,
+      "Awareness": 0.85,
+      "Plan Discussion": 0.05,
+      "Cost": 0.01,
+      "Advisory Services": 0.01,
+      "Closing": 0.01
+    },
+    "reason": "Customer is asking about financial concepts related to NIFTY ETF and hedging.",
+    "evidence": [
+      "What is NIFTY ETF",
+      "how hedging works"
+    ],
+    "llm_usage": {
+      "agent": "call_stage_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 1137,
+      "completion_tokens": 141,
+      "total_tokens": 1278
+    },
+    "previous_stage": "Client Profile",
+    "stage_changed": true,
+    "from_stage": "Client Profile",
+    "to_stage": "Awareness",
+    "jump_type": "forward",
+    "large_jump": false,
+    "transition_allowed": true,
+    "conversation_window_size": 3
+  },
+  "active_stage": "Awareness",
+  "stage_completed": false,
+  "checklist": {
+    "stage": "Awareness",
+    "updated_status": {
+      "nifty_etf": [
+        "NIFTY ETF explained"
+      ],
+      "hedging": [
+        "Hedging explained"
+      ]
+    },
+    "covered_items": [
+      "nifty_etf",
+      "hedging"
+    ],
+    "missing_items": [
+      "nifty",
+      "debt",
+      "downside_protection",
+      "futures",
+      "synthetic_futures",
+      "risk_reward",
+      "market_fluctuation",
+      "interest_arbitrage",
+      "sip",
+      "swp"
+    ],
+    "next_best_question": "Can you explain what NIFTY is?",
+    "reason": "NIFTY is a fundamental concept that is missing from the current checklist status.",
+    "llm_usage": {
+      "agent": "checklist_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 533,
+      "completion_tokens": 165,
+      "total_tokens": 698
+    },
+    "final_status": {
+      "nifty": [],
+      "nifty_etf": [
+        "NIFTY ETF explained"
+      ],
+      "debt": [],
+      "downside_protection": [],
+      "hedging": [
+        "Hedging explained"
+      ],
+      "futures": [],
+      "synthetic_futures": [],
+      "risk_reward": [],
+      "market_fluctuation": [],
+      "interest_arbitrage": [],
+      "sip": [],
+      "swp": []
+    },
+    "completion_score": 0.17,
+    "completion_percent": 17.0
+  },
+  "stage_pitch": {
+    "pitch": "Now, guide the conversation towards understanding the client's investment strategy. Start by explaining the concept of NIFTY and how it relates to market fluctuations. Then, introduce the idea of debt instruments and how they can provide downside protection in volatile markets.",
+    "objective": "Educate the client on NIFTY and debt instruments while discussing risk management strategies.",
+    "covered_items_summary": "Client has already learned about NIFTY ETF and hedging.",
+    "focus_items": [
+      "nifty",
+      "debt",
+      "downside_protection",
+      "market_fluctuation"
+    ],
+    "next_question": "How do you currently manage market fluctuations in your investments, and are you familiar with using debt instruments for downside protection?",
+    "reason": "Transitioning to a deeper understanding of investment strategies and risk management.",
+    "llm_usage": {
+      "agent": "stage_pitch_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 303,
+      "completion_tokens": 169,
+      "total_tokens": 472
+    }
+  },
+  "suggested_question": null,
+  "checklist_status_by_stage": {
+    "Introduction": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    },
+    "Client Profile": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [
+        "around 2 crore rupees"
+      ],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    },
+    "Awareness": {
+      "nifty": [],
+      "nifty_etf": [
+        "NIFTY ETF explained"
+      ],
+      "debt": [],
+      "downside_protection": [],
+      "hedging": [
+        "Hedging explained"
+      ],
+      "futures": [],
+      "synthetic_futures": [],
+      "risk_reward": [],
+      "market_fluctuation": [],
+      "interest_arbitrage": [],
+      "sip": [],
+      "swp": []
+    }
+  },
+  "next_best_question": "Can you explain what NIFTY is?",
+  "conversation_window": [
+    {
+      "speaker": "advisor",
+      "stage": "Introduction",
+      "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I have been investing in stocks for the last 8 years."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I currently have a portfolio of around 2 crore rupees."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Awareness",
+      "text": "What is NIFTY ETF and how hedging works?"
+    }
+  ],
+  "llm_usage": null
+}
+
+Current Stage: Awareness
+Stage Completed: False
+Next Question: Can you explain what NIFTY is?
+Stage Pitch:
+{
+  "pitch": "Now, guide the conversation towards understanding the client's investment strategy. Start by explaining the concept of NIFTY and how it relates to market fluctuations. Then, introduce the idea of debt instruments and how they can provide downside protection in volatile markets.",
+  "objective": "Educate the client on NIFTY and debt instruments while discussing risk management strategies.",
+  "covered_items_summary": "Client has already learned about NIFTY ETF and hedging.",
+  "focus_items": [
+    "nifty",
+    "debt",
+    "downside_protection",
+    "market_fluctuation"
+  ],
+  "next_question": "How do you currently manage market fluctuations in your investments, and are you familiar with using debt instruments for downside protection?",
+  "reason": "Transitioning to a deeper understanding of investment strategies and risk management.",
+  "llm_usage": {
+    "agent": "stage_pitch_agent",
+    "llm_calls": 1,
+    "prompt_tokens": 303,
+    "completion_tokens": 169,
+    "total_tokens": 472
+  }
+}
+
+
+======================================================================
+EXAMPLE #5
+Speaker: customer
+Transcript: What are your advisory charges and brokerage?
+
+RESULT:
+{
+  "stage_detection": {
+    "stage": "Cost",
+    "confidence": 0.95,
+    "stage_scores": {
+      "Introduction": 0.01,
+      "Client Profile": 0.02,
+      "Awareness": 0.05,
+      "Plan Discussion": 0.03,
+      "Cost": 0.95,
+      "Advisory Services": 0.03,
+      "Closing": 0.01
+    },
+    "reason": "Customer is inquiring about advisory charges and brokerage fees.",
+    "evidence": [
+      "What are your advisory charges",
+      "brokerage"
+    ],
+    "llm_usage": {
+      "agent": "call_stage_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 1169,
+      "completion_tokens": 132,
+      "total_tokens": 1301
+    },
+    "previous_stage": "Awareness",
+    "stage_changed": true,
+    "from_stage": "Awareness",
+    "to_stage": "Cost",
+    "jump_type": "forward",
+    "large_jump": true,
+    "transition_allowed": true,
+    "conversation_window_size": 4
+  },
+  "active_stage": "Cost",
+  "stage_completed": false,
+  "checklist": {
+    "stage": "Cost",
+    "updated_status": {},
+    "covered_items": [],
+    "missing_items": [
+      "annual_cost",
+      "advisory_cost",
+      "one_time_cost",
+      "sip_cost",
+      "net_cost",
+      "hedging_cost",
+      "forwarding_cost",
+      "brokerage_cost",
+      "tax_implication"
+    ],
+    "next_best_question": "Can you provide details on your advisory charges?",
+    "reason": "The transcript mentions advisory charges but does not provide specific values.",
+    "llm_usage": {
+      "agent": "checklist_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 477,
+      "completion_tokens": 114,
+      "total_tokens": 591
+    },
+    "final_status": {
+      "annual_cost": [],
+      "advisory_cost": [],
+      "one_time_cost": [],
+      "sip_cost": [],
+      "net_cost": [],
+      "hedging_cost": [],
+      "forwarding_cost": [],
+      "brokerage_cost": [],
+      "tax_implication": []
+    },
+    "completion_score": 0.0,
+    "completion_percent": 0.0
+  },
+  "stage_pitch": {
+    "pitch": "Now, guide the client through understanding the costs associated with your services. Start by explaining the advisory charges and brokerage fees, then inquire about their expectations regarding annual costs and any one-time fees they might anticipate.",
+    "objective": "Clarify the cost structure and gather detailed information on client expectations.",
+    "covered_items_summary": "Client has inquired about advisory charges and brokerage.",
+    "focus_items": [
+      "annual_cost",
+      "advisory_cost",
+      "one_time_cost",
+      "sip_cost",
+      "net_cost",
+      "hedging_cost",
+      "forwarding_cost",
+      "brokerage_cost",
+      "tax_implication"
+    ],
+    "next_question": "What are your expectations regarding annual costs and any one-time fees?",
+    "reason": "Stage changed from Awareness to Cost",
+    "llm_usage": {
+      "agent": "stage_pitch_agent",
+      "llm_calls": 1,
+      "prompt_tokens": 285,
+      "completion_tokens": 162,
+      "total_tokens": 447
+    }
+  },
+  "suggested_question": null,
+  "checklist_status_by_stage": {
+    "Introduction": {
+      "introduced_self": [
+        "Mahesh calling from Fin Ideas"
+      ],
+      "introduced_company": [
+        "Fin Ideas"
+      ],
+      "stated_purpose": [],
+      "sebi_disclosure": [],
+      "no_return_promise": []
+    },
+    "Client Profile": {
+      "client_experience": [
+        "8 years"
+      ],
+      "webinar_awareness": [],
+      "existing_portfolio": [
+        "around 2 crore rupees"
+      ],
+      "preferred_plan": [],
+      "investment_amount": [],
+      "investment_type": [],
+      "swp_requirement": [],
+      "investment_horizon": [],
+      "debt_preference": [],
+      "existing_broker": []
+    },
+    "Awareness": {
+      "nifty": [],
+      "nifty_etf": [
+        "NIFTY ETF explained"
+      ],
+      "debt": [],
+      "downside_protection": [],
+      "hedging": [
+        "Hedging explained"
+      ],
+      "futures": [],
+      "synthetic_futures": [],
+      "risk_reward": [],
+      "market_fluctuation": [],
+      "interest_arbitrage": [],
+      "sip": [],
+      "swp": []
+    },
+    "Cost": {
+      "annual_cost": [],
+      "advisory_cost": [],
+      "one_time_cost": [],
+      "sip_cost": [],
+      "net_cost": [],
+      "hedging_cost": [],
+      "forwarding_cost": [],
+      "brokerage_cost": [],
+      "tax_implication": []
+    }
+  },
+  "next_best_question": "Can you provide details on your advisory charges?",
+  "conversation_window": [
+    {
+      "speaker": "advisor",
+      "stage": "Introduction",
+      "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I have been investing in stocks for the last 8 years."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Client Profile",
+      "text": "I currently have a portfolio of around 2 crore rupees."
+    },
+    {
+      "speaker": "customer",
+      "stage": "Awareness",
+      "text": "What is NIFTY ETF and how hedging works?"
+    },
+    {
+      "speaker": "customer",
+      "stage": "Cost",
+      "text": "What are your advisory charges and brokerage?"
+    }
+  ],
+  "llm_usage": null
+}
+
+Current Stage: Cost
+Stage Completed: False
+Next Question: Can you provide details on your advisory charges?
+Stage Pitch:
+{
+  "pitch": "Now, guide the client through understanding the costs associated with your services. Start by explaining the advisory charges and brokerage fees, then inquire about their expectations regarding annual costs and any one-time fees they might anticipate.",
+  "objective": "Clarify the cost structure and gather detailed information on client expectations.",
+  "covered_items_summary": "Client has inquired about advisory charges and brokerage.",
+  "focus_items": [
+    "annual_cost",
+    "advisory_cost",
+    "one_time_cost",
+    "sip_cost",
+    "net_cost",
+    "hedging_cost",
+    "forwarding_cost",
+    "brokerage_cost",
+    "tax_implication"
+  ],
+  "next_question": "What are your expectations regarding annual costs and any one-time fees?",
+  "reason": "Stage changed from Awareness to Cost",
+  "llm_usage": {
+    "agent": "stage_pitch_agent",
+    "llm_calls": 1,
+    "prompt_tokens": 285,
+    "completion_tokens": 162,
+    "total_tokens": 447
+  }
+}
+
+

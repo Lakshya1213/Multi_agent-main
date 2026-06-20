@@ -1,0 +1,574 @@
+
+--- Processing Turn 1: Worker ---
+Text: The one lot Nifty future that we buy has an equivalent of 16 lakh exposure in the Nifty index. That means if Nifty goes up, you will be earning on 16 lakh.
+2026-06-19 14:50:51.957 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:50:51.969 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:50:51.969 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:50:51.970 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:50:53.893 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Purpose/Stage Debug] call=test_sequential_env_session status=insufficient_evidence call_purpose=NA stage_hint=NA purpose_conf=0.0 stage_conf=0.0 reason= | thresholds: purpose>=0.1 stage>=0.1
+2026-06-19 14:50:59.979 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8008.5
+2026-06-19 14:50:59.980 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8011.0
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index']
+What Advisor Should Ask Next: 
+Turn Count: 1
+Intelligence Status: initial_purpose_stage_insufficient_rule_based_stage_fallback
+
+--- Processing Turn 2: Worker ---
+Text: To have Nifty ETF account, the minimum investment is around 30 lakh rupees. So what we do, we simply buy 16 lakh of Nifty ETF. We buy one lot of Nifty futures, so that completes the 32 lakh, that is 2 lots of Nifty exposure and hedge it with 2 put options.
+2026-06-19 14:50:59.982 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:00.003 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:00.004 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:00.004 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:00.015 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:05.028 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5023.4
+2026-06-19 14:51:05.029 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5025.3
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 1
+Intelligence Status: topic_same
+
+--- Processing Turn 3: Customer ---
+Text: Okay, so with 16 lakh you like make portfolio equivalent to 30 lakhs, right?
+2026-06-19 14:51:05.033 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:05.052 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:05.052 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:05.053 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:05.056 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:05.067 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:51:06.621 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1553.7 | query="Can a portfolio created with an investment of 16 lakh be equivalent to 30 lakh in exposure using Nifty ETF and futures?"
+2026-06-19 14:51:06.626 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:51:24.216 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=17588.6 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:51:24.219 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:51:26.075 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1856.0 | answer_len=125 | fallback_used=false
+2026-06-19 14:51:31.137 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=26084.3
+2026-06-19 14:51:31.138 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=26085.6
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 2
+Intelligence Status: topic_same
+
+--- Processing Turn 4: Worker ---
+Text: When we say that you want to create exposure of 30 lakhs, in that case investment will also be 30 lakhs.
+2026-06-19 14:51:31.178 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:31.199 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:31.200 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:31.201 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:31.209 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:38.610 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7408.4
+2026-06-19 14:51:38.610 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7410.2
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 3
+Intelligence Status: topic_same
+
+--- Processing Turn 5: Customer ---
+Text: So if I am just investing only 16 lakhs, how much of that money will you invest in bonds or fixed income?
+2026-06-19 14:51:38.619 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:38.633 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:38.634 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:38.634 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:38.639 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:38.648 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:51:40.619 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1970.6 | query="If I am investing 16 lakhs, how much of that amount will be allocated to bonds or fixed income investments?"
+2026-06-19 14:51:40.622 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:51:40.662 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=38.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:51:40.665 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:51:41.841 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1175.7 | answer_len=752 | fallback_used=true
+2026-06-19 14:51:46.496 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7862.3
+2026-06-19 14:51:46.497 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7863.5
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 4
+Intelligence Status: topic_same
+
+--- Processing Turn 6: Worker ---
+Text: So 90% will go into fixed income and 10% in F&O.
+2026-06-19 14:51:46.531 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:46.549 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:46.550 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:46.550 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:46.562 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:56.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9778.2
+2026-06-19 14:51:56.330 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9779.8
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 5
+Intelligence Status: topic_same
+
+--- Processing Turn 7: Customer ---
+Text: So when you say 90%, how much is the income generated from that fixed income?
+2026-06-19 14:51:56.346 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:51:56.366 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:51:56.367 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:51:56.367 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:51:56.375 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:51:56.384 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:51:57.820 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1435.5 | query="What is the expected income generated from the 90% allocation to fixed income in my investment?"
+2026-06-19 14:51:57.829 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:51:57.874 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=44.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:51:57.877 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:51:58.947 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1069.9 | answer_len=751 | fallback_used=true
+2026-06-19 14:52:04.210 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7842.8
+2026-06-19 14:52:04.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7856.9
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 6
+Intelligence Status: topic_same
+
+--- Processing Turn 8: Worker ---
+Text: Around 10 lakh rupees we will invest in PTC pass through certificate. We advise which PTCs to buy and that gives around 11 to 12 percent returns annually.
+2026-06-19 14:52:04.254 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:04.272 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:04.272 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:04.273 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:04.278 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:09.335 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5061.8
+2026-06-19 14:52:09.335 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5063.4
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 7
+Intelligence Status: topic_same
+
+--- Processing Turn 9: Customer ---
+Text: PTC means what?
+2026-06-19 14:52:09.352 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:09.372 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:09.373 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:09.373 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:09.380 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:09.403 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:52:10.620 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1216.0 | query="What does PTC stand for in the context of investment?"
+2026-06-19 14:52:10.625 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:52:10.687 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=61.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:52:10.691 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:52:11.643 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=952.3 | answer_len=752 | fallback_used=true
+2026-06-19 14:52:16.601 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7227.6
+2026-06-19 14:52:16.602 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7228.8
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 8
+Intelligence Status: topic_same
+
+--- Processing Turn 10: Worker ---
+Text: Pass through certificate. It is kind of an invoice discounting structure. I will share details of that as well and the platform that we use to buy the PTCs so you can explore those details.
+2026-06-19 14:52:16.632 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:16.644 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:16.644 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:16.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:16.649 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:21.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4872.4
+2026-06-19 14:52:21.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4874.3
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 9
+Intelligence Status: topic_same
+
+--- Processing Turn 11: Customer ---
+Text: Okay, so for PTC the returns are around 10 to 12, right? Maximum is 12?
+2026-06-19 14:52:21.537 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:21.558 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:21.559 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:21.559 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:21.566 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:25.514 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:52:27.412 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1898.0 | query="What are the expected returns for Pass Through Certificates (PTCs)? Are they around 10 to 12 percent, with a maximum of 12 percent?"
+2026-06-19 14:52:27.416 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:52:27.455 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=37.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:52:27.458 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:52:28.847 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1389.9 | answer_len=100 | fallback_used=false
+2026-06-19 14:52:33.397 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=11837.4
+2026-06-19 14:52:33.397 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=11838.6
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging']
+What Advisor Should Ask Next: 
+Turn Count: 10
+Intelligence Status: topic_same
+
+--- Processing Turn 12: Worker ---
+Text: Up to 15 is also there but we usually suggest which are the safest PTCs. Companies like IRCTC, their PTCs we buy. So there is no default risk as such.
+2026-06-19 14:52:33.434 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:33.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:33.453 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:33.453 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:33.460 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:38.211 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4757.0
+2026-06-19 14:52:38.212 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4758.8
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 11
+Intelligence Status: topic_same
+
+--- Processing Turn 13: Customer ---
+Text: So you invest 10 lakh in PTC and what about the rest of the money?
+2026-06-19 14:52:38.227 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:38.256 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:38.256 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:38.257 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:38.265 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:38.283 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:52:39.598 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1314.4 | query="What investment options are available for the remaining amount after investing 10 lakh in Pass Through Certificates (PTCs)?"
+2026-06-19 14:52:39.602 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:52:39.630 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=27.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:52:39.631 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:52:40.527 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=895.3 | answer_len=745 | fallback_used=true
+2026-06-19 14:52:44.526 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6269.2
+2026-06-19 14:52:44.527 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6270.8
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 12
+Intelligence Status: topic_same
+
+--- Processing Turn 14: Worker ---
+Text: Around 4 lakh 40 thousand will go into BharatBonds, the ETF available in the demat format. They give around 7.5% interest because you need something for the collateral as well as the margin.
+2026-06-19 14:52:44.562 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:44.579 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:44.580 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:44.580 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:44.590 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:48.756 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4175.1
+2026-06-19 14:52:48.757 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4177.2
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 13
+Intelligence Status: topic_same
+
+--- Processing Turn 15: Worker ---
+Text: This combination will give you around 9 to 10% on average. So that means you are running just less than 2% risk on the entire 16 lakh investment.
+2026-06-19 14:52:48.775 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:48.798 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:48.799 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:48.799 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:48.805 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:54.181 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5382.0
+2026-06-19 14:52:54.182 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5383.6
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 13
+Intelligence Status: topic_same
+
+--- Processing Turn 16: Customer ---
+Text: And the total cost of hedging will be around 2% or 3%?
+2026-06-19 14:52:54.201 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:52:54.221 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:52:54.222 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:52:54.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:52:54.229 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:52:54.242 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:52:55.778 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1535.4 | query="What will be the total cost of hedging for my investment, approximately 2% or 3%?"
+2026-06-19 14:52:55.782 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:52:55.839 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=57.0 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:52:55.841 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:52:57.008 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1167.0 | answer_len=79 | fallback_used=false
+2026-06-19 14:53:01.559 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7336.3
+2026-06-19 14:53:01.561 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7338.7
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 14
+Intelligence Status: topic_same
+
+--- Processing Turn 17: Worker ---
+Text: Correct. If the remaining 90% funds generate 10%, that means we get around 9% back. So the net hedging cost will be around one and a half percent.
+2026-06-19 14:53:01.610 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:01.629 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:01.629 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:01.629 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:01.635 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:10.669 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9039.1
+2026-06-19 14:53:10.671 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9041.4
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 15
+Intelligence Status: topic_same
+
+--- Processing Turn 18: Customer ---
+Text: Okay, and what is your expense ratio, like MER?
+2026-06-19 14:53:10.688 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:10.709 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:10.710 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:10.710 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:10.719 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:10.731 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:53:11.754 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1022.9 | query="What is the expense ratio for the BharatBond product?"
+2026-06-19 14:53:11.761 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:53:11.844 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=82.4 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:53:11.846 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:53:13.083 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1237.1 | answer_len=753 | fallback_used=true
+2026-06-19 14:53:16.609 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5898.7
+2026-06-19 14:53:16.610 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5900.4
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 16
+Intelligence Status: topic_same
+
+--- Processing Turn 19: Worker ---
+Text: We charge 1.5% annually advisory fee. That is a separate expense, 1.5% on the exposure. So on 16 lakhs, the annual fees will come around 24,000 rupees.
+2026-06-19 14:53:16.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:16.668 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:16.669 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:16.670 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:16.678 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:21.642 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4972.3
+2026-06-19 14:53:21.643 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4973.8
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 17
+Intelligence Status: topic_same
+
+--- Processing Turn 20: Worker ---
+Text: I will share the detailed structure of all the plans with minimum investment details. I will also share the PTC portal details and the video where we explain the PTC so you can explore that.
+2026-06-19 14:53:21.658 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:21.681 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:21.682 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:21.683 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:21.691 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:26.233 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4550.2
+2026-06-19 14:53:26.234 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4552.0
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 17
+Intelligence Status: topic_same
+
+--- Processing Turn 21: Worker ---
+Text: If you find it suitable, you can simply start the KYC and take the result during market hours at any point of time. I will mention the KYC link as well.
+2026-06-19 14:53:26.249 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:26.278 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:26.279 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:26.279 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:26.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:31.845 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5565.6
+2026-06-19 14:53:31.846 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5567.1
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 17
+Intelligence Status: topic_same
+
+--- Processing Turn 22: Customer ---
+Text: Okay. Do you send it through WhatsApp or email?
+2026-06-19 14:53:31.865 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:31.886 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:31.887 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:31.887 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:31.894 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:31.906 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:53:33.460 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1553.5 | query=NO_MATCH
+2026-06-19 14:53:33.464 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:53:33.465 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=0.0 | chunks=0
+2026-06-19 14:53:33.466 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:53:33.466 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=0.0 | answer_len=8
+2026-06-19 14:53:38.113 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6225.0
+2026-06-19 14:53:38.113 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6226.7
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 18
+Intelligence Status: topic_same
+
+--- Processing Turn 23: Worker ---
+Text: I am sending it to the email that you have given to us.
+2026-06-19 14:53:38.151 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:38.172 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:38.173 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:38.174 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:38.180 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:42.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4343.8
+2026-06-19 14:53:42.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4345.6
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 19
+Intelligence Status: topic_same
+
+--- Processing Turn 24: Customer ---
+Text: Okay. And do you do it for NRIs? Like OCI card holders from US or Canada?
+2026-06-19 14:53:42.535 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:42.553 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:42.553 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:42.554 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:42.558 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:46.230 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:53:48.211 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1981.1 | query="Do you offer investment services for NRIs, specifically for OCI card holders from the US or Canada?"
+2026-06-19 14:53:48.216 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:53:48.265 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=48.2 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:53:48.269 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:53:49.337 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1068.3 | answer_len=98 | fallback_used=false
+2026-06-19 14:53:53.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10745.8
+2026-06-19 14:53:53.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10747.2
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 20
+Intelligence Status: topic_same
+
+--- Processing Turn 25: Worker ---
+Text: For NRIs, if they have the NRO account, they can easily deal in Indian equity and F&O.
+2026-06-19 14:53:53.332 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:53.349 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:53.349 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:53.349 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:53.360 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:53:58.239 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4889.9
+2026-06-19 14:53:58.240 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4891.5
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 21
+Intelligence Status: topic_same
+
+--- Processing Turn 26: Worker ---
+Text: If they directly want to transfer the funds, we also run AIF category 3 fund, alternative investment fund. If you want to invest 1 crore or more, you can directly transfer the funds to a CNIDA growth fund account, just like mutual funds. Minimum investment there is 1 crore and it will be entirely managed by CNIDA.
+2026-06-19 14:53:58.262 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:53:58.281 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:53:58.281 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:53:58.281 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:53:58.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:09.327 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=11045.2
+2026-06-19 14:54:09.327 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=11046.3
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 21
+Intelligence Status: topic_same
+
+--- Processing Turn 27: Customer ---
+Text: So in this one, I have to do the trades myself, right?
+2026-06-19 14:54:09.348 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:09.365 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:09.366 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:09.367 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:09.376 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:09.386 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:54:14.016 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=4630.5 | query="Do I need to execute the trades myself for the investment options discussed?"
+2026-06-19 14:54:14.021 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:54:14.082 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=59.9 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-19 14:54:14.083 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:54:15.803 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1720.0 | answer_len=145 | fallback_used=false
+2026-06-19 14:54:19.965 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10597.7
+2026-06-19 14:54:19.966 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10600.4
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 22
+Intelligence Status: topic_same
+
+--- Processing Turn 28: Worker ---
+Text: We work as an advisor only. Time to time, what to do and when to do will be advised. When advised, you have to execute the trades in your trading account. Number of trades will not be that frequent, we hardly trade 7 to 8 times in a year.
+2026-06-19 14:54:20.000 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:20.027 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:20.027 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:20.028 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:20.041 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:28.253 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8224.1
+2026-06-19 14:54:28.253 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8226.2
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 23
+Intelligence Status: topic_same
+
+--- Processing Turn 29: Worker ---
+Text: So it is not like a trading strategy, it is a wealth creation strategy. We create the long-term position.
+2026-06-19 14:54:28.270 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:28.284 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:28.285 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:28.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:28.296 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:34.593 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6307.0
+2026-06-19 14:54:34.594 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6309.1
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 23
+Intelligence Status: topic_same
+
+--- Processing Turn 30: Worker ---
+Text: I am sharing the details that will give you more clarity. In case if you have any queries, you can directly call me on this number. My name is Mahesh and I will be your RM from here.
+2026-06-19 14:54:34.614 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:34.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:34.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:34.637 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:34.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:44.860 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10221.9
+2026-06-19 14:54:44.861 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10224.3
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 23
+Intelligence Status: topic_same
+
+--- Processing Turn 31: Customer ---
+Text: Okay, thank you.
+2026-06-19 14:54:44.873 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:44.890 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:44.891 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:44.891 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:44.899 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:54:44.912 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:54:45.873 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=961.2 | query=NO_MATCH
+2026-06-19 14:54:45.880 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:54:45.881 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=0.0 | chunks=0
+2026-06-19 14:54:45.884 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:54:45.885 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=0.0 | answer_len=8
+2026-06-19 14:54:52.176 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7284.9
+2026-06-19 14:54:52.177 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7286.4
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 24
+Intelligence Status: topic_same
+
+--- Processing Turn 32: Worker ---
+Text: Okay, anything else that you would like to know at this moment sir?
+2026-06-19 14:54:52.209 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:54:52.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:54:52.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:54:52.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:54:52.228 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:55:00.519 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8295.6
+2026-06-19 14:55:00.520 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8297.2
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 25
+Intelligence Status: topic_same
+
+--- Processing Turn 33: Customer ---
+Text: No, no, thank you.
+2026-06-19 14:55:00.541 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-19 14:55:00.573 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-19 14:55:00.573 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-19 14:55:00.574 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-19 14:55:00.588 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-19 14:55:00.619 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-19 14:55:01.816 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1197.4 | query=NO_MATCH
+2026-06-19 14:55:01.826 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-19 14:55:01.827 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=0.0 | chunks=0
+2026-06-19 14:55:01.832 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-19 14:55:01.834 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=0.0 | answer_len=8
+2026-06-19 14:55:07.216 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6641.2
+2026-06-19 14:55:07.217 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6643.7
+Active Stage: Awareness
+Checklist Covered Items: ['nifty_or_index', 'hedging', 'risk_reward']
+What Advisor Should Ask Next: 
+Turn Count: 26
+Intelligence Status: topic_same

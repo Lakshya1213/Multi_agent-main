@@ -1,0 +1,7 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Lenovo\\Downloads\\Multi_agent-main\\Multi_agent-main']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [5352] using WatchFiles
+INFO:     Started server process [18572]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 1704.13it/s]

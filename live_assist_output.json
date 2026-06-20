@@ -1,0 +1,419 @@
+[
+    {
+        "turn": 1,
+        "speaker": "advisor",
+        "route": "stage_node",
+        "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir.",
+        "previous_stage": null,
+        "active_stage": "Introduction",
+        "rag_answer": null,
+        "rag_status": null,
+        "rag_metadata": null,
+        "stage_pitch": null,
+        "next_question": "Can you mention that Finideas is SEBI registered?",
+        "suggested_question": "Can you mention that Finideas is SEBI registered?",
+        "stage_completed": false,
+        "checklist": {
+            "stage": "Introduction",
+            "updated_status": {
+                "introduced_self": [
+                    "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir"
+                ],
+                "introduced_company": [
+                    "Finideas"
+                ],
+                "stated_purpose": [
+                    "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir"
+                ]
+            },
+            "covered_items": [
+                "introduced_self",
+                "introduced_company",
+                "stated_purpose"
+            ],
+            "missing_items": [
+                "sebi_disclosure",
+                "no_return_promise"
+            ],
+            "next_best_question": "Can you mention that Finideas is SEBI registered?",
+            "reason": "Fast checklist extraction from transcript",
+            "llm_usage": {
+                "agent": "checklist_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "final_status": {
+                "introduced_self": [
+                    "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir"
+                ],
+                "introduced_company": [
+                    "Finideas"
+                ],
+                "stated_purpose": [
+                    "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir"
+                ],
+                "sebi_disclosure": [],
+                "no_return_promise": []
+            },
+            "completion_score": 0.6,
+            "completion_percent": 60.0
+        },
+        "llm_usage": null
+    },
+    {
+        "turn": 2,
+        "speaker": "customer",
+        "route": "rag_node",
+        "text": "I have been investing in stocks for the last 8 years.",
+        "previous_stage": "Introduction",
+        "active_stage": "Client Profile",
+        "rag_answer": "NO_MATCH",
+        "rag_status": "skipped",
+        "rag_metadata": {
+            "reason": "no_search_terms",
+            "mode": "fast_direct"
+        },
+        "stage_pitch": {
+            "pitch": "Guide the advisor to acknowledge the client and collect portfolio size, investment amount, horizon, SWP need, and broker details.",
+            "objective": "Collect important client profile details",
+            "covered_items_summary": "Covered: client_experience",
+            "focus_items": [
+                "webinar_awareness",
+                "existing_portfolio",
+                "preferred_plan"
+            ],
+            "next_question": "Have you attended our webinar or watched our videos?",
+            "reason": "Stage changed from Introduction to Client Profile",
+            "llm_usage": {
+                "agent": "stage_pitch_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            }
+        },
+        "next_question": "Have you attended our webinar or watched our videos?",
+        "suggested_question": null,
+        "stage_completed": false,
+        "checklist": {
+            "stage": "Client Profile",
+            "updated_status": {
+                "client_experience": [
+                    "8 years"
+                ]
+            },
+            "covered_items": [
+                "client_experience"
+            ],
+            "missing_items": [
+                "webinar_awareness",
+                "existing_portfolio",
+                "preferred_plan",
+                "investment_amount",
+                "investment_type",
+                "swp_requirement",
+                "investment_horizon",
+                "debt_preference",
+                "existing_broker"
+            ],
+            "next_best_question": "Have you attended our webinar or watched our videos?",
+            "reason": "Fast checklist extraction from transcript",
+            "llm_usage": {
+                "agent": "checklist_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "final_status": {
+                "client_experience": [
+                    "8 years"
+                ],
+                "webinar_awareness": [],
+                "existing_portfolio": [
+                    "around 2 crore"
+                ],
+                "preferred_plan": [],
+                "investment_amount": [],
+                "investment_type": [],
+                "swp_requirement": [],
+                "investment_horizon": [],
+                "debt_preference": [],
+                "existing_broker": []
+            },
+            "completion_score": 0.1,
+            "completion_percent": 10.0
+        },
+        "llm_usage": null
+    },
+    {
+        "turn": 3,
+        "speaker": "customer",
+        "route": "rag_node",
+        "text": "I currently have a portfolio of around 2 crore rupees.",
+        "previous_stage": "Client Profile",
+        "active_stage": "Client Profile",
+        "rag_answer": "Relevant knowledge found in the uploaded document: Marathon Plan of ILTS: The investor allocates 50% of their funds in the trading account and not required to put the remaining 50% outside the trading account. For an investment of Rs 100 Marathon Plan of ILTS: ● Investment in Index ETFs & Hedging: Rs. 100 is invested in an ETF & Hedging. This amount is used as collateral to support further investments. ● Buying Futures: Using the collaterals, we buy Index Futures worth Rs.100, creating a portfolio of Rs. 200 in the index. The annual Indicative costs associated with the Marathon Plan are as follows: ● Hedging Cost: 10% of the total exposure value (Double Exposure). ● Futures Forwarding Cost: 5% on full exposure. ● Interest Earned from Debt:...",
+        "rag_status": "ok",
+        "rag_metadata": {
+            "mode": "fast_direct",
+            "provider": "bm25_file",
+            "retrieval_mode": "bm25",
+            "query": "I currently have a portfolio of around 2 crore rupees.",
+            "chunks": 2,
+            "retrieve_duration_ms": 126.00640000164276,
+            "total_duration_ms": 126.00640000164276
+        },
+        "stage_pitch": null,
+        "next_question": "Have you attended our webinar or watched our videos?",
+        "suggested_question": "Have you attended our webinar or watched our videos?",
+        "stage_completed": false,
+        "checklist": {
+            "stage": "Client Profile",
+            "updated_status": {
+                "existing_portfolio": [
+                    "around 2 crore"
+                ]
+            },
+            "covered_items": [
+                "client_experience",
+                "existing_portfolio"
+            ],
+            "missing_items": [
+                "webinar_awareness",
+                "preferred_plan",
+                "investment_amount",
+                "investment_type",
+                "swp_requirement",
+                "investment_horizon",
+                "debt_preference",
+                "existing_broker"
+            ],
+            "next_best_question": "Have you attended our webinar or watched our videos?",
+            "reason": "Fast checklist extraction from transcript",
+            "llm_usage": {
+                "agent": "checklist_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "final_status": {
+                "client_experience": [
+                    "8 years"
+                ],
+                "webinar_awareness": [],
+                "existing_portfolio": [
+                    "around 2 crore"
+                ],
+                "preferred_plan": [],
+                "investment_amount": [],
+                "investment_type": [],
+                "swp_requirement": [],
+                "investment_horizon": [],
+                "debt_preference": [],
+                "existing_broker": []
+            },
+            "completion_score": 0.2,
+            "completion_percent": 20.0
+        },
+        "llm_usage": null
+    },
+    {
+        "turn": 4,
+        "speaker": "customer",
+        "route": "rag_node",
+        "text": "What is NIFTY ETF and how hedging works?",
+        "previous_stage": "Client Profile",
+        "active_stage": "Awareness",
+        "rag_answer": "Relevant knowledge found in the uploaded document: Question: Why do we invest in Debt? How Interest Arbitrage works? We invest an amount equivalent to the exposure in futures in Debt funds. This helps to generate interest arbitrage and reduce the strategy cost. The reason why we generate interest arbitrage is that the cost of future forwarding is less compare to debt fund returns.",
+        "rag_status": "ok",
+        "rag_metadata": {
+            "mode": "fast_direct",
+            "provider": "bm25_file",
+            "retrieval_mode": "bm25",
+            "query": "What is NIFTY ETF and how hedging works?",
+            "chunks": 2,
+            "retrieve_duration_ms": 0.8692000010341872,
+            "total_duration_ms": 0.8692000010341872
+        },
+        "stage_pitch": {
+            "pitch": "Guide the advisor to explain the concept in simple language, then connect it back to the client's investment goal.",
+            "objective": "Clarify investment concepts before product discussion",
+            "covered_items_summary": "Covered: nifty, nifty_etf, hedging",
+            "focus_items": [
+                "debt",
+                "downside_protection",
+                "futures"
+            ],
+            "next_question": "Can you cover debt?",
+            "reason": "Stage changed from Client Profile to Awareness",
+            "llm_usage": {
+                "agent": "stage_pitch_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            }
+        },
+        "next_question": "Can you cover debt?",
+        "suggested_question": null,
+        "stage_completed": false,
+        "checklist": {
+            "stage": "Awareness",
+            "updated_status": {
+                "nifty": [
+                    "What is NIFTY ETF and how hedging works?"
+                ],
+                "nifty_etf": [
+                    "What is NIFTY ETF and how hedging works?"
+                ],
+                "hedging": [
+                    "What is NIFTY ETF and how hedging works?"
+                ]
+            },
+            "covered_items": [
+                "nifty",
+                "nifty_etf",
+                "hedging"
+            ],
+            "missing_items": [
+                "debt",
+                "downside_protection",
+                "futures",
+                "synthetic_futures",
+                "risk_reward",
+                "market_fluctuation",
+                "interest_arbitrage",
+                "sip",
+                "swp"
+            ],
+            "next_best_question": "Can you cover debt?",
+            "reason": "Fast checklist extraction from transcript",
+            "llm_usage": {
+                "agent": "checklist_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "final_status": {
+                "nifty": [
+                    "What is NIFTY ETF and how hedging works?"
+                ],
+                "nifty_etf": [
+                    "What is NIFTY ETF and how hedging works?"
+                ],
+                "debt": [],
+                "downside_protection": [],
+                "hedging": [
+                    "What is NIFTY ETF and how hedging works?"
+                ],
+                "futures": [],
+                "synthetic_futures": [],
+                "risk_reward": [],
+                "market_fluctuation": [],
+                "interest_arbitrage": [],
+                "sip": [],
+                "swp": []
+            },
+            "completion_score": 0.25,
+            "completion_percent": 25.0
+        },
+        "llm_usage": null
+    },
+    {
+        "turn": 5,
+        "speaker": "customer",
+        "route": "rag_node",
+        "text": "What are your advisory charges and brokerage?",
+        "previous_stage": "Awareness",
+        "active_stage": "Cost",
+        "rag_answer": "Relevant knowledge found in the uploaded document: Cost and AMC : Please note that Cost and AMC are different terms. When person ask you about the cost, that means he is asking you about the hedging cost, Future Forwarding Cost and Interest Earned from Debt. And when person ask you about the fees, charges or AMC, that means he is asking you about the AMC fees slab. So provide the below given AMC fees slab whenever people ask for fees or charges of Finideas or AMC etc. AMC: Finideas AMC Fees slab for Relax Plan, Comfort Plan, Basic Plan, Power Booster Plan or Dynamic Plan of ILTS is as below: ● For exposure value below Rs. 1 Crore: 0.75% of the exposure value for six months. ● For exposure value between Rs. 1 Crore and Rs. 5 Crore: 0.625% of...",
+        "rag_status": "ok",
+        "rag_metadata": {
+            "mode": "fast_direct",
+            "provider": "bm25_file",
+            "retrieval_mode": "bm25",
+            "query": "What are your advisory charges and brokerage?",
+            "chunks": 2,
+            "retrieve_duration_ms": 0.6909000003361143,
+            "total_duration_ms": 0.6909000003361143
+        },
+        "stage_pitch": {
+            "pitch": "Guide the advisor to explain advisory charges, brokerage, taxes, and any other costs clearly.",
+            "objective": "Explain charges clearly",
+            "covered_items_summary": "Covered: advisory_cost, brokerage_cost",
+            "focus_items": [
+                "annual_cost",
+                "one_time_cost",
+                "sip_cost"
+            ],
+            "next_question": "Can you explain the annual cost?",
+            "reason": "Stage changed from Awareness to Cost",
+            "llm_usage": {
+                "agent": "stage_pitch_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            }
+        },
+        "next_question": "Can you explain the annual cost?",
+        "suggested_question": null,
+        "stage_completed": false,
+        "checklist": {
+            "stage": "Cost",
+            "updated_status": {
+                "advisory_cost": [
+                    "What are your advisory charges and brokerage?"
+                ],
+                "brokerage_cost": [
+                    "What are your advisory charges and brokerage?"
+                ]
+            },
+            "covered_items": [
+                "advisory_cost",
+                "brokerage_cost"
+            ],
+            "missing_items": [
+                "annual_cost",
+                "one_time_cost",
+                "sip_cost",
+                "net_cost",
+                "hedging_cost",
+                "forwarding_cost",
+                "tax_implication"
+            ],
+            "next_best_question": "Can you explain the annual cost?",
+            "reason": "Fast checklist extraction from transcript",
+            "llm_usage": {
+                "agent": "checklist_agent",
+                "llm_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "final_status": {
+                "annual_cost": [],
+                "advisory_cost": [
+                    "What are your advisory charges and brokerage?"
+                ],
+                "one_time_cost": [],
+                "sip_cost": [],
+                "net_cost": [],
+                "hedging_cost": [],
+                "forwarding_cost": [],
+                "brokerage_cost": [
+                    "What are your advisory charges and brokerage?"
+                ],
+                "tax_implication": []
+            },
+            "completion_score": 0.22,
+            "completion_percent": 22.0
+        },
+        "llm_usage": null
+    }
+]

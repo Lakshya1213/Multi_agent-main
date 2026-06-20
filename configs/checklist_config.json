@@ -1,0 +1,115 @@
+{
+  "Introduction": {
+    "introduced_self": "Seller introduced themselves",
+    "introduced_company": "Seller introduced Finideas",
+    "stated_purpose": "Seller explained purpose of call",
+    "sebi_disclosure": "Seller positioned Finideas as SEBI registered advisor",
+    "no_return_promise": "Seller did not promise guaranteed returns"
+  },
+
+  "Client Profile": {
+    "client_experience": "Client experience in stock market/trading",
+    "webinar_awareness": "Attended webinar or watched videos",
+    "existing_portfolio": "Existing portfolio discussed",
+    "preferred_plan": "Preferred plan discussed",
+    "investment_amount": "Investment amount captured",
+    "investment_type": "One-time or recurring investment preference",
+    "swp_requirement": "SWP requirement captured",
+    "investment_horizon": "Investment horizon captured",
+    "debt_preference": "Preferred debt instrument",
+    "existing_broker": "Existing broker discussed",
+    "investment_purpose": "Investment purpose captured",
+    "expected_returns": "Expected returns captured",
+    "risk_appetite": "Risk appetite captured",
+    "downside_expectation": "Downside expectation captured",
+    "collateral_availability": "Collateral availability checked",
+    "sip_comfort": "SIP comfort checked",
+    "preferred_product": "Preferred product identified"
+  },
+
+  "Awareness": {
+    "nifty": "NIFTY explained",
+    "nifty_etf": "NIFTY ETF explained",
+    "debt": "Debt instruments explained",
+    "downside_protection": "Downside protection explained",
+    "hedging": "Hedging explained",
+    "futures": "Futures explained",
+    "synthetic_futures": "Synthetic futures explained",
+    "risk_reward": "Risk reward explained",
+    "market_fluctuation": "Market fluctuations explained",
+    "interest_arbitrage": "Interest arbitrage explained",
+    "sip": "SIP explained",
+    "swp": "SWP explained",
+    "downside_risk": "Downside risk disclosed",
+    "market_risk": "Market fluctuation disclosed",
+    "hedging_disclosure": "Hedging explained as protection, not guarantee",
+    "leverage_risk": "Leverage risk explained",
+    "no_guaranteed_returns": "No guaranteed returns stated",
+    "risk_profile_match": "Suitability linked to risk profile",
+    "investment_horizon_disclosure": "5-10 year horizon explained"
+  },
+
+  "Plan Discussion": {
+    "product_name": "Product name explained",
+    "product_structure": "Product structure explained",
+    "minimum_investment": "Minimum investment explained",
+    "allocation_structure": "Allocation structure explained",
+    "trading_account_requirement": "Trading account requirement explained",
+    "outside_investment_requirement": "Outside investment requirement explained",
+    "sip_requirement": "SIP requirement explained",
+    "swp_availability": "SWP availability explained",
+    "investment_horizon": "Investment horizon explained",
+    "risk_explained": "Risk explained",
+    "withdrawal_explained": "Withdrawal explained",
+    "suitability_explained": "Suitability explained",
+    "product_comparison": "Product comparison explained",
+    "plan_clarity": "Plan clarity confirmed"
+  },
+
+  "Cost": {
+    "annual_cost": "Annual cost explained",
+    "advisory_cost": "Advisory cost explained",
+    "one_time_cost": "One-time cost explained",
+    "sip_cost": "SIP cost explained",
+    "net_cost": "Net cost explained",
+    "hedging_cost": "Hedging cost explained",
+    "forwarding_cost": "Forwarding cost explained",
+    "brokerage_cost": "Brokerage cost explained",
+    "tax_implication": "Tax implication explained",
+    "cost_explained": "Cost explained",
+    "cost_objection": "Cost objection handled"
+  },
+
+  "Advisory Services": {
+    "research_support": "Research support explained",
+    "broker_support": "Broker support explained",
+    "api_integration": "API integration explained",
+    "advisor_support": "Advisor support explained",
+    "execution_process": "Trade execution process explained",
+    "portal_access": "Portal or platform access explained",
+    "communication_channel": "WhatsApp or email communication explained",
+    "nri_support": "NRI or OCI support explained",
+    "sip_objection": "SIP objection handled",
+    "lockin_objection": "Lock-in objection handled",
+    "risk_objection": "Risk objection handled",
+    "collateral_objection": "Collateral objection handled",
+    "market_timing_objection": "Market timing objection handled",
+    "withdrawal_objection": "Withdrawal objection handled"
+  },
+
+  "Closing": {
+    "next_steps": "Next steps discussed",
+    "kyc": "KYC discussed",
+    "kyc_before_recommendation": "KYC positioned before recommendation",
+    "app_download": "App download discussed",
+    "webinar": "Webinar suggested if needed",
+    "followup_meeting": "Follow-up meeting scheduled",
+    "fund_initiation": "Fund initiation discussed",
+    "client_commitment": "Client commitment captured",
+    "budget_match": "Budget fit confirmed",
+    "urgency": "Urgency identified",
+    "purpose_match": "Purpose fit confirmed",
+    "timeline": "Timeline identified",
+    "next_action_readiness": "Readiness for next action confirmed"
+  }
+}
