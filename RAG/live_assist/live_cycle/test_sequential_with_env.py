@@ -74,46 +74,46 @@ async def main():
     {"speaker": "Worker", "text": "We can definitely assist."},
 
     {"speaker": "Customer", "text": "Is the loan application completely online, or will I have to visit a bank branch?"},
-    {"speaker": "Worker", "text": "Mostly online."},
+    {"speaker": "Worker", "text": "Mostly online."}
 
-    {"speaker": "Customer", "text": "Which banks do you work with? I’d like to compare interest rates."},
-    {"speaker": "Worker", "text": "We have multiple banking partners."},
+    # {"speaker": "Customer", "text": "Which banks do you work with? I’d like to compare interest rates."},
+    # {"speaker": "Worker", "text": "We have multiple banking partners."},
 
-    {"speaker": "Customer", "text": "What’s the minimum loan amount someone can get? And what’s the maximum repayment period?"},
-    {"speaker": "Worker", "text": "That depends on eligibility."},
+    # {"speaker": "Customer", "text": "What’s the minimum loan amount someone can get? And what’s the maximum repayment period?"},
+    # {"speaker": "Worker", "text": "That depends on eligibility."},
 
-    {"speaker": "Customer", "text": "After submitting the documents, how long does approval usually take?"},
-    {"speaker": "Worker", "text": "Usually quite fast."},
+    # {"speaker": "Customer", "text": "After submitting the documents, how long does approval usually take?"},
+    # {"speaker": "Worker", "text": "Usually quite fast."},
 
-    {"speaker": "Customer", "text": "I’ll also need insurance for the car."},
-    {"speaker": "Worker", "text": "Sure."},
+    # {"speaker": "Customer", "text": "I’ll also need insurance for the car."},
+    # {"speaker": "Worker", "text": "Sure."},
 
-    {"speaker": "Customer", "text": "I always get confused between third-party insurance and comprehensive insurance. Could you explain the difference?"},
-    {"speaker": "Worker", "text": "Of course."},
+    # {"speaker": "Customer", "text": "I always get confused between third-party insurance and comprehensive insurance. Could you explain the difference?"},
+    # {"speaker": "Worker", "text": "Of course."},
 
-    {"speaker": "Customer", "text": "Can I compare policies from different insurance companies before choosing one?"},
-    {"speaker": "Worker", "text": "Yes."},
+    # {"speaker": "Customer", "text": "Can I compare policies from different insurance companies before choosing one?"},
+    # {"speaker": "Worker", "text": "Yes."},
 
-    {"speaker": "Customer", "text": "Once I make the payment, do I receive the policy immediately, or does it take a few days?"},
-    {"speaker": "Worker", "text": "It is generally quick."},
+    # {"speaker": "Customer", "text": "Once I make the payment, do I receive the policy immediately, or does it take a few days?"},
+    # {"speaker": "Worker", "text": "It is generally quick."},
 
-    {"speaker": "Customer", "text": "By the way, how reliable is CarDekho? There are so many websites these days, so I just wanted to know a little about the company."},
-    {"speaker": "Worker", "text": "Happy to share."},
+    # {"speaker": "Customer", "text": "By the way, how reliable is CarDekho? There are so many websites these days, so I just wanted to know a little about the company."},
+    # {"speaker": "Worker", "text": "Happy to share."},
 
-    {"speaker": "Customer", "text": "How many people actually use CarDekho every month?"},
-    {"speaker": "Worker", "text": "We have a very large user base."},
+    # {"speaker": "Customer", "text": "How many people actually use CarDekho every month?"},
+    # {"speaker": "Worker", "text": "We have a very large user base."},
 
-    {"speaker": "Customer", "text": "Do you only operate in India, or are you present in other countries as well?"},
-    {"speaker": "Worker", "text": "We have an international presence too."},
+    # {"speaker": "Customer", "text": "Do you only operate in India, or are you present in other countries as well?"},
+    # {"speaker": "Worker", "text": "We have an international presence too."},
 
-    {"speaker": "Customer", "text": "I also keep hearing that CarDekho uses AI. Apart from recommending cars, where else is AI used?"},
-    {"speaker": "Worker", "text": "AI is used across several services."},
+    # {"speaker": "Customer", "text": "I also keep hearing that CarDekho uses AI. Apart from recommending cars, where else is AI used?"},
+    # {"speaker": "Worker", "text": "AI is used across several services."},
 
-    {"speaker": "Customer", "text": "Does AI also help while approving loans or detecting fraud?"},
-    {"speaker": "Worker", "text": "Yes, it does."},
+    # {"speaker": "Customer", "text": "Does AI also help while approving loans or detecting fraud?"},
+    # {"speaker": "Worker", "text": "Yes, it does."},
 
-    {"speaker": "Customer", "text": "That’s interesting. If I decide to go ahead today, what would be the first step for me?"},
-    {"speaker": "Worker", "text": "I’d be happy to guide you through the process."}
+    # {"speaker": "Customer", "text": "That’s interesting. If I decide to go ahead today, what would be the first step for me?"},
+    # {"speaker": "Worker", "text": "I’d be happy to guide you through the process."}
 ]
     
     # Redirect all print output to file AND console at the same time

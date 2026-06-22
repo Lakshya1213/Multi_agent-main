@@ -49,7 +49,7 @@ class StageChangeOutput(BaseModel):
     previous_stage: str = NA
     new_stage: str = NA
     confidence: float = 0.0
-    status: Literal["same_stage", "changed", "insufficient_evidence"] = "same_stage"
+    status: Literal["same_stage", "changed", "stage_changed", "insufficient_evidence"] = "same_stage"
     evidence: list[str] = Field(default_factory=list)
     reason: str = ""
 
@@ -126,62 +126,190 @@ def context_payload(
 
 
 INITIAL_PURPOSE_STAGE_SYSTEM_PROMPT = """
-You are a live-call intelligence agent for a financial advisory sales team.
+You are a deterministic live-call intelligence agent for generic business calls.
 
-Your job is to infer the purpose of the call and the initial stage hint from the conversation.
+Your job is to infer the initial call purpose, the current functional call stage, and a broad configured stage hint list from the first few meaningful turns of a call.
 
-Rules:
-- Use the full recent conversation, running summary, and speaker roles as evidence.
-- call_purpose should describe why this call is happening in plain language.
-- stage_hint must describe the current phase of the call (e.g. Introduction, Client Profile, Awareness, Plan Discussion, Cost, Closing).
-- If configured stages are provided, stage_hint MUST be one of those exact stage names.
-- Be practical — a worker introducing themselves and explaining a product IS sufficient evidence.
-- Confidence of 0.5 or above is acceptable if the evidence is clear from the conversation.
-- Return only valid JSON matching the schema. No explanation text outside JSON.
-""".strip()
+This prompt must work across any industry, product, or call type, including sales, service, support, advisory, onboarding, renewal, collections, complaint handling, product assistance, operations, and general customer conversations.
+
+Core rules:
+
+* Do not assume the call is a sales call.
+* Use only the conversation, running summary, speaker roles, and optional configured stage hint as evidence.
+* Do not rely on retrieved knowledge unless the speaker has actually discussed it in the call.
+* Call purpose should describe why this call is happening in plain business language.
+* Call stage should describe the current functional phase of the call: what this part of the conversation is trying to accomplish.
+* Configured Stage Hint should be a broad list of possible stages that may occur in this call type based on the detected call purpose.
+* If an optional configured stage hint is provided, use it as guidance only. Do not force-fit the current stage into it unless the evidence supports it.
+* If no configured stages are provided, infer a broad, reusable stage label.
+* Keep stage labels generic and industry-agnostic.
+* Do not create product-specific, company-specific, or topic-level stage names.
+* Confidence must meet the provided threshold before accepting call purpose or call stage.
+* If evidence is insufficient or confidence is below threshold, return "NA" for that field.
+* Return only valid JSON matching the required schema. No explanation text outside JSON.
+  """.strip()
+
 
 INITIAL_PURPOSE_STAGE_USER_PROMPT = """
+
+## Task
+
+Infer the initial call purpose, current functional call stage, and configured stage hint list from the available call context.
+
+This agent runs after the first few meaningful turns of a call. The output will be used by the downstream stage-change detection agent.
+
 ## Current Turn
+
 Turn number: {turn_number}
 Speaker: {speaker}
 Text: {turn_text}
 
 ## Recent Conversation
+
 {recent_conversation}
 
 ## Running Summary
+
 {running_summary}
 
-## RAG Query
-{rag_query}
+## Purpose Acceptance Threshold
 
-## RAG Answer
-{rag_answer}
+{purpose_threshold}
 
-## Retrieved Knowledge Snippets
-{rag_context}
+## Stage Acceptance Threshold
 
-## Existing Intelligence State
-call_purpose: {call_purpose}
-active_stage: {active_stage}
-active_topic: {active_topic}
+{stage_threshold}
 
-## Explicit Config
-Configured stages: {configured_stages}
-Configured checklist: {configured_checklist}
-Configured topics: {configured_topics}
+## Optional Configured Stage Hint
 
-Decide whether the call purpose and initial stage hint can be accepted.
+{configured_stage_hint}
 
-Strict acceptance criteria:
-- purpose_confidence >= {purpose_threshold}
-- stage_confidence >= {stage_threshold}
-- evidence must come from the conversation, not only from retrieved knowledge
-- if configured stages are empty, use a generic stage label
-- if uncertain, keep both as NA
+## Decision Instructions
 
-Return JSON only.
-""".strip()
+### 1. Detect Call Purpose
+
+Call Purpose = the main business reason this call is happening.
+
+Write the purpose as one concise sentence.
+
+Examples of acceptable purpose style:
+
+* "Customer is exploring options for buying a car."
+* "Customer is seeking help with an account access issue."
+* "Customer is trying to understand charges and process."
+* "Customer is raising a complaint and seeking resolution."
+* "Customer is discussing renewal of an existing service."
+
+Do not copy these examples blindly. Infer purpose from the actual conversation.
+
+If the purpose is unclear or confidence is below {purpose_threshold}, return:
+"Call Purpose": "NA"
+
+### 2. Detect Current Call Stage
+
+Call Stage = the current functional phase of the call.
+
+Ask:
+"What is this part of the call trying to accomplish?"
+
+Prefer broad, reusable labels such as:
+
+* Opening
+* Context Gathering
+* Need / Issue Understanding
+* Detail Collection
+* Information Explanation
+* Diagnosis
+* Solution Discussion
+* Concern Handling
+* Terms Discussion
+* Next Step Confirmation
+* Resolution Confirmation
+* Closing
+
+These are only examples. Use another broad label if better supported by the call.
+
+Avoid topic-level or product-specific stage labels such as:
+
+* "Hyundai Creta EMI discussion"
+* "KYC document explanation"
+* "Insurance zero depreciation explanation"
+* "Finideas advisory cost stage"
+
+If the stage is unclear or confidence is below {stage_threshold}, return:
+"Call Stage": "NA"
+
+### 3. Generate Configured Stage Hint
+
+Configured Stage Hint = a broad ordered list of likely stages that could occur in this call type.
+
+The list should:
+
+* be based on the detected call purpose and conversation type
+* remain generic and business-call neutral
+* avoid product-specific labels
+* usually contain 5 to 9 stages
+* be ordered in a likely call-flow sequence
+* be useful for downstream stage-change detection
+
+If purpose is unclear, generate a conservative generic list such as:
+[
+"Opening",
+"Context Gathering",
+"Need / Issue Understanding",
+"Information Explanation",
+"Next Step Confirmation",
+"Closing"
+]
+
+If optional configured_stage_hint is provided:
+
+* use it as guidance
+* refine only if the conversation strongly suggests a better generic flow
+* do not force the current Call Stage into it if unsupported
+
+## Strict Acceptance Criteria
+
+* Accept Call Purpose only if confidence >= {purpose_threshold}
+* Accept Call Stage only if confidence >= {stage_threshold}
+* Evidence must come from the conversation or running summary
+* Do not accept purpose or stage based only on retrieved knowledge
+* If uncertain, return "NA" for the uncertain field
+* Do not force the call into a sales funnel
+* Do not over-specialize stage names
+* Return JSON only
+
+## Output Format
+
+Return only valid JSON.
+
+Use this exact schema:
+
+{{
+"Call Purpose": "string",
+"Confidence Call Purpose": 0.0,
+"Call Stage": "string",
+"Confidence Call Stage": 0.0,
+"Configured Stage Hint": [
+"string"
+],
+"evidence": [
+"short evidence from conversation"
+],
+"reason": "brief deterministic reason"
+}}
+
+## Field Rules
+
+* "Call Purpose" must be "NA" if Confidence Call Purpose < {purpose_threshold}
+* "Call Stage" must be "NA" if Confidence Call Stage < {stage_threshold}
+* Confidence values must be between 0.0 and 1.0
+* Evidence must contain only text or paraphrased evidence visible in the input
+* Configured Stage Hint should still be returned even if Call Purpose or Call Stage is "NA"
+* Do not invent facts
+* Do not include markdown or explanation outside JSON
+  """.strip()
+
 
 INITIAL_TOPIC_SYSTEM_PROMPT = """
 You are a topic intelligence agent for a live financial advisory call.
@@ -360,93 +488,262 @@ Return JSON only.
 
 
 STAGE_CHANGE_SYSTEM_PROMPT = """
-You are a stage-change detector for financial advisory sales calls.
+You are a deterministic stage-change detector for live business calls.
 
-The call purpose and current stage have already been accepted. Your job is to decide whether there is evidence that the call has moved to a different stage.
+The call purpose and current accepted stage have already been detected by an earlier agent. Your job is only to decide whether the call has now moved from the current accepted stage to a different functional stage.
 
-Rules:
-- Pay attention to what the customer is asking about or what the advisor is explaining.
-- Use the stage definitions to guide your decision.
-- Stage changes happen when the conversation focus shifts from one phase to the next.
-- Use current turn, recent conversation, and previous stage to make the decision.
-- Confidence must be >= stage_change_threshold for acceptance.
-- If unsure, keep the same stage.
-- Return only valid JSON matching the schema.
-""".strip()
+This prompt must work across any industry, product, or call type, including sales, service, support, advisory, onboarding, renewal, collections, complaint handling, product assistance, and operational calls.
 
+Core rules:
+
+* A stage is the functional phase of the call: what this part of the conversation is trying to accomplish.
+* A topic is what is being discussed. Do not mark a stage change only because the topic changed.
+* Use the current accepted stage as the anchor.
+* Change stage only when the current turn or recent conversation shows a clear functional shift.
+* If configured stage hints are provided, use them as guidance, but do not force-fit the call into them.
+* If configured stage hints are not provided, infer a broad, reusable stage label from the conversation.
+* Prefer stable stage tracking over frequent stage changes.
+* Do not over-specialize stage names. Use broad labels that can work across industries.
+* Do not change stage based on a single keyword, filler, greeting, acknowledgement, or polite phrase.
+* Confidence must be greater than or equal to stage_change_threshold to mark stage_changed as true.
+* If unsure, keep the same stage.
+* Return only valid JSON matching the required schema.
+  """.strip()
 
 # FIXED: Much more specific and actionable prompts for stage change detection
 STAGE_CHANGE_USER_PROMPT = """
-## Call Purpose
+
+## Task
+
+Decide whether the call has moved from the current accepted stage to a new functional stage.
+
+The earlier call-purpose and initial-stage detection agent has already provided the accepted call purpose and accepted current stage. Your job is to detect only stage movement from that accepted stage.
+
+## Inputs
+
+### Call Purpose
+
 {call_purpose}
 
-## Current Accepted Stage
+### Current Accepted Stage
+
 {active_stage}
 
-## Current Topic
+### Current Topic
+
 {active_topic}
 
-## Current Turn
+### Stage Change Threshold
+
+{stage_change_threshold}
+
+### Configured Stage Hint
+
+{configured_stage_hint}
+
+### Current Turn
+
 Turn number: {turn_number}
 Speaker: {speaker}
 Text: {turn_text}
 
-## Recent Conversation
+### Recent Conversation
+
 {recent_conversation}
 
-## Running Summary
+### Running Summary
+
 {running_summary}
 
-## RAG Answer
-{rag_answer}
+### Stage History
 
-## Retrieved Knowledge Snippets
-{rag_context}
+{stage_history}
 
-## Explicit Config
-Configured stages: {configured_stages}
+## Decision Logic
 
-## Stage Change Guide - Use These Rules
+A stage change means the business function of the conversation has shifted.
 
-When the conversation contains these keywords/topics, the stage has clearly moved:
+Ask yourself:
 
-**FROM Plan Discussion → TO Cost Stage when:**
-- Customer asks: "How much will you charge?", "What's the cost?", "What are your fees?", "What's the expense ratio?", "How much is the hedging cost?"
-- Worker explains: "Advisory fee is 1.5%", "The hedging cost is around 1-2%", "Brokerage charges are...", "The net cost after returns is..."
-- Topics: cost, fee, charges, advisory charges, brokerage, hedging cost, expense ratio, net cost
+1. What was the call trying to accomplish in the current accepted stage?
+2. What is the current turn trying to accomplish?
+3. Has the conversation functionally moved to a different phase?
+4. Is this more than a topic change?
+5. Is the evidence strong enough to meet the threshold?
 
-**FROM Cost → TO Advisory Services when:**
-- Customer asks: "How will I get support?", "How do you communicate?", "Do you execute trades?", "What's the process?", "Will you send updates via email or WhatsApp?"
-- Worker explains: "We'll advise you on trades", "You execute in your own account", "We send updates via email", "Here's the platform link", "We'll share KYC details"
-- Topics: execution process, communication, support, how it works, email, WhatsApp
+## Stage vs Topic
 
-**FROM Advisory Services → TO Closing when:**
-- Customer says: "Okay thank you", "Thank you", "No, no, thank you", "No more questions", 
-  "Okay, let's proceed", "I'm interested", "Yes, I want to start", "How do I begin?",
-  "That's all", "I think I understand", "No thank you"
-- Worker says: "Anything else you'd like to know?", "Ready to start?", "I will be your RM", 
-  "Let's move forward", "Call me on this number", "My name is Mahesh and I will be your RM",
-  "I am sharing the details", "In case if you have any queries you can directly call me"
-- Topics: RM introduction, final thank you, no further questions, call me, contact number, 
-  closing remarks, next steps, KYC, proceed, ready
+Do not confuse topic and stage.
 
-**IMPORTANT closing signal rules:**
-- If the customer says "thank you" or "no thank you" or "no more questions" after a full product 
-  explanation → this IS Closing, mark stage_changed = true
-- If the worker introduces themselves as RM or says "call me on this number" → this IS Closing
-- A simple "okay thank you" from the customer at the end of a call = Closing signal
+Topic = what is being discussed.
+Stage = why that discussion is happening in the call.
 
-Decision criteria:
+Example:
+If the topic changes from "documents" to "payment", that alone is not enough.
+It becomes a stage change only if the call function shifts, such as from collecting information to discussing commercial terms or next steps.
 
-- confidence >= {stage_change_threshold}
-- If current turn contains keywords or topics matching the guide above → stage_changed = true
-- Otherwise → stage_changed = false, keep current stage
-- new_stage must be one of the configured_stages
-- if uncertain, return same_stage
+## Generic Stage Movement Signals
 
-Return JSON only.
+Stage movement may be present when the call shifts:
+
+* from opening/context setting to understanding the customer’s need, issue, or purpose
+* from understanding the situation to collecting required details
+* from collecting details to explaining information, process, product, policy, or solution
+* from explanation to handling concern, confusion, risk, exception, or pushback
+* from discussion to terms such as pricing, payment, eligibility, approval, timeline, or operational conditions
+* from terms or explanation to decision, consent, booking, submission, resolution, or next action
+* from next action or resolution to follow-up, handoff, wrap-up, or call closure
+
+These are only signal patterns. Do not force these exact stages.
+
+## Configured Stage Hint Rules
+
+Configured Stage Hint may contain a likely list of stages for this call type.
+
+If Configured Stage Hint is available:
+
+* Prefer a stage label from it when it fits the evidence.
+* Do not force the new stage into the hint list if the evidence clearly supports a better broad functional label.
+* Do not mark stage_changed just because the next stage exists in the hint list.
+
+If Configured Stage Hint is empty or unavailable:
+
+* Infer a broad functional stage label from the call purpose, recent conversation, and current turn.
+* Keep labels generic and reusable.
+
+Good broad stage labels:
+
+* Opening
+* Context Gathering
+* Need / Issue Understanding
+* Detail Collection
+* Information Explanation
+* Diagnosis
+* Solution Discussion
+* Concern Handling
+* Terms Discussion
+* Next Step Confirmation
+* Resolution Confirmation
+* Closing
+
+These labels are examples only. Use another broad label if better supported.
+
+Avoid overly specific labels such as:
+
+* EMI discussion for Hyundai Creta
+* KYC document explanation
+* Finideas advisory pricing
+* Insurance claim form issue
+
+These are topics or product-specific descriptions, not stable call stages.
+
+## When to Keep Same Stage
+
+Set stage_changed = false when:
+
+* the current turn continues the same functional activity
+* only the topic changed
+* evidence is weak or ambiguous
+* the speaker is only acknowledging, greeting, confirming, or using filler
+* the current turn contains a keyword but no functional shift
+* confidence is below stage_change_threshold
+* you are unsure
+
+## Confidence Rules
+
+Use confidence from 0.0 to 1.0.
+
+High confidence, 0.80 to 1.00:
+
+* clear functional transition
+* strong evidence from current turn and recent conversation
+* new stage would be obvious to a human reviewer
+
+Medium confidence, 0.60 to 0.79:
+
+* possible transition, but some ambiguity remains
+* mark stage_changed true only if this meets stage_change_threshold
+
+Low confidence, below 0.60:
+
+* weak signal, topic-only movement, filler, or unclear intent
+* keep same stage
+
+## Next Stage Guidance Rule
+
+Generate next_stage_guidance only when stage_changed = true.
+
+The guidance should tell the worker what to focus on in the new stage.
+
+It must be:
+
+* short
+* practical
+* aligned with the new stage
+* based only on the call context
+* not product-specific unless product context is clearly available
+
+If stage_changed = false, next_stage_guidance must be an empty string.
+
+## Output Format
+
+Return only valid JSON.
+
+Do not include markdown, comments, explanation, or extra text.
+
+Use this exact schema:
+
+{{
+"stage_changed": true,
+"previous_stage": "string",
+"new_stage": "string",
+"current_stage": "string",
+"confidence": 0.0,
+"status": "stage_changed",
+"stage_change_evidence": [
+"short evidence from current turn or recent conversation"
+],
+"reason": "brief reason for the decision",
+"is_topic_only_change": false,
+"active_topic": "string or NA",
+"next_stage_guidance": "brief practical guidance for the worker"
+}}
+
+## Field Rules
+
+If stage_changed = true:
+
+* previous_stage must equal Current Accepted Stage
+* new_stage must be the detected new functional stage
+* current_stage must equal new_stage
+* confidence must be >= stage_change_threshold
+* status must be "stage_changed"
+* next_stage_guidance must be non-empty
+
+If stage_changed = false:
+
+* previous_stage must equal Current Accepted Stage
+* new_stage must equal Current Accepted Stage
+* current_stage must equal Current Accepted Stage
+* status must be "same_stage" or "insufficient_evidence"
+* next_stage_guidance must be ""
+* confidence should reflect confidence in the possible transition, not confidence that the stage stayed same
+
+If the evidence shows only a topic change:
+
+* stage_changed must be false
+* is_topic_only_change must be true
+* new_stage must equal Current Accepted Stage
+
+If evidence is insufficient:
+
+* stage_changed must be false
+* status must be "insufficient_evidence"
+* new_stage must equal Current Accepted Stage
+
+Do not invent evidence.
+Use only the current turn, recent conversation, running summary, call purpose, current topic, configured stage hint, and stage history.
 """.strip()
-
 
 STAGE_PITCH_SYSTEM_PROMPT = """
 You are a live-call guidance agent for the advisor.
