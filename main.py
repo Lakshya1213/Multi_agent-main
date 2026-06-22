@@ -28,6 +28,7 @@ from RAG.live_assist.live_cycle.service import handle_transcript_turn
 from RAG.live_assist.storage.playbook_store import playbook_store
 from RAG.live_assist.storage.sqlite import init_db
 from RAG.live_assist.storage.transcript_store import session_store
+from RAG.live_assist.storage.context_store import context_store
 
 app = FastAPI(title="Multi Agent Live Assist Compatibility API")
 app.include_router(playbooks_router)
@@ -155,6 +156,7 @@ def reset_conversation(call_id: str | None = None):
     session_id = call_id or settings.live_feedback_session_id
     session_store.clear_all(session_id)
     playbook_store.clear_call_state(settings.live_feedback_user_id, session_id)
+    context_store.clear_all(settings.live_feedback_user_id)
     return {"message": "Conversation reset successfully", "call_id": session_id}
 
 

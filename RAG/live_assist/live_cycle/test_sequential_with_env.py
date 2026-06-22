@@ -21,6 +21,7 @@ if PROJECT_ROOT not in sys.path:
 
 from RAG.live_assist.live_cycle.service import handle_transcript_turn
 from RAG.live_assist.storage.playbook_store import playbook_store
+from RAG.live_assist.storage.context_store import context_store
 
 async def main():
     session_id = "test_sequential_env_session"
@@ -28,69 +29,105 @@ async def main():
 
     # Reset call state and playbook suggestions
     playbook_store.clear_call_state(user_id, session_id)
+    context_store.clear_all(user_id)
 
     turns = [
-        # === AWARENESS / PLAN DISCUSSION ===
-        {"speaker": "Worker", "text": "The one lot Nifty future that we buy has an equivalent of 16 lakh exposure in the Nifty index. That means if Nifty goes up, you will be earning on 16 lakh."},
-        {"speaker": "Worker", "text": "To have Nifty ETF account, the minimum investment is around 30 lakh rupees. So what we do, we simply buy 16 lakh of Nifty ETF. We buy one lot of Nifty futures, so that completes the 32 lakh, that is 2 lots of Nifty exposure and hedge it with 2 put options."},
-        {"speaker": "Customer", "text": "Okay, so with 16 lakh you like make portfolio equivalent to 30 lakhs, right?"},
-        {"speaker": "Worker", "text": "When we say that you want to create exposure of 30 lakhs, in that case investment will also be 30 lakhs."},
+    {"speaker": "Worker", "text": "Good afternoon! Welcome to CarDekho. My name is Rahul. How can I help you today?"},
+    {"speaker": "Customer", "text": "Hi Rahul. I'm planning to buy my first car in the next couple of months, but I'm honestly confused about where to start."},
 
-        # === CLIENT PROFILE ===
-        {"speaker": "Customer", "text": "So if I am just investing only 16 lakhs, how much of that money will you invest in bonds or fixed income?"},
-        {"speaker": "Worker", "text": "So 90% will go into fixed income and 10% in F&O."},
+    {"speaker": "Worker", "text": "That's completely normal. I'd be happy to help. Do you already have a budget in mind?"},
+    {"speaker": "Customer", "text": "Around Rs 10-12 lakh. I'll mostly use it in the city, but I also travel on highways once or twice a month."},
 
-        # === PLAN DISCUSSION — PTC / Fixed Income ===
-        {"speaker": "Customer", "text": "So when you say 90%, how much is the income generated from that fixed income?"},
-        {"speaker": "Worker", "text": "Around 10 lakh rupees we will invest in PTC pass through certificate. We advise which PTCs to buy and that gives around 11 to 12 percent returns annually."},
-        {"speaker": "Customer", "text": "PTC means what?"},
-        {"speaker": "Worker", "text": "Pass through certificate. It is kind of an invoice discounting structure. I will share details of that as well and the platform that we use to buy the PTCs so you can explore those details."},
-        {"speaker": "Customer", "text": "Okay, so for PTC the returns are around 10 to 12, right? Maximum is 12?"},
-        {"speaker": "Worker", "text": "Up to 15 is also there but we usually suggest which are the safest PTCs. Companies like IRCTC, their PTCs we buy. So there is no default risk as such."},
+    {"speaker": "Worker", "text": "Great. Are there any cars you’ve shortlisted?"},
+    {"speaker": "Customer", "text": "I’m considering the Brezza, Nexon, and Venue. Is there a way I can compare all three side by side before making a decision?"},
 
-        # === PLAN DISCUSSION — BharatBond ===
-        {"speaker": "Customer", "text": "So you invest 10 lakh in PTC and what about the rest of the money?"},
-        {"speaker": "Worker", "text": "Around 4 lakh 40 thousand will go into BharatBonds, the ETF available in the demat format. They give around 7.5% interest because you need something for the collateral as well as the margin."},
-        {"speaker": "Worker", "text": "This combination will give you around 9 to 10% on average. So that means you are running just less than 2% risk on the entire 16 lakh investment."},
+    {"speaker": "Worker", "text": "Absolutely."},
 
-        # === COST ===
-        {"speaker": "Customer", "text": "And the total cost of hedging will be around 2% or 3%?"},
-        {"speaker": "Worker", "text": "Correct. If the remaining 90% funds generate 10%, that means we get around 9% back. So the net hedging cost will be around one and a half percent."},
-        {"speaker": "Customer", "text": "Okay, and what is your expense ratio, like MER?"},
-        {"speaker": "Worker", "text": "We charge 1.5% annually advisory fee. That is a separate expense, 1.5% on the exposure. So on 16 lakhs, the annual fees will come around 24,000 rupees."},
+    {"speaker": "Customer", "text": "I also don’t want to visit multiple showrooms just to understand the cars. Can I actually explore the cars online?"},
+    {"speaker": "Worker", "text": "Yes, you can."},
 
-        # === ADVISORY SERVICES / CLOSING ===
-        {"speaker": "Worker", "text": "I will share the detailed structure of all the plans with minimum investment details. I will also share the PTC portal details and the video where we explain the PTC so you can explore that."},
-        {"speaker": "Worker", "text": "If you find it suitable, you can simply start the KYC and take the result during market hours at any point of time. I will mention the KYC link as well."},
-        {"speaker": "Customer", "text": "Okay. Do you send it through WhatsApp or email?"},
-        {"speaker": "Worker", "text": "I am sending it to the email that you have given to us."},
+    {"speaker": "Customer", "text": "Can I see the interiors as well? Like the dashboard, seats, and maybe even hear how the engine or horn sounds?"},
+    {"speaker": "Worker", "text": "Certainly."},
 
-        # === ADVISORY SERVICES — NRI Query ===
-        {"speaker": "Customer", "text": "Okay. And do you do it for NRIs? Like OCI card holders from US or Canada?"},
-        {"speaker": "Worker", "text": "For NRIs, if they have the NRO account, they can easily deal in Indian equity and F&O."},
-        {"speaker": "Worker", "text": "If they directly want to transfer the funds, we also run AIF category 3 fund, alternative investment fund. If you want to invest 1 crore or more, you can directly transfer the funds to a CNIDA growth fund account, just like mutual funds. Minimum investment there is 1 crore and it will be entirely managed by CNIDA."},
+    {"speaker": "Customer", "text": "That’s helpful. One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges. How do I know the actual amount I’ll pay?"},
+    {"speaker": "Worker", "text": "Good question."},
 
-        # === ADVISORY SERVICES — Execution Process ===
-        {"speaker": "Customer", "text": "So in this one, I have to do the trades myself, right?"},
-        {"speaker": "Worker", "text": "We work as an advisor only. Time to time, what to do and when to do will be advised. When advised, you have to execute the trades in your trading account. Number of trades will not be that frequent, we hardly trade 7 to 8 times in a year."},
-        {"speaker": "Worker", "text": "So it is not like a trading strategy, it is a wealth creation strategy. We create the long-term position."},
+    {"speaker": "Customer", "text": "Do your prices include registration, insurance, road tax and everything, or are they just ex-showroom prices?"},
+    {"speaker": "Worker", "text": "We can help with that."},
 
-        # === CLOSING ===
-        {"speaker": "Worker", "text": "I am sharing the details that will give you more clarity. In case if you have any queries, you can directly call me on this number. My name is Mahesh and I will be your RM from here."},
-        {"speaker": "Customer", "text": "Okay, thank you."},
-        {"speaker": "Worker", "text": "Okay, anything else that you would like to know at this moment sir?"},
-        {"speaker": "Customer", "text": "No, no, thank you."},
-    ]
+    {"speaker": "Customer", "text": "Suppose I find a better deal from another dealer. Am I required to buy through the dealer connected with CarDekho?"},
+    {"speaker": "Worker", "text": "Not at all."},
 
+    {"speaker": "Customer", "text": "I also have an old WagonR which I want to sell before buying the new car."},
+    {"speaker": "Worker", "text": "Sure."},
+
+    {"speaker": "Customer", "text": "Do you purchase used cars yourselves, or do you connect me with buyers?"},
+    {"speaker": "Worker", "text": "We have options for that."},
+
+    {"speaker": "Customer", "text": "How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me."},
+    {"speaker": "Worker", "text": "That’s understandable."},
+
+    {"speaker": "Customer", "text": "What factors are actually considered while calculating my car’s value?"},
+    {"speaker": "Worker", "text": "Several factors are considered."},
+
+    {"speaker": "Customer", "text": "Depending on the resale value, I may still need a loan for the remaining amount."},
+    {"speaker": "Worker", "text": "We can definitely assist."},
+
+    {"speaker": "Customer", "text": "Is the loan application completely online, or will I have to visit a bank branch?"},
+    {"speaker": "Worker", "text": "Mostly online."},
+
+    {"speaker": "Customer", "text": "Which banks do you work with? I’d like to compare interest rates."},
+    {"speaker": "Worker", "text": "We have multiple banking partners."},
+
+    {"speaker": "Customer", "text": "What’s the minimum loan amount someone can get? And what’s the maximum repayment period?"},
+    {"speaker": "Worker", "text": "That depends on eligibility."},
+
+    {"speaker": "Customer", "text": "After submitting the documents, how long does approval usually take?"},
+    {"speaker": "Worker", "text": "Usually quite fast."},
+
+    {"speaker": "Customer", "text": "I’ll also need insurance for the car."},
+    {"speaker": "Worker", "text": "Sure."},
+
+    {"speaker": "Customer", "text": "I always get confused between third-party insurance and comprehensive insurance. Could you explain the difference?"},
+    {"speaker": "Worker", "text": "Of course."},
+
+    {"speaker": "Customer", "text": "Can I compare policies from different insurance companies before choosing one?"},
+    {"speaker": "Worker", "text": "Yes."},
+
+    {"speaker": "Customer", "text": "Once I make the payment, do I receive the policy immediately, or does it take a few days?"},
+    {"speaker": "Worker", "text": "It is generally quick."},
+
+    {"speaker": "Customer", "text": "By the way, how reliable is CarDekho? There are so many websites these days, so I just wanted to know a little about the company."},
+    {"speaker": "Worker", "text": "Happy to share."},
+
+    {"speaker": "Customer", "text": "How many people actually use CarDekho every month?"},
+    {"speaker": "Worker", "text": "We have a very large user base."},
+
+    {"speaker": "Customer", "text": "Do you only operate in India, or are you present in other countries as well?"},
+    {"speaker": "Worker", "text": "We have an international presence too."},
+
+    {"speaker": "Customer", "text": "I also keep hearing that CarDekho uses AI. Apart from recommending cars, where else is AI used?"},
+    {"speaker": "Worker", "text": "AI is used across several services."},
+
+    {"speaker": "Customer", "text": "Does AI also help while approving loans or detecting fraud?"},
+    {"speaker": "Worker", "text": "Yes, it does."},
+
+    {"speaker": "Customer", "text": "That’s interesting. If I decide to go ahead today, what would be the first step for me?"},
+    {"speaker": "Worker", "text": "I’d be happy to guide you through the process."}
+]
+    
     # Redirect all print output to file AND console at the same time
-    output_file = open("new_output.txt", "w", encoding="utf-8")
+    output_file = open("cardekho_output.json", "w", encoding="utf-8")
 
     class Tee:
         def __init__(self, *streams):
             self.streams = streams
         def write(self, data):
             for s in self.streams:
-                s.write(data)
+                try:
+                    s.write(data)
+                except UnicodeEncodeError:
+                    s.write(data.encode('ascii', errors='replace').decode('ascii'))
         def flush(self):
             for s in self.streams:
                 s.flush()
@@ -139,7 +176,7 @@ async def main():
             all_results.append(turn_data)
 
         # Save JSON output
-        with open("output.json", "w", encoding="utf-8") as f:
+        with open("cardekho.json", "w", encoding="utf-8") as f:
             json.dump(
                 all_results,
                 f,
@@ -148,7 +185,7 @@ async def main():
                 default=str
             )
 
-        print("\n✅ JSON output saved to output.json")
+        print("\n✅ JSON output saved to cardekho.json")
 
     finally:
             sys.stdout = sys.__stdout__

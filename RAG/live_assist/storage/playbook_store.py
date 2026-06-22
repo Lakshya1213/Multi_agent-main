@@ -120,6 +120,25 @@ class SQLitePlaybookStore:
         defaults.setdefault("must_cover_by_stage", {})
         return defaults
 
+    def save_approved_playbook(self, user_id: str, playbook: dict[str, Any]) -> None:
+        with self.lock:
+            conn = self._connect()
+            try:
+                conn.execute(
+                    """
+                    INSERT INTO playbooks (user_id, playbook_id, status, playbook_json, updated_at)
+                    VALUES (?, 'default', 'approved', ?, ?)
+                    ON CONFLICT(user_id, playbook_id) DO UPDATE SET
+                        status = excluded.status,
+                        playbook_json = excluded.playbook_json,
+                        updated_at = excluded.updated_at
+                    """,
+                    (user_id, json.dumps(playbook, ensure_ascii=True), time.time()),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
     def get_call_state(self, user_id: str, session_id: str) -> dict[str, Any]:
         with self.lock:
             conn = self._connect()

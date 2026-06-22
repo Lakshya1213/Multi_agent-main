@@ -123,5 +123,27 @@ class SQLiteContextStore:
             finally:
                 conn.close()
 
+    def clear_all(self, user_id: str) -> None:
+        with self.lock:
+            conn = sqlite3.connect(self.db_path, check_same_thread=False)
+            try:
+                conn.execute("DELETE FROM conversation_summary WHERE user_id = ?", (user_id,))
+                conn.commit()
+            finally:
+                conn.close()
+
+    def clear_session(self, user_id: str, session_id: str) -> None:
+        with self.lock:
+            conn = sqlite3.connect(self.db_path, check_same_thread=False)
+            try:
+                conn.execute(
+                    "DELETE FROM conversation_summary WHERE user_id = ? AND session_id = ?",
+                    (user_id, session_id),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
 
 context_store = SQLiteContextStore()
+

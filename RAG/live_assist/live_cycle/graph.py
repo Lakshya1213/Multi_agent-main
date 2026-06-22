@@ -877,6 +877,7 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
             speaker=state.speaker or "",
             existing_status=existing_status,
             must_cover_items=must_cover,
+            checklist_questions=playbook.get("checklist_questions"),
         )
         checklist_status_by_stage[active_stage] = checklist.get("final_status") or {}
     else:

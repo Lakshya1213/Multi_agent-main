@@ -3,6 +3,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from pydantic import BaseModel, Field
+from live_assist.core.config import get_settings
+from live_assist.providers.llm.groq import GroqLLM
 from live_assist.live_cycle.intelligence.defaults import (
     DEFAULT_MUST_COVER_BY_STAGE,
     DEFAULT_QUESTIONS,
@@ -120,10 +123,49 @@ def update_checklist(
     speaker: str = "",
     existing_status: dict[str, list[str]] | None = None,
     must_cover_items: list[str] | None = None,
+    checklist_questions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     must_cover = must_cover_items or DEFAULT_MUST_COVER_BY_STAGE.get(stage, [])
     status = {item: list((existing_status or {}).get(item, [])) for item in must_cover}
-    updates = extract_covered_items(stage, transcript, speaker=speaker)
+
+    is_default = stage in DEFAULT_MUST_COVER_BY_STAGE
+    if is_default and must_cover_items is not None:
+        if set(must_cover_items) != set(DEFAULT_MUST_COVER_BY_STAGE[stage]):
+            is_default = False
+
+    if is_default:
+        updates = extract_covered_items(stage, transcript, speaker=speaker)
+    else:
+        try:
+            settings = get_settings()
+            llm = GroqLLM(settings.workflow_config())
+
+            class ChecklistExtractionOutput(BaseModel):
+                covered_items_updates: dict[str, str] = Field(
+                    default_factory=dict,
+                    description="Keys are covered items, values are exact phrases/sentences from the turn verifying the item is covered."
+                )
+
+            system_prompt = (
+                "You are an expert sales quality assurance agent analyzing call transcripts.\n"
+                f"Analyze the transcript turn and determine if any of the following checklist items for stage '{stage}' are covered:\n"
+                f"{must_cover}.\n\n"
+                "Return a mapping of covered checklist item keys to the exact phrase/sentence from the transcript that verified it was covered.\n"
+                "Only include keys that are present in the provided checklist items and are actually covered."
+            )
+            user_prompt = f"Transcript turn: {transcript}"
+
+            extracted = llm.invoke_model_with_structured_output(
+                schema=ChecklistExtractionOutput,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                variables={},
+            )
+
+            updates = {k: [v] for k, v in extracted.covered_items_updates.items() if k in must_cover and v}
+        except Exception:
+            updates = {}
+
     for item, values in updates.items():
         if item not in status:
             status[item] = []
@@ -134,13 +176,14 @@ def update_checklist(
     covered = [item for item, values in status.items() if values]
     missing = [item for item, values in status.items() if not values]
     next_item = missing[0] if missing else ""
+    questions_map = checklist_questions or DEFAULT_QUESTIONS
     return {
         "stage": stage,
         "final_status": status,
         "covered_items": covered,
         "missing_items": missing,
         "next_best_item": next_item,
-        "next_best_question": DEFAULT_QUESTIONS.get(next_item, "") if next_item else "",
+        "next_best_question": questions_map.get(next_item, "") if next_item else "",
         "completion_percent": round((len(covered) / len(status) * 100), 2) if status else 0.0,
         "updated_status": updates,
         "reason": "Self-contained checklist extraction; no prior context required.",

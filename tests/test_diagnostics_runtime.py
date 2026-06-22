@@ -22,7 +22,7 @@ def test_rag_artifacts_have_bm25_chunks():
     status = rag_artifact_status()
 
     assert status["bm25"]["docs_count"] > 0
-    assert "Gen AI Q_As (2).pdf" in status["bm25"]["source_filenames"]
+    assert "CarDekho.pdf" in status["bm25"]["source_filenames"]
     assert "user_01" in status["bm25"]["user_ids"]
     assert "default" in status["bm25"]["chunking_strategies"]
 

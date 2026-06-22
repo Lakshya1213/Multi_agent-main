@@ -1,0 +1,892 @@
+
+--- Processing Turn 1: Worker ---
+Text: Good afternoon! Welcome to CarDekho. My name is Rahul. How can I help you today?
+2026-06-22 09:52:08.790 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:52:08.824 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:52:08.825 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:52:08.828 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:52:14.574 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=InitialPurposeStageOutput raw='{\n  "call_purpose": "Customer is seeking assistance regarding their inquiry at CarDekho.",\n  "purpose_confidence": 0.7,\n  "stage_hint": "Introduction",\n  "stage_confidence": 0.9,\n  "status": "accepted",\n  "evidence": [\n    "Good afternoon! Welcome to CarDekho. My name is Rahul. How can I help you today?"\n  ],\n  "reason": ""\n}'
+[Purpose/Stage Debug] call=test_sequential_env_session status=accepted call_purpose=Customer is seeking assistance regarding their inquiry at CarDekho. stage_hint=Introduction purpose_conf=0.7 stage_conf=0.9 reason= | thresholds: purpose>=0.1 stage>=0.1
+[GROQ RAW RESPONSE] schema=InitialTopicOutput raw='{\n  "active_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "insufficient_evidence",\n  "evidence": [],\n  "reason": "No specific topic has been discussed yet."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still in the introduction phase with no shift in focus."\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "To assist you better, could you please share what specific information or service you are looking for regarding CarDekho?",\n  "reason": "This will help tailor the conversation to meet the customer\'s needs effectively.",\n  "confidence": 0.9\n}'
+2026-06-22 09:52:23.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=14494.5
+2026-06-22 09:52:23.331 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=14505.7
+
+--- Processing Turn 2: Customer ---
+Text: Hi Rahul. I’m planning to buy my first car in the next couple of months, but I’m honestly confused about where to start.
+2026-06-22 09:52:23.362 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:52:23.400 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:52:23.405 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:52:23.405 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:52:23.419 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:52:23.457 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I am planning to buy my first car in the next couple of months and would like to know where to start with financing options.",\n  "product": null\n}'
+2026-06-22 09:52:25.040 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1582.9 | query="I am planning to buy my first car in the next couple of months and would like to know where to start with financing options."
+2026-06-22 09:52:25.055 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:52:49.988 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=24931.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:52:49.993 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "To start financing your car, visit rupyy.com to apply for a car loan digitally with instant approvals. We partner with 36+ banks and NBFCs to help you find the best interest rates."\n}'
+2026-06-22 09:52:52.359 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=2366.3 | answer_len=180 | fallback_used=false
+[GROQ RAW RESPONSE] schema=InitialTopicOutput raw='{\n  "active_topic": "car purchase process",\n  "topic_confidence": 0.7,\n  "status": "accepted",\n  "evidence": [\n    "Customer mentioned planning to buy their first car and feeling confused about where to start."\n  ],\n  "reason": "The customer is seeking guidance on the process of buying a car, indicating a clear topic of discussion."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s confusion about the car purchase process, which aligns with the Introduction stage."\n}'
+2026-06-22 09:52:59.736 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=36329.6
+2026-06-22 09:52:59.739 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=36334.5
+
+--- Processing Turn 3: Worker ---
+Text: That’s completely normal. I’d be happy to help. Do you already have a budget in mind?
+2026-06-22 09:52:59.805 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:52:59.843 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:52:59.847 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:52:59.850 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:52:59.870 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car purchase process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a follow-up question regarding the customer\'s budget, which is still within the context of the car purchase process."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction and initial inquiries about the car purchase process, with no clear shift to a new stage."\n}'
+2026-06-22 09:53:04.098 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4246.6
+2026-06-22 09:53:04.100 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4252.8
+
+--- Processing Turn 4: Customer ---
+Text: Around ₹10–12 lakh. I’ll mostly use it in the city, but I also travel on highways once or twice a month.
+2026-06-22 09:53:04.130 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:04.174 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:04.176 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:04.177 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:04.192 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:53:04.231 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I am planning to buy a car with a budget of ₹10–12 lakh, primarily for city use but also for highway travel once or twice a month. Can you provide recommendations?",\n  "product": null\n}'
+2026-06-22 09:53:06.004 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1772.8 | query="I am planning to buy a car with a budget of ₹10–12 lakh, primarily for city use but also for highway travel once or twice a month. Can you provide recommendations?"
+2026-06-22 09:53:06.111 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:53:06.708 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=553.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:53:06.720 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "NO_MATCH"\n}'
+2026-06-22 09:53:07.838 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1117.6 | answer_len=751 | fallback_used=true
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car purchase process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The customer is providing details about their budget and usage, which is still related to the car purchase process."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s budget and usage, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:53:12.166 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7987.5
+2026-06-22 09:53:12.167 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7991.2
+
+--- Processing Turn 5: Worker ---
+Text: Great. Are there any cars you’ve shortlisted?
+2026-06-22 09:53:12.240 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:12.276 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:12.277 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:12.278 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:12.289 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car purchase process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn continues the discussion about the car purchase process by asking about shortlisted cars."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction and initial inquiries about the car purchase process."\n}'
+2026-06-22 09:53:25.016 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=12737.7
+2026-06-22 09:53:25.018 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=12741.2
+
+--- Processing Turn 6: Customer ---
+Text: I’m considering the Brezza, Nexon, and Venue. Is there a way I can compare all three side by side before making a decision?
+2026-06-22 09:53:25.065 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:25.104 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:25.104 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:25.105 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:25.117 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:53:25.141 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Is there a way to compare the Brezza, Nexon, and Venue side by side before making a decision on which car to buy?",\n  "product": null\n}'
+2026-06-22 09:53:26.761 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1619.9 | query="Is there a way to compare the Brezza, Nexon, and Venue side by side before making a decision on which car to buy?"
+2026-06-22 09:53:26.767 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:53:26.866 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=98.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:53:26.871 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can use CarDekho\'s comparison tool to compare the Brezza, Nexon, and Venue side-by-side on over 100 parameters including engine specs, safety ratings, mileage, and features."\n}'
+2026-06-22 09:53:28.598 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1727.6 | answer_len=177 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "car purchase process",\n  "new_topic": "car comparison",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer is asking about comparing specific car models.",\n    "The inquiry has shifted from general car purchase process to specific car comparison."\n  ],\n  "reason": "The customer is now focused on comparing specific car models (Brezza, Nexon, Venue) rather than the overall purchase process."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific features or specifications are most important to you when comparing these cars?",\n    "reason": "This question will help narrow down the comparison based on the customer\'s preferences, making the conversation more relevant and focused.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison, which is part of the Introduction stage."\n}'
+2026-06-22 09:53:35.520 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10414.8
+2026-06-22 09:53:35.523 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10419.0
+
+--- Processing Turn 7: Worker ---
+Text: Absolutely.
+2026-06-22 09:53:35.597 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:35.638 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:35.639 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:35.641 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:35.655 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car comparison",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:53:39.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4261.8
+2026-06-22 09:53:39.905 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4265.7
+
+--- Processing Turn 8: Customer ---
+Text: I also don’t want to visit multiple showrooms just to understand the cars. Can I actually explore the cars online?
+2026-06-22 09:53:39.954 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:39.997 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:39.998 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:39.999 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:40.010 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:53:40.035 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I explore cars online instead of visiting multiple showrooms?",\n  "product": null\n}'
+2026-06-22 09:53:41.188 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1152.9 | query="Can I explore cars online instead of visiting multiple showrooms?"
+2026-06-22 09:53:41.197 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:53:41.318 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=119.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:53:41.321 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can explore cars online using CarDekho\'s \'Feel The Car\' feature, which provides 360-degree views and detailed information about the cars."\n}'
+2026-06-22 09:53:42.663 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1341.0 | answer_len=146 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car comparison",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still discussing how to explore cars online, which relates to car comparison."\n  ],\n  "reason": "The customer is seeking information on exploring cars online, which is a continuation of the car comparison topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison and exploring options online, which aligns with the Introduction stage."\n}'
+2026-06-22 09:53:47.338 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7338.2
+2026-06-22 09:53:47.340 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7342.1
+
+--- Processing Turn 9: Worker ---
+Text: Yes, you can.
+2026-06-22 09:53:47.412 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:47.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:47.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:47.453 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:47.466 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car comparison",\n  "new_topic": "car comparison",\n  "topic_confidence": 0.9,\n  "status": "same_topic",\n  "evidence": [\n    "Worker confirmed the ability to explore cars online, which relates to car comparison."\n  ],\n  "reason": "The current turn continues the discussion about comparing cars, which is consistent with the previous topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:53:52.791 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5336.5
+2026-06-22 09:53:52.793 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5340.6
+
+--- Processing Turn 10: Customer ---
+Text: Can I see the interiors as well? Like the dashboard, seats, and maybe even hear how the engine or horn sounds?
+2026-06-22 09:53:52.833 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:53:52.879 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:53:52.881 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:53:52.882 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:53:52.894 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:53:57.025 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I explore the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds?",\n  "product": null\n}'
+2026-06-22 09:53:58.429 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1404.3 | query="Can I explore the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds?"
+2026-06-22 09:53:58.439 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:53:58.577 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=137.0 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:53:58.609 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can explore the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds."\n}'
+2026-06-22 09:54:00.150 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1541.7 | answer_len=146 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car comparison",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still inquiring about features related to car comparison.",\n    "The request for seeing interiors and hearing sounds is a continuation of exploring the cars."\n  ],\n  "reason": "The customer\'s inquiry about seeing interiors and hearing sounds is still related to comparing the cars."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison and has not shifted to a different stage."\n}'
+2026-06-22 09:54:04.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=11752.7
+2026-06-22 09:54:04.637 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=11756.4
+
+--- Processing Turn 11: Worker ---
+Text: Certainly.
+2026-06-22 09:54:04.708 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:04.740 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:04.743 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:04.746 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:04.760 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car comparison",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car comparison and has not shifted to a different stage."\n}'
+2026-06-22 09:54:09.318 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4570.9
+2026-06-22 09:54:09.320 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4576.4
+
+--- Processing Turn 12: Customer ---
+Text: That’s helpful. One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges. How do I know the actual amount I’ll pay?
+2026-06-22 09:54:09.355 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:09.400 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:09.401 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:09.402 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:09.421 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:54:09.454 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "How can I find out the actual amount I will pay for a car, considering that dealers often quote one price initially but add many additional charges later?",\n  "product": null\n}'
+2026-06-22 09:54:10.738 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1284.3 | query="How can I find out the actual amount I will pay for a car, considering that dealers often quote one price initially but add many additional charges later?"
+2026-06-22 09:54:10.740 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:54:10.785 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=44.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:54:10.786 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can get accurate on-road prices and live dealer offers through CarDekho, ensuring no hidden charges or surprises."\n}'
+2026-06-22 09:54:12.022 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1235.8 | answer_len=117 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "car comparison",\n  "new_topic": "pricing concerns",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer expresses concern about pricing and additional charges from dealers."\n  ],\n  "reason": "The customer has shifted focus from comparing cars to discussing pricing and potential hidden charges."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Would you like to know how CarDekho ensures transparency in pricing and what specific charges to look out for?",\n    "reason": "This question addresses the customer\'s concern about additional charges and helps clarify how CarDekho can assist with transparent pricing.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns, which falls under the Introduction stage."\n}'
+2026-06-22 09:54:19.418 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10014.6
+2026-06-22 09:54:19.419 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10018.0
+
+--- Processing Turn 13: Worker ---
+Text: Good question.
+2026-06-22 09:54:19.449 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:19.462 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:19.463 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:19.463 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:19.469 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn does not introduce a new topic or concern; it is a response to the previous question about pricing."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:54:23.369 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3905.7
+2026-06-22 09:54:23.370 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3906.9
+
+--- Processing Turn 14: Customer ---
+Text: Do your prices include registration, insurance, road tax and everything, or are they just ex-showroom prices?
+2026-06-22 09:54:23.385 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:23.408 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:23.409 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:23.410 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:23.417 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:54:23.432 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Do your prices for the cars include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?",\n  "product": null\n}'
+2026-06-22 09:54:24.951 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1518.9 | query="Do your prices for the cars include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?"
+2026-06-22 09:54:24.956 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:54:25.013 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=56.1 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:54:25.018 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Get accurate on-road prices, live dealer offers, and EMI calculations for any car in your city — no hidden charges or surprises."\n}'
+2026-06-22 09:54:26.681 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1662.7 | answer_len=128 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking for clarification on what the prices include, which relates to their previous concern about pricing."\n  ],\n  "reason": "The current turn is a follow-up question regarding the specifics of pricing, which is consistent with the previous topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:54:32.192 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8782.2
+2026-06-22 09:54:32.193 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8784.4
+
+--- Processing Turn 15: Worker ---
+Text: We can help with that.
+2026-06-22 09:54:32.237 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:32.258 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:32.259 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:32.259 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:32.270 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of the previous topic regarding pricing concerns."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:54:42.664 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10404.4
+2026-06-22 09:54:42.666 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10407.2
+
+--- Processing Turn 16: Customer ---
+Text: Suppose I find a better deal from another dealer. Am I required to buy through the dealer connected with CarDekho?
+2026-06-22 09:54:42.705 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:42.737 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:42.738 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:42.739 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:42.751 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:54:42.782 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "If I find a better deal from another dealer, am I required to purchase through the dealer associated with CarDekho?",\n  "product": null\n}'
+2026-06-22 09:54:44.891 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=2108.4 | query="If I find a better deal from another dealer, am I required to purchase through the dealer associated with CarDekho?"
+2026-06-22 09:54:44.899 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:54:45.042 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=141.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:54:45.047 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "No, you are always free to negotiate and buy from any dealer of your choice."\n}'
+2026-06-22 09:54:46.397 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1350.8 | answer_len=76 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still inquiring about pricing and dealer options."\n  ],\n  "reason": "The customer\'s question about buying from another dealer is a continuation of their pricing concerns."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:54:50.399 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7659.2
+2026-06-22 09:54:50.402 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7664.2
+
+--- Processing Turn 17: Worker ---
+Text: Not at all.
+2026-06-22 09:54:50.487 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:50.521 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:50.521 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:50.522 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:50.535 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on pricing concerns without any indication of moving to a different stage."\n}'
+2026-06-22 09:54:54.517 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3994.2
+2026-06-22 09:54:54.519 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3997.3
+
+--- Processing Turn 18: Customer ---
+Text: I also have an old WagonR which I want to sell before buying the new car.
+2026-06-22 09:54:54.558 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:54:54.605 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:54:54.607 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:54:54.609 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:54:54.622 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:54:54.654 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I want to sell my old WagonR before buying a new car. Can you assist me with the selling process?",\n  "product": null\n}'
+2026-06-22 09:54:57.211 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=2557.0 | query="I want to sell my old WagonR before buying a new car. Can you assist me with the selling process?"
+2026-06-22 09:54:57.224 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:54:57.359 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=132.4 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:54:57.364 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can list your old WagonR for free on CarDekho\'s platform and get an instant AI-based valuation of your car. This connects you directly with potential buyers."\n}'
+2026-06-22 09:54:58.878 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1514.2 | answer_len=161 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "pricing concerns",\n  "new_topic": "selling old car",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer mentioned wanting to sell an old WagonR before buying a new car."\n  ],\n  "reason": "The customer introduced a new concern about selling their old car, which is a distinct topic from pricing concerns."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Have you already tried listing your WagonR on CarDekho, or would you like assistance with that process?",\n    "reason": "This question helps to understand if the customer needs guidance on selling their old car, which is relevant to their current topic.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s old car, which is part of the introduction phase."\n}'
+2026-06-22 09:55:05.226 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10616.6
+2026-06-22 09:55:05.230 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10622.8
+
+--- Processing Turn 19: Worker ---
+Text: Sure.
+2026-06-22 09:55:05.301 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:05.337 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:05.337 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:05.340 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:05.353 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a simple acknowledgment and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still in the Introduction stage, with no clear shift to a new stage."\n}'
+2026-06-22 09:55:09.320 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3978.4
+2026-06-22 09:55:09.326 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3988.6
+
+--- Processing Turn 20: Customer ---
+Text: Do you purchase used cars yourselves, or do you connect me with buyers?
+2026-06-22 09:55:09.362 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:09.413 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:09.413 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:09.414 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:09.428 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:55:14.778 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Do you purchase used cars directly, or do you connect customers with buyers for selling their used cars?",\n  "product": null\n}'
+2026-06-22 09:55:16.103 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1324.8 | query="Do you purchase used cars directly, or do you connect customers with buyers for selling their used cars?"
+2026-06-22 09:55:16.114 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:55:16.224 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=108.2 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:55:16.228 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho\'s used car marketplace connects buyers directly with individual sellers and certified used car dealers."\n}'
+2026-06-22 09:55:17.718 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1490.0 | answer_len=112 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is inquiring about the process of selling their old car."\n  ],\n  "reason": "The current turn is a follow-up question related to the previous topic of selling the old car."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s inquiry about selling their old car, which falls under the Introduction stage."\n}'
+2026-06-22 09:55:21.772 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=12357.4
+2026-06-22 09:55:21.774 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=12360.9
+
+--- Processing Turn 21: Worker ---
+Text: We have options for that.
+2026-06-22 09:55:21.855 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:21.902 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:21.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:21.904 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:21.916 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned options for selling old car."\n  ],\n  "reason": "The current turn continues the discussion about selling the old car without introducing a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the selling of the old car, with no shift towards a new stage."\n}'
+2026-06-22 09:55:26.089 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4184.2
+2026-06-22 09:55:26.090 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4187.6
+
+--- Processing Turn 22: Customer ---
+Text: How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me.
+2026-06-22 09:55:26.135 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:26.182 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:26.183 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:26.184 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:26.197 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:55:26.232 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "How can I determine the fair market value for my old WagonR to ensure I am not underpaid when selling it?",\n  "product": null\n}'
+2026-06-22 09:55:27.492 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1259.7 | query="How can I determine the fair market value for my old WagonR to ensure I am not underpaid when selling it?"
+2026-06-22 09:55:27.504 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:55:27.651 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=145.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:55:27.655 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can get an instant AI-based valuation of your WagonR using CarDekho\'s platform, which provides an accurate, fair market valuation based on various factors like make, model, year, mileage, and current market demand."\n}'
+2026-06-22 09:55:29.261 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1606.3 | answer_len=218 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about the value of their old car, which relates to selling it."\n  ],\n  "reason": "The customer\'s inquiry is still focused on concerns related to selling their old car."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s concerns about selling their old car and pricing, which aligns with the Introduction stage."\n}'
+2026-06-22 09:55:33.812 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7627.0
+2026-06-22 09:55:33.813 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7630.1
+
+--- Processing Turn 23: Worker ---
+Text: That’s understandable.
+2026-06-22 09:55:33.868 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:33.900 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:33.902 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:33.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:33.917 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of understanding and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "No keywords or topics indicating a stage change were present in the current turn."\n}'
+2026-06-22 09:55:38.112 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4207.6
+2026-06-22 09:55:38.114 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4212.1
+
+--- Processing Turn 24: Customer ---
+Text: What factors are actually considered while calculating my car’s value?
+2026-06-22 09:55:38.147 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:38.190 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:38.191 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:38.192 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:38.208 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:55:38.234 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "What factors are considered when calculating the value of my car?",\n  "product": null\n}'
+2026-06-22 09:55:39.605 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1370.2 | query="What factors are considered when calculating the value of my car?"
+2026-06-22 09:55:39.613 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:55:39.742 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=128.2 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:55:39.748 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "The valuation of your car considers factors such as the make, model, year, variant, mileage, city, and current market demand."\n}'
+2026-06-22 09:55:41.007 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1258.2 | answer_len=125 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about factors considered in car valuation, which relates to selling old car."\n  ],\n  "reason": "The inquiry about valuation factors is a continuation of the discussion on selling the old car."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the factors affecting the car\'s value, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:55:45.264 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7072.0
+2026-06-22 09:55:45.266 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7075.2
+
+--- Processing Turn 25: Worker ---
+Text: Several factors are considered.
+2026-06-22 09:55:45.346 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:45.382 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:45.384 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:45.386 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:45.400 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned several factors are considered, which relates to the valuation of the old car."\n  ],\n  "reason": "The current turn continues to discuss the factors affecting the valuation of the old car, maintaining the same topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the factors considered in valuing the old car, which aligns with the Introduction stage."\n}'
+2026-06-22 09:55:55.416 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10029.4
+2026-06-22 09:55:55.417 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10033.3
+
+--- Processing Turn 26: Customer ---
+Text: Depending on the resale value, I may still need a loan for the remaining amount.
+2026-06-22 09:55:55.459 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:55:55.500 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:55:55.502 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:55:55.503 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:55:55.521 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:55:55.557 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "What loan options are available if I need to cover the remaining amount after selling my car based on its resale value?",\n  "product": null\n}'
+2026-06-22 09:55:56.709 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1152.5 | query="What loan options are available if I need to cover the remaining amount after selling my car based on its resale value?"
+2026-06-22 09:55:56.719 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:55:56.847 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=125.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:55:56.850 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Rupyy facilitates used car loans typically starting from ₹50,000 up to the full value of the car, depending on the lender, your credit profile, and the car\'s valuation. Loan tenures range from 12 to 84 months."\n}'
+2026-06-22 09:55:58.477 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1626.5 | answer_len=209 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is discussing the financial implications related to selling their old car."\n  ],\n  "reason": "The current turn continues to address concerns related to the resale value and financing options for the old car."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the customer\'s inquiry about the resale value and potential loan needs, which aligns with the Introduction stage."\n}'
+2026-06-22 09:56:02.587 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7083.6
+2026-06-22 09:56:02.589 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7086.5
+
+--- Processing Turn 27: Worker ---
+Text: We can definitely assist.
+2026-06-22 09:56:02.662 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:02.703 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:02.704 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:02.705 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:02.719 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of assistance regarding the previous topic of selling an old car."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction and assistance with selling the old car, with no shift to a new stage."\n}'
+2026-06-22 09:56:06.445 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3739.5
+2026-06-22 09:56:06.446 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3742.6
+
+--- Processing Turn 28: Customer ---
+Text: Is the loan application completely online, or will I have to visit a bank branch?
+2026-06-22 09:56:06.468 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:06.486 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:06.487 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:06.488 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:06.495 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:56:06.508 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Is the loan application process for the FinRakshak product completely online, or will I have to visit a bank branch?",\n  "product": "FinRakshak"\n}'
+2026-06-22 09:56:07.860 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1351.9 | query="Is the loan application process for the FinRakshak product completely online, or will I have to visit a bank branch?"
+2026-06-22 09:56:07.862 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:56:07.914 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=51.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:56:07.915 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "The loan application process for Rupyy is fully digital, with no paperwork or branch visits required."\n}'
+2026-06-22 09:56:09.212 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1296.7 | answer_len=101 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "selling old car",\n  "new_topic": "loan application process",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer inquired about the loan application process",\n    "The question is about a different aspect related to financing"\n  ],\n  "reason": "The customer shifted from discussing selling their old car to asking about the loan application process."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Would you like to know more about the specific documents needed for the online loan application?",\n    "reason": "The customer is inquiring about the loan application process, and providing details about required documents can help them understand the next steps.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the loan application process, which is part of the Introduction stage."\n}'
+2026-06-22 09:56:15.382 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8894.3
+2026-06-22 09:56:15.384 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8897.2
+
+--- Processing Turn 29: Worker ---
+Text: Mostly online.
+2026-06-22 09:56:15.424 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:15.447 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:15.447 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:15.448 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:15.460 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "loan application process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Current turn discusses the loan application process.",\n    "Worker confirms that the loan application is mostly online."\n  ],\n  "reason": "The current turn is a clarification about the loan application process, not a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the loan application process, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:56:20.348 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4899.7
+2026-06-22 09:56:20.350 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4902.7
+
+--- Processing Turn 30: Customer ---
+Text: Which banks do you work with? I’d like to compare interest rates.
+2026-06-22 09:56:20.378 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:20.421 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:20.422 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:20.423 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:20.441 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:56:25.193 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Which banks do you work with for loan options, and can I compare their interest rates?",\n  "product": null\n}'
+2026-06-22 09:56:26.418 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1225.1 | query="Which banks do you work with for loan options, and can I compare their interest rates?"
+2026-06-22 09:56:26.430 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:56:26.542 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=107.0 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:56:26.546 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "We partner with 36+ banks and NBFCs to get you the best interest rate."\n}'
+2026-06-22 09:56:27.730 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1183.5 | answer_len=70 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "loan application process",\n  "new_topic": "interest rates comparison",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer inquired about which banks they work with to compare interest rates."\n  ],\n  "reason": "The customer is shifting focus from the loan application process to comparing interest rates offered by different banks."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Are you looking for specific interest rates from certain banks, or would you like a general overview of the rates we offer?",\n    "reason": "This question helps clarify the customer\'s needs regarding interest rates and allows for a more tailored response.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction stage, specifically discussing interest rates comparison without moving to cost or advisory services."\n}'
+2026-06-22 09:56:34.314 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=13890.1
+2026-06-22 09:56:34.315 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=13893.5
+
+--- Processing Turn 31: Worker ---
+Text: We have multiple banking partners.
+2026-06-22 09:56:34.389 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:34.426 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:34.427 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:34.428 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:34.442 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "interest rates comparison",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned multiple banking partners, which relates to interest rates comparison."\n  ],\n  "reason": "The current turn is a continuation of the previous topic regarding interest rates and banking partners."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on interest rates comparison, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:56:38.566 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4137.1
+2026-06-22 09:56:38.567 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4140.4
+
+--- Processing Turn 32: Customer ---
+Text: What’s the minimum loan amount someone can get? And what’s the maximum repayment period?
+2026-06-22 09:56:38.596 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:38.642 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:38.643 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:38.644 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:38.661 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:56:38.691 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "What is the minimum loan amount available and what is the maximum repayment period for loans?",\n  "product": null\n}'
+2026-06-22 09:56:40.036 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1344.8 | query="What is the minimum loan amount available and what is the maximum repayment period for loans?"
+2026-06-22 09:56:40.048 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:56:40.173 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=123.6 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:56:40.178 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "The minimum loan amount typically starts from ₹50,000, and loan tenures range from 12 to 84 months."\n}'
+2026-06-22 09:56:41.596 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1417.2 | answer_len=99 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "interest rates comparison",\n  "new_topic": "loan amount and tenure",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer inquired about the minimum loan amount and maximum repayment period, which are distinct aspects of loan terms."\n  ],\n  "reason": "The customer shifted focus from comparing interest rates to specific loan terms."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific loan amount are you considering, and how long do you plan to take to repay it?",\n    "reason": "This question will help clarify the customer\'s needs regarding the loan amount and tenure, allowing for more tailored assistance.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on loan amounts and repayment periods, which aligns with the Introduction stage."\n}'
+2026-06-22 09:56:48.382 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9737.4
+2026-06-22 09:56:48.387 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9743.9
+
+--- Processing Turn 33: Worker ---
+Text: That depends on eligibility.
+2026-06-22 09:56:48.472 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:48.511 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:48.513 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:48.514 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:48.534 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "loan amount and tenure",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker\'s response relates to eligibility for loan amount and tenure."\n  ],\n  "reason": "The current turn is a clarification regarding eligibility, which is still within the same topic of loan amount and tenure."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on loan amount and tenure, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:56:52.813 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4298.3
+2026-06-22 09:56:52.814 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4301.0
+
+--- Processing Turn 34: Customer ---
+Text: After submitting the documents, how long does approval usually take?
+2026-06-22 09:56:52.864 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:56:52.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:56:52.905 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:56:52.906 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:56:52.927 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:56:52.959 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "After submitting the documents for a loan application, how long does the approval process usually take?",\n  "product": null\n}'
+2026-06-22 09:56:54.275 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1315.8 | query="After submitting the documents for a loan application, how long does the approval process usually take?"
+2026-06-22 09:56:54.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:56:54.414 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=126.1 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:56:54.418 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Typically, loan disbursals occur within 24 to 48 hours of approval."\n}'
+2026-06-22 09:56:55.479 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1061.0 | answer_len=67 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "loan amount and tenure",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about the loan approval timeline, which is related to the loan application process."\n  ],\n  "reason": "The inquiry about approval time is a follow-up to the previous discussion on loan amount and tenure."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the loan application process and approval time, which falls under the Introduction stage."\n}'
+2026-06-22 09:57:00.762 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7855.7
+2026-06-22 09:57:00.765 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7860.4
+
+--- Processing Turn 35: Worker ---
+Text: Usually quite fast.
+2026-06-22 09:57:00.880 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:00.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:00.904 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:00.905 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:00.919 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "loan amount and tenure",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker\'s response about approval time relates to loan amount and tenure."\n  ],\n  "reason": "The current turn is a follow-up on the previous topic regarding loan approval time."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on loan amount and tenure, with no shift towards cost or advisory services."\n}'
+2026-06-22 09:57:10.817 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9911.5
+2026-06-22 09:57:10.818 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9913.6
+
+--- Processing Turn 36: Customer ---
+Text: I’ll also need insurance for the car.
+2026-06-22 09:57:10.838 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:10.858 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:10.858 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:10.858 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:10.864 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:57:10.873 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can you provide information about car insurance options?",\n  "product": null\n}'
+2026-06-22 09:57:11.984 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1111.6 | query="Can you provide information about car insurance options?"
+2026-06-22 09:57:11.993 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:57:12.094 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=99.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:57:12.097 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "InsuranceDekho offers various types of car insurance, including Third-Party Insurance, Comprehensive Insurance, and Own Damage Cover. You can also get add-ons like zero depreciation and roadside assistance. To buy or renew insurance, simply enter your car registration number on InsuranceDekho.com, compare plans, and pay online to receive your policy instantly."\n}'
+2026-06-22 09:57:13.968 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1871.4 | answer_len=362 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "loan amount and tenure",\n  "new_topic": "car insurance",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer mentioned needing insurance for the car."\n  ],\n  "reason": "The customer introduced a new requirement regarding car insurance."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What type of car insurance are you looking for, like third-party or comprehensive coverage?",\n    "reason": "This question helps clarify the customer\'s specific needs regarding car insurance, allowing for more tailored assistance.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction stage, discussing car insurance without moving to a new topic or stage."\n}'
+2026-06-22 09:57:20.455 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9596.2
+2026-06-22 09:57:20.456 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9598.0
+
+--- Processing Turn 37: Worker ---
+Text: Sure.
+2026-06-22 09:57:20.500 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:20.519 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:20.519 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:20.520 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:20.527 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a simple confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still in the Introduction stage, with no clear shift to a new stage."\n}'
+2026-06-22 09:57:25.079 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4559.1
+2026-06-22 09:57:25.080 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4560.7
+
+--- Processing Turn 38: Customer ---
+Text: I always get confused between third-party insurance and comprehensive insurance. Could you explain the difference?
+2026-06-22 09:57:25.106 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:25.128 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:25.128 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:25.129 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:25.139 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:57:25.152 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can you explain the difference between third-party insurance and comprehensive insurance?",\n  "product": null\n}'
+2026-06-22 09:57:27.026 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1873.8 | query="Can you explain the difference between third-party insurance and comprehensive insurance?"
+2026-06-22 09:57:27.031 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:57:27.088 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=55.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:57:27.090 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Third-Party Insurance is legally mandatory and covers damage or injury caused to a third party. Comprehensive Insurance covers third-party liability plus any damage to your own car."\n}'
+2026-06-22 09:57:28.663 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1573.2 | answer_len=181 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "car insurance",\n  "topic_confidence": 0.9,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking for clarification on types of car insurance.",\n    "The discussion is still focused on car insurance."\n  ],\n  "reason": "The customer\'s question is a clarification about different types of car insurance, which is still within the same topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on explaining car insurance, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:57:33.627 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8497.9
+2026-06-22 09:57:33.628 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8499.8
+
+--- Processing Turn 39: Worker ---
+Text: Of course.
+2026-06-22 09:57:33.663 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:33.677 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:33.677 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:33.677 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:33.684 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of the previous topic regarding car insurance."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on explaining car insurance, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:57:38.809 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5131.3
+2026-06-22 09:57:38.810 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5133.2
+
+--- Processing Turn 40: Customer ---
+Text: Can I compare policies from different insurance companies before choosing one?
+2026-06-22 09:57:38.827 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:38.850 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:38.851 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:38.851 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:38.860 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:57:44.641 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I compare car insurance policies from different insurance companies before choosing one?",\n  "product": null\n}'
+2026-06-22 09:57:46.799 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=2158.0 | query="Can I compare car insurance policies from different insurance companies before choosing one?"
+2026-06-22 09:57:46.804 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:57:46.878 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=72.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:57:46.881 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can compare policies from different insurance companies before choosing one through InsuranceDekho."\n}'
+2026-06-22 09:57:48.258 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1377.0 | answer_len=108 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still inquiring about car insurance policies."\n  ],\n  "reason": "The current turn continues the discussion about car insurance, specifically comparing policies."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on understanding car insurance options, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:57:52.926 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=14074.0
+2026-06-22 09:57:52.932 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=14081.4
+
+--- Processing Turn 41: Worker ---
+Text: Yes.
+2026-06-22 09:57:53.014 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:53.062 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:53.063 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:53.064 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:53.079 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a simple confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on introductory topics related to car insurance without any indication of moving to a different stage."\n}'
+2026-06-22 09:57:57.120 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4055.6
+2026-06-22 09:57:57.122 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4058.6
+
+--- Processing Turn 42: Customer ---
+Text: Once I make the payment, do I receive the policy immediately, or does it take a few days?
+2026-06-22 09:57:57.165 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:57:57.214 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:57:57.215 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:57:57.216 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:57:57.234 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:57:57.272 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Once I make the payment for the policy, do I receive it immediately, or does it take a few days?",\n  "product": null\n}'
+2026-06-22 09:57:58.635 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1362.8 | query="Once I make the payment for the policy, do I receive it immediately, or does it take a few days?"
+2026-06-22 09:57:58.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:57:58.786 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=140.2 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:57:58.790 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You will receive your policy instantly via email after making the payment."\n}'
+2026-06-22 09:58:00.303 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1513.1 | answer_len=74 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is inquiring about the policy receipt process after payment, which is related to car insurance."\n  ],\n  "reason": "The current turn is a follow-up question regarding the car insurance topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on car insurance inquiries, with no shift to a different stage."\n}'
+2026-06-22 09:58:04.664 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7447.2
+2026-06-22 09:58:04.666 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7451.0
+
+--- Processing Turn 43: Worker ---
+Text: It is generally quick.
+2026-06-22 09:58:04.724 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:04.757 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:04.758 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:04.759 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:04.775 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car insurance",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "The current turn continues discussing the process of car insurance."\n  ],\n  "reason": "The conversation remains focused on car insurance without introducing a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on introductory questions about car insurance, with no shift to a different stage."\n}'
+2026-06-22 09:58:10.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=5885.0
+2026-06-22 09:58:10.646 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=5888.2
+
+--- Processing Turn 44: Customer ---
+Text: By the way, how reliable is CarDekho? There are so many websites these days, so I just wanted to know a little about the company.
+2026-06-22 09:58:10.673 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:10.721 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:10.721 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:10.722 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:10.741 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:58:10.773 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "",\n  "product": null\n}'
+2026-06-22 09:58:11.872 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1099.2 | query=NO_MATCH
+2026-06-22 09:58:11.880 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:58:11.882 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=0.0 | chunks=0
+2026-06-22 09:58:11.886 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-22 09:58:11.889 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=0.0 | answer_len=8
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "car insurance",\n  "new_topic": "company reliability",\n  "topic_confidence": 0.8,\n  "status": "changed",\n  "evidence": [\n    "Customer inquired about the reliability of CarDekho, which is a new topic.",\n    "The question does not relate to car insurance."\n  ],\n  "reason": "The customer shifted the focus from car insurance to asking about the reliability of the company."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific aspects of CarDekho\'s reliability are you most concerned about?",\n    "reason": "This question will help clarify the customer\'s concerns and allow for a more tailored response about CarDekho\'s reliability.",\n    "confidence": 0.85\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the reliability of CarDekho, which does not indicate a shift to a new stage."\n}'
+2026-06-22 09:58:19.030 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8307.5
+2026-06-22 09:58:19.032 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8310.8
+
+--- Processing Turn 45: Worker ---
+Text: Happy to share.
+2026-06-22 09:58:19.091 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:19.120 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:19.121 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:19.122 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:19.137 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "company reliability",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a continuation of the previous topic about company reliability."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on company reliability, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:58:29.126 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10003.1
+2026-06-22 09:58:29.129 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10008.5
+
+--- Processing Turn 46: Customer ---
+Text: How many people actually use CarDekho every month?
+2026-06-22 09:58:29.161 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:29.205 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:29.206 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:29.207 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:29.219 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:58:29.241 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "What is the monthly user count for CarDekho?",\n  "product": null\n}'
+2026-06-22 09:58:30.349 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1108.1 | query="What is the monthly user count for CarDekho?"
+2026-06-22 09:58:30.353 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:58:30.436 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=79.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:58:30.439 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho has 60 million monthly users."\n}'
+2026-06-22 09:58:31.783 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1343.7 | answer_len=38 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "company reliability",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer\'s question about the number of users relates to the reliability of the company."\n  ],\n  "reason": "The inquiry about user numbers is a follow-up to the previous discussion on company reliability."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on company reliability, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:58:36.119 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6912.2
+2026-06-22 09:58:36.121 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6915.1
+
+--- Processing Turn 47: Worker ---
+Text: We have a very large user base.
+2026-06-22 09:58:36.148 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:36.162 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:36.162 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:36.162 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:36.167 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "company reliability",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned the large user base in response to a question about company reliability."\n  ],\n  "reason": "The current turn continues to address the customer\'s inquiry about the reliability of CarDekho."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on company reliability, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:58:40.366 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4203.1
+2026-06-22 09:58:40.368 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4205.4
+
+--- Processing Turn 48: Customer ---
+Text: Do you only operate in India, or are you present in other countries as well?
+2026-06-22 09:58:40.386 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:40.398 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:40.399 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:40.399 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:40.403 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:58:40.410 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Do you operate in countries outside of India?",\n  "product": null\n}'
+2026-06-22 09:58:41.588 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1177.8 | query="Do you operate in countries outside of India?"
+2026-06-22 09:58:41.591 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:58:41.614 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=22.3 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:58:41.616 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho operates in India and has an international presence across Southeast Asia and the UAE."\n}'
+2026-06-22 09:58:43.779 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=2163.4 | answer_len=95 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "company reliability",\n  "new_topic": "international operations",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer asked if CarDekho operates in other countries."\n  ],\n  "reason": "The customer is inquiring about the geographical presence of CarDekho, which is a new topic compared to the previous discussion on company reliability."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Can you tell me more about the countries where CarDekho operates internationally?",\n    "reason": "The customer is inquiring about international operations, and asking for more details will help clarify their understanding.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the company\'s operations and reliability, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:58:49.897 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9498.4
+2026-06-22 09:58:49.898 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9499.7
+
+--- Processing Turn 49: Worker ---
+Text: We have an international presence too.
+2026-06-22 09:58:49.927 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:49.941 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:49.942 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:49.942 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:49.946 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "international operations",\n  "new_topic": "international operations",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned international presence again."\n  ],\n  "reason": "The current turn reiterates the previous topic without introducing a new customer concern or discussion theme."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction of the company\'s international operations, which does not indicate a shift to a new stage."\n}'
+2026-06-22 09:58:54.625 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4682.9
+2026-06-22 09:58:54.626 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4684.6
+
+--- Processing Turn 50: Customer ---
+Text: I also keep hearing that CarDekho uses AI. Apart from recommending cars, where else is AI used?
+2026-06-22 09:58:54.661 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:58:54.697 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:58:54.698 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:58:54.699 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:58:54.713 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:59:01.289 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can you explain the various applications of AI used by CarDekho beyond just recommending cars?",\n  "product": null\n}'
+2026-06-22 09:59:02.556 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1267.3 | query="Can you explain the various applications of AI used by CarDekho beyond just recommending cars?"
+2026-06-22 09:59:02.566 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:59:02.678 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=110.7 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:59:02.682 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho uses AI for various applications beyond car recommendations, including an AI Valuation Engine for accurate used car price estimates, fraud and credit risk detection in loan applications, and digital marketing tools for dealers."\n}'
+2026-06-22 09:59:06.202 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=3520.2 | answer_len=236 | fallback_used=false
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "international operations",\n  "new_topic": "AI applications",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer inquired about AI usage beyond car recommendations.",\n    "The question shifts focus from international operations to AI applications."\n  ],\n  "reason": "The customer\'s question introduces a new theme regarding the use of AI at CarDekho."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Can you tell me more about how the AI Valuation Engine works for used cars?",\n    "reason": "The customer is interested in AI applications at CarDekho, and asking about the AI Valuation Engine will provide specific insights into its functionality.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on the introduction and general inquiries about AI applications, without moving towards any specific stage related to costs or advisory services."\n}'
+2026-06-22 09:59:12.580 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=17881.3
+2026-06-22 09:59:12.582 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=17883.8
+
+--- Processing Turn 51: Worker ---
+Text: AI is used across several services.
+2026-06-22 09:59:12.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:59:12.676 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:59:12.677 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:59:12.678 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:59:12.691 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "AI applications",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Current turn discusses AI applications.",\n    "Previous topic was also about AI applications."\n  ],\n  "reason": "The current turn is a continuation of the discussion about AI applications."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on AI applications, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:59:16.860 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4181.4
+2026-06-22 09:59:16.861 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4183.6
+
+--- Processing Turn 52: Customer ---
+Text: Does AI also help while approving loans or detecting fraud?
+2026-06-22 09:59:16.877 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:59:16.901 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:59:16.902 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:59:16.903 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:59:16.916 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:59:16.933 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "How does AI assist in the loan approval process and in detecting fraud?",\n  "product": null\n}'
+2026-06-22 09:59:18.236 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1303.7 | query="How does AI assist in the loan approval process and in detecting fraud?"
+2026-06-22 09:59:18.249 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:59:18.369 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=116.8 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:59:18.373 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "NO_MATCH"\n}'
+2026-06-22 09:59:19.356 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=983.7 | answer_len=752 | fallback_used=true
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "AI applications",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about AI applications in loan approval and fraud detection, which is still related to AI applications."\n  ],\n  "reason": "The current turn is a follow-up question regarding the use of AI, which aligns with the previous topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on AI applications, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:59:23.688 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6784.2
+2026-06-22 09:59:23.689 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6786.7
+
+--- Processing Turn 53: Worker ---
+Text: Yes, it does.
+2026-06-22 09:59:23.765 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:59:23.803 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:59:23.804 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:59:23.805 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:59:23.821 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "AI applications",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of the previous topic regarding AI applications."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Introduction",\n  "new_stage": "Introduction",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation is still focused on AI applications, which is consistent with the Introduction stage."\n}'
+2026-06-22 09:59:27.989 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4183.4
+2026-06-22 09:59:27.990 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4185.9
+
+--- Processing Turn 54: Customer ---
+Text: That’s interesting. If I decide to go ahead today, what would be the first step for me?
+2026-06-22 09:59:28.011 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:59:28.045 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:59:28.046 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:59:28.047 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:59:28.060 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-22 09:59:28.097 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "If I decide to proceed with the investment today, what would be the first step for me?",\n  "product": "BharatBond"\n}'
+2026-06-22 09:59:29.355 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1257.7 | query="If I decide to proceed with the investment today, what would be the first step for me?"
+2026-06-22 09:59:29.361 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-22 09:59:29.470 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=107.5 | chunks=3 | filter_product=FinRakshak | provider=advanced | mode=hybrid
+2026-06-22 09:59:29.474 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "NO_MATCH"\n}'
+2026-06-22 09:59:30.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1171.1 | answer_len=748 | fallback_used=true
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "AI applications",\n  "new_topic": "closing and next steps",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer is asking about the first step to proceed.",\n    "This indicates a shift towards closing the inquiry."\n  ],\n  "reason": "The customer is inquiring about the next steps to take if they decide to proceed, which is a new topic related to closing the conversation."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Are you looking for specific guidance on financing options or the car selection process?",\n    "reason": "The customer is inquiring about the first steps to proceed, indicating a need for more detailed guidance on the next actions.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": true,\n  "previous_stage": "Introduction",\n  "new_stage": "Closing",\n  "confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer asked about the first step if they decide to go ahead today."\n  ],\n  "reason": "The customer\'s inquiry about the first step indicates a transition towards closing the conversation."\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "To get started today, simply visit www.cardekho.com or download our app. From there, you can enter your city to see local prices and offers, and start comparing cars right away.",\n  "reason": "The customer is ready to proceed and needs clear next steps to engage with CarDekho\'s services.",\n  "confidence": 0.9\n}'
+2026-06-22 09:59:40.318 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=12270.7
+2026-06-22 09:59:40.319 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=12272.8
+
+--- Processing Turn 55: Worker ---
+Text: I’d be happy to guide you through the process.
+2026-06-22 09:59:40.380 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-22 09:59:40.412 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-22 09:59:40.412 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-22 09:59:40.414 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+2026-06-22 09:59:40.429 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "closing and next steps",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a continuation of the previous topic regarding closing and next steps."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Closing",\n  "new_stage": "Closing",\n  "confidence": 0.0,\n  "status": "same_stage",\n  "evidence": [],\n  "reason": "The conversation remains focused on closing and next steps without any indication of a shift to a different stage."\n}'
+2026-06-22 09:59:48.954 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8540.4
+2026-06-22 09:59:48.955 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8542.9
+
+✅ JSON output saved to cardekho.json

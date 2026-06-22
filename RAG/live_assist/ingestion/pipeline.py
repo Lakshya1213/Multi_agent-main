@@ -2,16 +2,51 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Any
 
+from pydantic import BaseModel, Field
 from live_assist.core.config import get_settings
 from live_assist.core.observability import observe
 from live_assist.ingestion.chunker import chunk_pages, save_chunks
 from live_assist.ingestion.indexer import index_chunks, rebuild_bm25_index
 from live_assist.ingestion.parser import parse_pdf_pages
 from live_assist.documents import paths
+from live_assist.providers.llm.groq import GroqLLM
+from live_assist.storage.playbook_store import playbook_store
 
 ProgressFn = Callable[[str, str], None]
+
+
+class ExtractedPlaybook(BaseModel):
+    role: str = Field(description="The role of the advisor (e.g. 'CarDekho sales representative').")
+    objective: str = Field(description="The objective of the call.")
+    stages: list[str] = Field(description="Sequential call stages. Starts with 'Introduction' and ends with 'Closing'.")
+    topics: list[str] = Field(description="Recurring discussion topics.")
+    must_cover_by_stage: dict[str, list[str]] = Field(description="Mapping of stage to must-cover items in snake_case.")
+    checklist_questions: dict[str, str] = Field(description="Mapping of checklist item key to natural advisor question.")
+
+
+def extract_and_save_playbook(user_id: str, chunks: list[dict]) -> None:
+    settings = get_settings()
+    llm = GroqLLM(settings.workflow_config())
+    text_sample = "\n\n".join(chunk.get("text", "") for chunk in chunks[:12])
+    
+    system_prompt = (
+        "You are an expert sales call playbook designer. Read the knowledge base snippets and output a structured playbook "
+        "tailored to the business. Define 4 to 6 call stages, must-cover items for each, and the questions the advisor should ask."
+    )
+    user_prompt = f"Generate a playbook for this business:\n\n{text_sample}"
+    
+    extracted = llm.invoke_model_with_structured_output(
+        schema=ExtractedPlaybook,
+        system_prompt=system_prompt,
+        user_prompt=user_prompt,
+        variables={},
+    )
+    
+    playbook_data = extracted.model_dump()
+    playbook_data["source"] = "playbook"
+    playbook_store.save_approved_playbook(user_id, playbook_data)
 
 
 def _noop(stage: str, message: str) -> None:
@@ -64,6 +99,12 @@ def ingest_pdf(
         on_progress("bm25", "Rebuilding BM25 index")
         bm25_result = rebuild_bm25_index(index_name=settings.rag_bm25_index_name)
 
+        on_progress("playbook", "Extracting playbook from document")
+        try:
+            extract_and_save_playbook(user_id, chunks)
+        except Exception as playbook_exc:
+            on_progress("playbook", f"Warning: Playbook extraction failed: {playbook_exc}")
+
         total_tokens = sum(int(chunk.get("token_count") or 0) for chunk in chunks)
         on_progress("done", "Ingestion complete")
         return {
@@ -80,4 +121,5 @@ def ingest_pdf(
             "error": f"{type(exc).__name__}: {exc}",
             "elapsed_seconds": round(time.perf_counter() - started, 3),
         }
+
 
