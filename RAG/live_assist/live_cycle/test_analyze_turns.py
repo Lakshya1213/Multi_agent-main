@@ -25,11 +25,49 @@ async def main():
     playbook_store.clear_call_state(user_id, session_id)
     
     turns = [
-        {"speaker": "Worker", "text": "Good afternoon, this is Mahesh calling from Fin Ideas. I wanted to speak with Joicy, sir. You are interested in our Fin Raster strategy, where we provide hedging solutions for existing mutual fund and equity portfolios. Is this a good time to discuss?"},
-        {"speaker": "Customer", "text": "Yes. I saw some YouTube videos and wanted to know the minimum amount needed for investment."},
-        {"speaker": "Worker", "text": "We run two kinds of models. In the advisory model, we create a new portfolio using Nifty ETF and Nifty futures, and hedge it with December put options of the Nifty. The minimum investment is one lot of Nifty, which comes to around 16 lakh rupees at present."},
-        {"speaker": "Customer", "text": "Okay."},
-        {"speaker": "Worker", "text": "Out of the 16 lakh, around 10 percent, that is 1.6 lakh, is used for futures and options for the full year. Using this 1.6 lakh, we create a position equivalent to 16 lakh in Nifty, which is downside protected."}
+    {"speaker": "Worker", "text": "Good afternoon! Welcome to CarDekho. My name is Rahul. How can I help you today?"},
+    {"speaker": "Customer", "text": "Hi Rahul. I'm planning to buy my first car in the next couple of months, but I'm honestly confused about where to start."},
+
+    {"speaker": "Worker", "text": "That's completely normal. I'd be happy to help. Do you already have a budget in mind?"},
+    {"speaker": "Customer", "text": "Around Rs 10-12 lakh. I'll mostly use it in the city, but I also travel on highways once or twice a month."},
+
+    {"speaker": "Worker", "text": "Great. Are there any cars you’ve shortlisted?"},
+    {"speaker": "Customer", "text": "I’m considering the Brezza, Nexon, and Venue. Is there a way I can compare all three side by side before making a decision?"},
+
+    {"speaker": "Worker", "text": "Absolutely."},
+
+    {"speaker": "Customer", "text": "I also don’t want to visit multiple showrooms just to understand the cars. Can I actually explore the cars online?"},
+    {"speaker": "Worker", "text": "Yes, you can."},
+
+    {"speaker": "Customer", "text": "Can I see the interiors as well? Like the dashboard, seats, and maybe even hear how the engine or horn sounds?"},
+    {"speaker": "Worker", "text": "Certainly."},
+
+    {"speaker": "Customer", "text": "That’s helpful. One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges. How do I know the actual amount I’ll pay?"},
+    {"speaker": "Worker", "text": "Good question."},
+
+    {"speaker": "Customer", "text": "Do your prices include registration, insurance, road tax and everything, or are they just ex-showroom prices?"},
+    {"speaker": "Worker", "text": "We can help with that."},
+
+    {"speaker": "Customer", "text": "Suppose I find a better deal from another dealer. Am I required to buy through the dealer connected with CarDekho?"},
+    {"speaker": "Worker", "text": "Not at all."},
+
+    {"speaker": "Customer", "text": "I also have an old WagonR which I want to sell before buying the new car."},
+    {"speaker": "Worker", "text": "Sure."},
+
+    {"speaker": "Customer", "text": "Do you purchase used cars yourselves, or do you connect me with buyers?"},
+    {"speaker": "Worker", "text": "We have options for that."},
+
+    {"speaker": "Customer", "text": "How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me."},
+    {"speaker": "Worker", "text": "That’s understandable."},
+
+    {"speaker": "Customer", "text": "What factors are actually considered while calculating my car’s value?"},
+    {"speaker": "Worker", "text": "Several factors are considered."},
+
+    {"speaker": "Customer", "text": "Depending on the resale value, I may still need a loan for the remaining amount."},
+    {"speaker": "Worker", "text": "We can definitely assist."},
+
+    {"speaker": "Customer", "text": "Is the loan application completely online, or will I have to visit a bank branch?"},
+    {"speaker": "Worker", "text": "Mostly online."}
     ]
     
     for i, turn in enumerate(turns, start=1):

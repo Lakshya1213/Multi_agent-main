@@ -1,466 +1,483 @@
 
 --- Processing Turn 1: Worker ---
 Text: Good afternoon! Welcome to CarDekho. My name is Rahul. How can I help you today?
-2026-06-22 15:10:55.272 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:10:55.280 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:10:55.280 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:10:55.281 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:10:56.531 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "I\'m here to help you find the best options for your needs. Can you tell me what you\'re looking for in a vehicle today?",\n  "reason": "This question will help identify the customer\'s needs and guide the conversation towards suitable options.",\n  "confidence": 0.9\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {\n      "Greet the customer warmly": "Good afternoon! Welcome to CarDekho.",\n      "Introduce yourself and your role": "My name is Rahul."\n    }\n  }\n}'
-2026-06-22 15:11:01.296 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6014.5
-2026-06-22 15:11:01.298 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6017.7
+2026-06-23 10:02:37.762 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:02:37.776 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:02:37.777 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:02:37.778 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=NA
+2026-06-23 10:02:40.793 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=NA route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=NA
+[GROQ RAW RESPONSE] schema=InitialPurposeStageOutput raw='{\n  "call_purpose": "NA",\n  "purpose_confidence": 0.0,\n  "stage_hint": "NA",\n  "stage_confidence": 0.0,\n  "status": "insufficient_evidence",\n  "evidence": [],\n  "reason": "Insufficient evidence to determine call purpose or stage."\n}'
+[Purpose/Stage Debug] call=test_sequential_env_session status=insufficient_evidence call_purpose=NA stage_hint=NA purpose_conf=0.0 stage_conf=0.0 reason=Insufficient evidence to determine call purpose or stage. | thresholds: purpose>=0.1 stage>=0.1
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {\n    "Introduce yourself and CarDekho": "My name is Rahul. Welcome to CarDekho.",\n    "Briefly explain the purpose of the call": "How can I help you today?"\n  }\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Before we dive in, I\'d love to know a bit about you. What brings you to CarDekho today?",\n  "reason": "This question helps establish rapport and encourages the customer to share their needs and interests.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Introduction
+2026-06-23 10:02:49.545 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=11766.4
+2026-06-23 10:02:49.546 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=11768.4
 
 --- Processing Turn 2: Customer ---
 Text: Hi Rahul. I'm planning to buy my first car in the next couple of months, but I'm honestly confused about where to start.
-2026-06-22 15:11:01.312 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:01.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:01.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:01.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:01.333 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:11:01.339 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I am planning to buy my first car in the next couple of months and I need guidance on where to start.",\n  "product": null\n}'
-2026-06-22 15:11:02.609 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1270.2 | query="I am planning to buy my first car in the next couple of months and I need guidance on where to start."
-2026-06-22 15:11:02.611 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:11:19.325 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=16711.7 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:11:19.328 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "To start your car buying journey, visit www.cardekho.com or download the CarDekho app. Enter your city to see local prices and offers. Use our powerful search to compare car models by price, features, and fuel type. You can also experience cars virtually with our \'Feel The Car\' tool before visiting a showroom. If you need financing, apply for a car loan through Rupyy for instant approvals."\n}'
-2026-06-22 15:11:23.089 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=3761.2 | answer_len=392 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "good afternoon welcome cardekho",\n  "new_topic": "car buying process",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer expresses confusion about starting the car buying process."\n  ],\n  "reason": "The customer has introduced a new concern regarding the process of buying a car."\n}'
-[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific features or budget do you have in mind for your first car?",\n    "reason": "This question helps to clarify the customer\'s preferences and budget, which is essential for guiding them through the car buying process.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+2026-06-23 10:02:49.556 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:02:49.570 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:02:49.570 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:02:49.570 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Introduction
+2026-06-23 10:02:49.575 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Hi Rahul. I'm planning to buy my first car in the next couple of months, but I'm honestly confused about where to start.'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": false,\n  "reason": "The statement expresses confusion about where to start but does not ask a specific question that requires knowledge retrieval."\n}'
+[Stage Trace] End ingest_turn: active_stage=Introduction route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Introduction
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "good afternoon welcome cardekho",\n  "new_topic": "car buying process",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer expresses confusion about buying a car",\n    "Customer mentions planning to buy a car"\n  ],\n  "reason": "The customer has introduced a new topic regarding their intention to buy a car and their confusion about the process."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What type of car are you considering, or do you have any specific features in mind that are important to you?",\n    "reason": "This question helps to clarify the customer\'s preferences and needs, which is essential for guiding them through the car buying process.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": true,\n  "previous_stage": "Introduction",\n  "new_stage": "Needs Assessment",\n  "current_stage": "Needs Assessment",\n  "confidence": 0.85,\n  "status": "stage_changed",\n  "stage_change_evidence": [\n    "The customer expresses confusion about the car buying process, indicating a need for guidance."\n  ],\n  "reason": "The conversation has shifted from introducing the call to understanding the customer\'s needs regarding car buying.",\n  "is_topic_only_change": false,\n  "active_topi'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:11:29.147 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=27817.4
-2026-06-22 15:11:29.147 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=27818.4
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Let\'s start by identifying your automotive needs. What features are most important to you in a car? Also, do you have a budget in mind for your purchase?",\n  "reason": "This will help us narrow down options that fit your requirements and financial situation.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:03:07.477 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=17906.4
+2026-06-23 10:03:07.477 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=17907.6
 
 --- Processing Turn 3: Worker ---
 Text: That's completely normal. I'd be happy to help. Do you already have a budget in mind?
-2026-06-22 15:11:29.170 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:29.179 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:29.179 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:29.180 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:29.185 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn continues the discussion about the car buying process by asking about the customer\'s budget."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:11:32.419 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3238.7
-2026-06-22 15:11:32.419 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3239.9
+2026-06-23 10:03:07.488 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:03:07.500 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:03:07.501 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:03:07.501 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:03:07.505 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a follow-up question related to the car buying process, specifically about the customer\'s budget."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn continues to assess the customer\'s needs regarding their budget for car buying."\n  ],\n  "reason": "The conversation remains focused on understanding the customer\'s needs without shifting to a different functional phase.",\n  "is_topic_only_change": false,\n  "active_topic": "car buying process",\n  "n'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {\n    "Determine budget and financing options": "Do you already have a budget in mind?"\n  }\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Great! Now that we have a budget in mind, let\'s talk about what you\'re looking for in a car. What are your main automotive needs and do you prefer a new or used vehicle?",\n  "reason": "This will help us narrow down options that fit both your budget and preferences.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:03:20.691 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=13189.9
+2026-06-23 10:03:20.692 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=13191.4
 
 --- Processing Turn 4: Customer ---
 Text: Around Rs 10-12 lakh. I'll mostly use it in the city, but I also travel on highways once or twice a month.
-2026-06-22 15:11:32.431 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:32.443 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:32.443 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:32.443 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:32.448 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:11:32.455 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I am planning to buy my first car with a budget of around Rs 10-12 lakh, primarily for city use but also for highway travel once or twice a month. Can you provide me with options?",\n  "product": null\n}'
-2026-06-22 15:11:34.250 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1795.0 | query="I am planning to buy my first car with a budget of around Rs 10-12 lakh, primarily for city use but also for highway travel once or twice a month. Can you provide me with options?"
-2026-06-22 15:11:34.252 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:11:34.272 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=20.2 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:11:34.274 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "NO_MATCH"\n}'
-2026-06-22 15:11:35.247 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=973.3 | answer_len=751 | fallback_used=true
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The customer is providing details about their budget and usage, which is still within the context of the car buying process."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:11:38.463 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6019.3
-2026-06-22 15:11:38.463 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6020.5
+2026-06-23 10:03:20.705 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:03:20.721 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:03:20.722 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:03:20.722 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:03:20.727 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Around Rs 10-12 lakh. I'll mostly use it in the city, but I also travel on highways once or twice a month.'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": false,\n  "reason": "The statement shares budget and usage preferences but does not ask a direct question."\n}'
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The customer is providing budget information related to the car buying process, which does not indicate a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "current_stage": "Needs Assessment",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer is providing budget details and usage preferences, which continues the needs assessment."\n  ],\n  "reason": "The conversation remains focused on understanding the customer\'s needs regarding car buying.",\n  "is_topic_only_change": false,\n  "active_topic": "car buyin'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {\n      "Identify the customer\'s automotive needs": "I\'ll mostly use it in the city, but I also travel on highways once or twice a month.",\n      "Determine budget and financing options": "Around Rs 10-12 lakh."\n    }\n  }\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Great! Now that we have your budget, let\'s talk about what you\'re looking for in a car. What are your must-have features, and do you prefer a new or used vehicle?",\n  "reason": "This will help us narrow down options that fit your needs and preferences.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:03:38.260 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=17537.2
+2026-06-23 10:03:38.261 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=17539.0
 
 --- Processing Turn 5: Worker ---
 Text: Great. Are there any cars you’ve shortlisted?
-2026-06-22 15:11:38.498 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:38.515 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:38.515 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:38.516 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:38.523 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn continues to discuss the car buying process by asking about shortlisted cars."\n}'
+2026-06-23 10:03:38.279 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:03:38.299 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:03:38.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:03:38.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:03:38.303 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker asked about cars shortlisted, continuing the car buying process discussion."\n  ],\n  "reason": "The current turn is a follow-up question related to the customer\'s car buying process."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "current_stage": "Needs Assessment",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The conversation continues to focus on understanding the customer\'s needs regarding car options."\n  ],\n  "reason": "The current turn is still part of the needs assessment phase, asking about shortlisted cars.",\n  "is_topic_only_change": false,\n  "active_topic": "car buying pro'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:11:44.529 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6012.9
-2026-06-22 15:11:44.529 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6014.0
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "Let\'s explore your automotive needs. What features are most important to you in a car? Also, do you have a preference for new or used vehicles?",\n    "reason": "This will help us narrow down options that fit your lifestyle and preferences.",\n    "confidence": 0.9\n  },\n  "title": "StagePitchOutput",\n  "type": "object"\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:03:57.092 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=18791.5
+2026-06-23 10:03:57.092 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=18792.3
 
 --- Processing Turn 6: Customer ---
 Text: I’m considering the Brezza, Nexon, and Venue. Is there a way I can compare all three side by side before making a decision?
-2026-06-22 15:11:44.539 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:44.550 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:44.551 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:44.551 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:44.554 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:11:44.559 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-23 10:03:57.103 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:03:57.117 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:03:57.118 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:03:57.118 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:03:57.123 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'I’m considering the Brezza, Nexon, and Venue. Is there a way I can compare all three side by side before making a decision?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is seeking a way to compare the Brezza, Nexon, and Venue side by side, which requires looking up information about these car models."\n}'
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=rag_answer
+2026-06-23 10:03:59.399 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
 [GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Is there a way to compare the Brezza, Nexon, and Venue side by side before making a decision on which car to buy?",\n  "product": null\n}'
-2026-06-22 15:11:46.129 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1570.4 | query="Is there a way to compare the Brezza, Nexon, and Venue side by side before making a decision on which car to buy?"
-2026-06-22 15:11:46.131 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:11:46.171 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=38.6 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:11:46.175 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-23 10:04:01.229 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1830.3 | query="Is there a way to compare the Brezza, Nexon, and Venue side by side before making a decision on which car to buy?"
+2026-06-23 10:04:01.232 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:04:43.872 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=42640.2 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Needs Assessment
+2026-06-23 10:04:43.876 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
 [GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can use CarDekho\'s comparison tool to compare the Brezza, Nexon, and Venue side-by-side on over 100 parameters, including engine specs, safety ratings, mileage, and features."\n}'
-2026-06-22 15:11:49.612 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=3437.5 | answer_len=178 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still discussing car options.",\n    "The inquiry is about comparing specific car models."\n  ],\n  "reason": "The conversation remains focused on the car buying process."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:11:53.785 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9234.2
-2026-06-22 15:11:53.787 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9236.3
+2026-06-23 10:04:46.656 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=2781.0 | answer_len=178 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Needs Assessment
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The customer is still discussing the car buying process by asking about comparing specific car models."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "current_stage": "Needs Assessment",\n  "confidence": 0.7,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer is still discussing their options and seeking information about comparing cars."\n  ],\n  "reason": "The conversation remains focused on understanding the customer\'s needs regarding car options.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {\n    "Identify the customer\'s automotive needs": "I’m considering the Brezza, Nexon, and Venue."\n  }\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "Before we dive into comparisons, do you have a preference for new or used cars?",\n    "reason": "Understanding whether the customer is looking for new or used cars will help tailor the comparison and recommendations.",\n    "confidence": 0.9\n  },\n  "title": "StagePitchOutput",\n  "type": "object"\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:04:57.400 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=60281.7
+2026-06-23 10:04:57.401 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=60283.0
 
 --- Processing Turn 7: Worker ---
 Text: Absolutely.
-2026-06-22 15:11:53.816 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:53.825 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:53.826 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:53.826 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:53.828 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-23 10:04:57.436 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:04:57.451 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:04:57.451 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:04:57.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:04:57.460 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
 [GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "confidence": 0.9,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn is an acknowledgment and does not indicate a functional shift."\n  ],\n  "reason": "The conversation remains focused on understanding the customer\'s needs regarding car buying.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:11:58.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4809.7
-2026-06-22 15:11:58.637 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4811.2
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Before we dive into comparisons, could you share whether you prefer a new or used car? This will help narrow down the options for you.",\n  "reason": "Understanding the customer\'s preference for new or used cars is essential to provide tailored recommendations and comparisons.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:05:07.922 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10469.5
+2026-06-23 10:05:07.923 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10471.5
 
 --- Processing Turn 8: Customer ---
 Text: I also don’t want to visit multiple showrooms just to understand the cars. Can I actually explore the cars online?
-2026-06-22 15:11:58.647 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:11:58.658 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:11:58.658 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:11:58.658 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:11:58.662 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:11:58.668 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I explore the Brezza, Nexon, and Venue cars online without visiting multiple showrooms?",\n  "product": null\n}'
-2026-06-22 15:12:00.158 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1489.9 | query="Can I explore the Brezza, Nexon, and Venue cars online without visiting multiple showrooms?"
-2026-06-22 15:12:00.160 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:12:00.189 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=28.1 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:12:00.190 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Absolutely, you can explore the Brezza, Nexon, and Venue online using our \'Feel The Car\' tool, which offers 360-degree views and feature explanations before visiting a showroom."\n}'
-2026-06-22 15:12:01.795 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1605.5 | answer_len=177 | fallback_used=false
+2026-06-23 10:05:07.941 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:05:07.967 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:05:07.967 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:05:07.969 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:05:07.978 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'I also don’t want to visit multiple showrooms just to understand the cars. Can I actually explore the cars online?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is asking if they can explore cars online, which requires knowledge about the online resources available for car exploration."\n}'
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=rag_answer
+2026-06-23 10:05:10.254 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I explore cars online instead of visiting multiple showrooms?",\n  "product": null\n}'
+2026-06-23 10:05:11.838 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1584.7 | query="Can I explore cars online instead of visiting multiple showrooms?"
+2026-06-23 10:05:11.842 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:05:11.932 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=88.8 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Needs Assessment
+2026-06-23 10:05:11.937 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can explore cars online using our \'Feel The Car\' tool, which offers 360-degree views and feature explanations from the comfort of your home."\n}'
+2026-06-23 10:05:13.685 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1748.1 | answer_len=149 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Needs Assessment
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
 [GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still discussing the car buying process by asking about exploring cars online."\n  ],\n  "reason": "The customer\'s inquiry about online exploration of cars is a continuation of the car buying process."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  }\n}'
-2026-06-22 15:12:05.266 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6607.2
-2026-06-22 15:12:05.271 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6612.4
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "current_stage": "Needs Assessment",\n  "confidence": 0.7,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer is still discussing their needs regarding the car buying process."\n  ],\n  "reason": "The conversation remains focused on understanding the customer\'s needs and preferences for car buying.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process",\n  '
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "That\'s a great question! To help you further, could you share your preferences for new or used cars? This will help us narrow down the best options for you.",\n  "reason": "Understanding whether the customer prefers new or used cars is essential to tailor the recommendations effectively.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:05:26.841 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=18872.2
+2026-06-23 10:05:26.842 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=18874.4
 
 --- Processing Turn 9: Worker ---
 Text: Yes, you can.
-2026-06-22 15:12:05.293 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:05.305 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:05.305 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:05.305 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:05.309 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker confirmed the ability to explore cars online, which is still within the car buying process."\n  ],\n  "reason": "The current turn is a confirmation related to the existing topic of the car buying process."\n}'
+2026-06-23 10:05:26.864 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:05:26.877 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:05:26.877 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:05:26.878 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:05:26.882 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation related to the existing topic of the car buying process."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "confidence": 0.9,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn continues to address the customer\'s needs regarding car buying."\n  ],\n  "reason": "The conversation remains focused on assessing the customer\'s needs without shifting to a different functional phase.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process",\n  "next_stage_guidance": '
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:12:08.565 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3260.2
-2026-06-22 15:12:08.566 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3261.3
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "Let\'s discuss whether you prefer a new or used car, as that will help narrow down your options.",\n    "reason": "Understanding the customer\'s preference for new or used cars is crucial to guide them effectively in their car buying process.",\n    "confidence": 0.9\n  },\n  "title": "StagePitchOutput",\n  "type": "object"\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:05:36.118 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9240.1
+2026-06-23 10:05:36.119 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9241.2
 
 --- Processing Turn 10: Customer ---
 Text: Can I see the interiors as well? Like the dashboard, seats, and maybe even hear how the engine or horn sounds?
-2026-06-22 15:12:08.583 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:08.602 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:08.603 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:08.603 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:08.606 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:12:12.055 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear the engine or horn sounds?",\n  "product": null\n}'
-2026-06-22 15:12:13.572 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1516.9 | query="Can I view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear the engine or horn sounds?"
-2026-06-22 15:12:13.573 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:12:13.596 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=22.0 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:12:13.597 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear the engine or horn sounds using our \'Feel The Car\' tool."\n}'
-2026-06-22 15:12:15.107 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1510.4 | answer_len=169 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still inquiring about the car buying process.",\n    "The question about seeing the interiors is related to exploring car options."\n  ],\n  "reason": "The inquiry about car interiors is a continuation of the car buying process."\n}'
+2026-06-23 10:05:36.130 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:05:36.144 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:05:36.144 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:05:36.145 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:05:36.154 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Can I see the interiors as well? Like the dashboard, seats, and maybe even hear how the engine or horn sounds?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is asking for specific information about viewing the car\'s interiors and sounds, which requires knowledge retrieval."\n}'
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=rag_answer
+2026-06-23 10:05:43.084 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Can I view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds?",\n  "product": null\n}'
+2026-06-23 10:05:46.091 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=3006.7 | query="Can I view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds?"
+2026-06-23 10:05:46.098 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:05:46.352 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=244.7 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Needs Assessment
+2026-06-23 10:05:46.357 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Yes, you can view the interiors of the Brezza, Nexon, and Venue online, including the dashboard, seats, and hear how the engine or horn sounds."\n}'
+2026-06-23 10:05:48.689 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=2333.1 | answer_len=143 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Needs Assessment
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still inquiring about the car buying process.",\n    "The question about seeing the interiors is related to the previous topic."\n  ],\n  "reason": "The inquiry about viewing car interiors is a continuation of the customer\'s interest in the car buying process."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "confidence": 0.85,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer is continuing to express their needs regarding the car buying process."\n  ],\n  "reason": "The current turn continues to focus on understanding the customer\'s needs without shifting to a different functional phase.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process",\n  "next_stage_'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:12:18.806 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10202.7
-2026-06-22 15:12:18.806 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10203.8
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Now that you can explore the interiors and sounds of the cars, let\'s discuss whether you prefer a new or used car. This will help narrow down your options further.",\n  "reason": "Understanding the customer\'s preference for new or used cars is essential to tailor the options and recommendations effectively.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:06:04.035 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=27890.2
+2026-06-23 10:06:04.036 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=27891.6
 
 --- Processing Turn 11: Worker ---
 Text: Certainly.
-2026-06-22 15:12:18.830 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:18.840 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:18.840 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:18.841 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:18.845 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+2026-06-23 10:06:04.073 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:06:04.090 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:06:04.090 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:06:04.091 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:06:04.100 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
 [GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "car buying process",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:12:21.692 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=2850.8
-2026-06-22 15:12:21.692 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=2851.9
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Needs Assessment",\n  "confidence": 0.9,\n  "status": "same_stage",\n  "stage_change_evidence": [],\n  "reason": "The current turn is a simple acknowledgment and does not indicate a functional shift in the conversation.",\n  "is_topic_only_change": true,\n  "active_topic": "car buying process",\n  "next_stage_guidance": ""\n}'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "Now that we\'ve discussed your online exploration options, let\'s talk about whether you\'re leaning towards a new or used car. What are your preferences?",\n  "reason": "Understanding the customer\'s preference for new or used cars is crucial to tailor the options and recommendations effectively.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Needs Assessment
+2026-06-23 10:06:14.047 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9955.7
+2026-06-23 10:06:14.047 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9957.1
 
 --- Processing Turn 12: Customer ---
 Text: That’s helpful. One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges. How do I know the actual amount I’ll pay?
-2026-06-22 15:12:21.707 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:21.722 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:21.722 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:21.723 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:21.728 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:12:21.735 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-23 10:06:14.059 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:06:14.074 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:06:14.074 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:06:14.075 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Needs Assessment
+2026-06-23 10:06:14.080 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'That’s helpful. One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges. How do I know the actual amount I’ll pay?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is seeking information about how to determine the actual amount they will pay for a car, which involves understanding pricing and additional charges."\n}'
+[Stage Trace] End ingest_turn: active_stage=Needs Assessment route=rag_answer
+2026-06-23 10:06:15.949 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
 [GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "How can I find out the actual amount I will pay for a car, considering that dealers often quote one price initially but add many additional charges later?",\n  "product": null\n}'
-2026-06-22 15:12:23.198 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1462.9 | query="How can I find out the actual amount I will pay for a car, considering that dealers often quote one price initially but add many additional charges later?"
-2026-06-22 15:12:23.200 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:12:23.219 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=18.6 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:12:23.221 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+2026-06-23 10:06:17.762 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1813.3 | query="How can I find out the actual amount I will pay for a car, considering that dealers often quote one price initially but add many additional charges later?"
+2026-06-23 10:06:17.765 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:06:17.832 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=65.8 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Needs Assessment
+2026-06-23 10:06:17.835 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
 [GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can get accurate on-road prices and live dealer offers through CarDekho, ensuring no hidden charges or surprises."\n}'
-2026-06-22 15:12:24.527 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1306.5 | answer_len=117 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "car buying process",\n  "new_topic": "pricing concerns",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer expresses concern about pricing and additional charges from dealers."\n  ],\n  "reason": "The customer is shifting focus from the car buying process to specific concerns about pricing."\n}'
-[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Would you like to know more about how CarDekho ensures transparent pricing and helps you avoid hidden charges?",\n    "reason": "The customer has expressed concerns about pricing and hidden charges, making it relevant to provide more information on how CarDekho addresses these issues.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:12:31.297 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9573.8
-2026-06-22 15:12:31.299 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9577.2
+2026-06-23 10:06:19.710 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1875.7 | answer_len=117 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Needs Assessment
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Needs Assessment
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "car buying process",\n  "new_topic": "pricing concerns",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer expresses concern about pricing and additional charges from dealers."\n  ],\n  "reason": "The customer is now focused on pricing concerns, which is a distinct topic from the car buying process."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Would you like to know more about how CarDekho ensures transparent pricing and what specific charges to look out for?",\n    "reason": "This question addresses the customer\'s concern about pricing transparency and can provide valuable information to help them feel more confident in their car buying process.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": true,\n  "previous_stage": "Needs Assessment",\n  "new_stage": "Objection Handling",\n  "current_stage": "Objection Handling",\n  "confidence": 0.85,\n  "status": "stage_changed",\n  "stage_change_evidence": [\n    "The customer expressed a concern about pricing and additional charges, indicating a shift to addressing objections."\n  ],\n  "reason": "The conversation has moved from assessing needs to handling a specific objection regarding pricing.",\n  "is_topic_only_change": false,\n'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {\n      "Address any concerns or objections raised by the customer": "One concern I have is pricing. Dealers often quote one price initially, but later there are so many additional charges."\n    }\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "I understand your concern about pricing. With CarDekho, you can access accurate on-road prices and live dealer offers, ensuring transparency with no hidden charges. Plus, we have numerous testimonials from satisfied customers who appreciated our clear pricing structure.",\n  "reason": "This addresses the customer\'s pricing concerns while providing supporting data and testimonials to build trust.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:06:33.810 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=19735.2
+2026-06-23 10:06:33.811 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=19737.3
 
 --- Processing Turn 13: Worker ---
 Text: Good question.
-2026-06-22 15:12:31.325 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:31.336 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:31.336 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:31.337 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:31.340 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn does not introduce a new topic or concern; it is a response to the previous pricing concern."\n}'
+2026-06-23 10:06:33.854 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:06:33.879 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:06:33.879 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:06:33.880 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:06:33.894 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn does not introduce a new topic or concern; it is a continuation of the previous discussion about pricing."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.5,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn is a simple acknowledgment without a functional shift."\n  ],\n  "reason": "The conversation remains focused on handling the customer\'s pricing concern.",\n  "is_topic_only_change": true,\n  "active_topic": "pricing concerns",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:12:35.400 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4063.6
-2026-06-22 15:12:35.402 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4065.2
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "I understand your concerns about pricing. At CarDekho, we provide transparent pricing with no hidden charges. You can see accurate on-road prices and live dealer offers. Plus, we have testimonials from satisfied customers who appreciated our clear pricing structure. Would you like to hear more about how we ensure transparency in our pricing?",\n  "reason": "This pitch addresses the customer\'s pricing concerns by emphasizing transparency and offers to share te'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:06:43.498 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9617.3
+2026-06-23 10:06:43.498 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9619.3
 
 --- Processing Turn 14: Customer ---
 Text: Do your prices include registration, insurance, road tax and everything, or are they just ex-showroom prices?
-2026-06-22 15:12:35.417 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:35.434 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:35.435 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:35.435 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:35.441 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:12:35.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Do your car prices include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?",\n  "product": null\n}'
-2026-06-22 15:12:37.021 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1568.4 | query="Do your car prices include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?"
-2026-06-22 15:12:37.022 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:12:37.040 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=17.1 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:12:37.041 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho provides transparent pricing with accurate on-road prices, live dealer offers, and EMI calculations, ensuring no hidden charges or surprises."\n}'
-2026-06-22 15:12:38.352 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1311.0 | answer_len=150 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking for clarification on what the prices include, which relates to pricing concerns."\n  ],\n  "reason": "The current turn is a follow-up question regarding the pricing details, which is still within the same topic of pricing concerns."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput"\n}'
-2026-06-22 15:12:42.792 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7356.6
-2026-06-22 15:12:42.793 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7358.4
+2026-06-23 10:06:43.512 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:06:43.532 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:06:43.533 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:06:43.533 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:06:43.542 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Do your prices include registration, insurance, road tax and everything, or are they just ex-showroom prices?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is asking for clarification on what is included in the pricing, which requires specific knowledge about the pricing structure."\n}'
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=rag_answer
+2026-06-23 10:06:45.493 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Do your prices include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?",\n  "product": null\n}'
+2026-06-23 10:06:47.464 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1970.5 | query="Do your prices include registration, insurance, road tax, and all additional charges, or are they just ex-showroom prices?"
+2026-06-23 10:06:47.465 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:06:47.499 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=33.0 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Objection Handling
+2026-06-23 10:06:47.501 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "NO_MATCH"\n}'
+2026-06-23 10:06:48.465 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=964.6 | answer_len=752 | fallback_used=true
+[Stage Trace] End generate_assist_response: active_stage=Objection Handling
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking for clarification on what the prices include, which relates to their previous concern about pricing."\n  ],\n  "reason": "The current turn is a follow-up question regarding the specifics of pricing, which is still within the same topic of pricing concerns."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer continues to express concerns about pricing, which is still within the objection handling phase."\n  ],\n  "reason": "The current turn is a follow-up question related to pricing concerns, maintaining the same functional focus on objection handling.",\n  "is_topic_only_change": true,\n  "active_topic": '
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "I understand your concern about pricing. Our prices are transparent and include registration, insurance, and road tax, so there are no hidden fees. Additionally, I can share testimonials from satisfied customers who appreciated our clear pricing structure.",\n  "reason": "This addresses the customer\'s pricing concerns directly and reinforces trust by providing testimonials.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:06:59.717 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=16183.5
+2026-06-23 10:06:59.718 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=16185.6
 
 --- Processing Turn 15: Worker ---
 Text: We can help with that.
-2026-06-22 15:12:42.819 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:42.829 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:42.830 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:42.830 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:42.835 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a continuation of the previous topic regarding pricing concerns."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:12:49.532 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6701.4
-2026-06-22 15:12:49.533 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6703.1
+2026-06-23 10:06:59.795 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:06:59.826 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:06:59.826 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:06:59.829 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:06:59.847 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "pricing concerns",\n  "new_topic": "NA",\n  "topic_confidence": 0.1,\n  "status": "same_topic",\n  "evidence": [\n    "Worker\'s response is a continuation of addressing pricing concerns."\n  ],\n  "reason": "The current turn does not introduce a new topic but continues to address the customer\'s pricing concerns."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn continues to address the customer\'s pricing concerns."\n  ],\n  "reason": "The conversation remains focused on handling objections related to pricing, with no functional shift.",\n  "is_topic_only_change": true,\n  "active_topic": "pricing concerns",\n  "next_stage_guidance": ""\n}'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "I understand your concerns about pricing. Let me share some testimonials from satisfied customers who appreciated our transparent pricing structure. Additionally, I can explain how our prices include all necessary fees, ensuring you know the total cost upfront.",\n    "reason": "Providing testimonials and reiterating the benefits of our transparent pricing will help build trust and address the customer\'s concerns effectively.",\n    "conf'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:07:13.598 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=13769.0
+2026-06-23 10:07:13.599 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=13772.6
 
 --- Processing Turn 16: Customer ---
 Text: Suppose I find a better deal from another dealer. Am I required to buy through the dealer connected with CarDekho?
-2026-06-22 15:12:49.548 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:49.564 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:49.564 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:49.565 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:49.569 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:12:49.578 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-23 10:07:13.613 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:07:13.633 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:07:13.634 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:07:13.635 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:07:13.645 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Suppose I find a better deal from another dealer. Am I required to buy through the dealer connected with CarDekho?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is asking about the requirement to buy through a specific dealer, which involves knowledge about policies or rules related to CarDekho\'s services."\n}'
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=rag_answer
+2026-06-23 10:07:16.223 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
 [GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "If I find a better deal from another dealer, am I obligated to purchase through the dealer associated with CarDekho?",\n  "product": null\n}'
-2026-06-22 15:12:50.743 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1165.2 | query="If I find a better deal from another dealer, am I obligated to purchase through the dealer associated with CarDekho?"
-2026-06-22 15:12:50.745 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:12:50.768 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=22.8 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:12:50.769 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "No, you are not required to buy through the dealer connected with CarDekho. You are free to negotiate and purchase from any dealer of your choice."\n}'
-2026-06-22 15:12:52.689 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1919.6 | answer_len=146 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "pricing concerns",\n  "new_topic": "dealer choice",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer asks about buying from another dealer.",\n    "This introduces a new concern regarding dealer selection."\n  ],\n  "reason": "The customer\'s question shifts the focus from pricing concerns to the choice of dealer."\n}'
-[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific features or deals are you looking for from a dealer that would influence your decision?",\n    "reason": "This question helps to understand the customer\'s priorities and preferences in choosing a dealer, which can guide further discussion.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+2026-06-23 10:07:17.532 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1309.6 | query="If I find a better deal from another dealer, am I obligated to purchase through the dealer associated with CarDekho?"
+2026-06-23 10:07:17.534 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:07:17.577 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=42.4 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Objection Handling
+2026-06-23 10:07:17.581 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "No, you are not obligated to buy through the dealer connected with CarDekho. You are free to negotiate and purchase from any dealer of your choice."\n}'
+2026-06-23 10:07:19.745 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=2165.4 | answer_len=147 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Objection Handling
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "pricing concerns",\n  "new_topic": "dealer choice",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer asks about obligation to buy from a specific dealer.",\n    "This question introduces a new concern regarding dealer choice."\n  ],\n  "reason": "The customer\'s inquiry about whether they are required to buy through a specific dealer indicates a shift to a new topic regarding dealer choice."\n}'
+[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "What specific features or benefits are you looking for in a dealer that would influence your decision?",\n    "reason": "This question helps to understand the customer\'s priorities and concerns regarding dealer choice, allowing for tailored advice.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.75,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The customer continues to express concerns about pricing and dealer options."\n  ],\n  "reason": "The conversation remains focused on handling objections related to pricing and dealer choices.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:12:58.126 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8561.5
-2026-06-22 15:12:58.127 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8562.9
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "It\'s great that you\'re considering all your options! Just to reassure you, many of our users have found better deals through our platform, and we encourage you to negotiate. Plus, we provide transparent pricing with no hidden charges, ensuring you get the best deal possible. Would you like to see some testimonials from satisfied customers?",\n    "reason": "This pitch addresses the customer\'s concern about dealer choice while reinforcing'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:07:34.443 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=20807.3
+2026-06-23 10:07:34.443 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=20809.3
 
 --- Processing Turn 17: Worker ---
 Text: Not at all.
-2026-06-22 15:12:58.148 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:12:58.162 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:12:58.162 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:12:58.163 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:12:58.167 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+2026-06-23 10:07:34.469 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:07:34.484 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:07:34.484 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:07:34.484 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:07:34.491 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a simple confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "current_stage": "Objection Handling",\n  "confidence": 0.5,\n  "status": "same_stage",\n  "stage_change_evidence": [],\n  "reason": "The current turn does not indicate a functional shift; it continues the objection handling phase.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:13:01.611 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3447.8
-2026-06-22 15:13:01.611 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3449.5
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "I understand your concern about dealer choice. Just to reassure you, CarDekho is an independent marketplace, and you are free to negotiate and buy from any dealer you prefer. Many of our users have found great deals this way. Would you like to hear some testimonials from satisfied customers?",\n    "reason": "This pitch addresses the customer\'s concern about dealer choice and reinforces the independence of CarDekho, while also offering s'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:07:45.421 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=10935.8
+2026-06-23 10:07:45.422 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=10937.9
 
 --- Processing Turn 18: Customer ---
 Text: I also have an old WagonR which I want to sell before buying the new car.
-2026-06-22 15:13:01.623 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:01.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:01.636 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:01.637 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:01.642 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:13:01.649 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+2026-06-23 10:07:45.434 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:07:45.452 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:07:45.453 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:07:45.453 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:07:45.461 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'I also have an old WagonR which I want to sell before buying the new car.'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer asked if the quoted prices included registration, insurance, and road tax, which requires knowledge retrieval about pricing details."\n}'
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=rag_answer
+2026-06-23 10:07:47.074 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
 [GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I want to sell my old WagonR before buying a new car. Can you assist me with the selling process?",\n  "product": null\n}'
-2026-06-22 15:13:02.945 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1295.9 | query="I want to sell my old WagonR before buying a new car. Can you assist me with the selling process?"
-2026-06-22 15:13:02.948 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:13:02.968 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=19.5 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:13:02.969 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can list your old WagonR for free on our platform and get an instant AI-based valuation of your car. This will help you reach millions of potential buyers directly."\n}'
-2026-06-22 15:13:04.774 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1804.8 | answer_len=168 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": true,\n  "previous_topic": "dealer choice",\n  "new_topic": "selling old car",\n  "topic_confidence": 0.9,\n  "status": "changed",\n  "evidence": [\n    "Customer mentioned wanting to sell an old WagonR before buying a new car."\n  ],\n  "reason": "The customer introduced a new concern about selling their old car, which is a distinct topic from dealer choice."\n}'
-[GROQ RAW RESPONSE] schema=QuestionAgentOutput raw='{\n  "properties": {\n    "should_ask_question": true,\n    "question": "Have you already considered how much you want to sell your WagonR for?",\n    "reason": "This question helps gauge the customer\'s expectations for the sale of their old car, which is relevant to their current situation of selling before buying a new car.",\n    "confidence": 0.9\n  },\n  "title": "QuestionAgentOutput",\n  "type": "object"\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  }\n}'
-2026-06-22 15:13:10.321 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=8684.3
-2026-06-22 15:13:10.322 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=8685.5
+2026-06-23 10:07:50.195 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=3120.8 | query="I want to sell my old WagonR before buying a new car. Can you assist me with the selling process?"
+2026-06-23 10:07:50.196 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:07:50.228 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=30.6 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Objection Handling
+2026-06-23 10:07:50.231 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can list your old WagonR for free on our platform and get an instant AI-based valuation. This connects you directly with potential buyers, ensuring a smooth selling process."\n}'
+2026-06-23 10:07:51.815 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1585.4 | answer_len=177 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Objection Handling
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer mentioned selling an old car before buying a new one, which relates to dealer choice."\n  ],\n  "reason": "The customer\'s statement about selling their old WagonR is still related to the topic of dealer choice and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.75,\n  "status": "same_stage",\n  "stage_change_evidence": [],\n  "reason": "The current turn continues to address the customer\'s concerns about the car buying process without shifting the functional focus of the conversation.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
+[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "You can list your old WagonR for free on our platform and get an instant AI-based valuation. This will help you understand its worth and connect you with potential buyers easily. Plus, many customers have successfully sold their cars through us, ensuring a smooth process.",\n  "reason": "This addresses the customer\'s need to sell their old car before purchasing a new one and provides reassurance through testimonials of successful sales.",\n  "confidence": 0.9\n'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:08:03.248 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=17795.0
+2026-06-23 10:08:03.249 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=17796.3
 
 --- Processing Turn 19: Worker ---
 Text: Sure.
-2026-06-22 15:13:10.346 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:10.359 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:10.360 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:10.360 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:10.366 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+2026-06-23 10:08:03.284 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:08:03.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:08:03.301 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:08:03.302 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:08:03.310 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation and does not introduce a new topic."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.5,\n  "status": "same_stage",\n  "stage_change_evidence": [],\n  "reason": "The current turn is a simple acknowledgment and does not indicate a functional shift in the conversation.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:13:13.491 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3130.2
-2026-06-22 15:13:13.492 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3131.8
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "To help you feel more confident, let me share some testimonials from customers who successfully sold their old cars through us and found great deals on new ones. Plus, I can provide you with data on how our platform ensures you get the best prices and options.",\n    "reason": "Providing testimonials and data will reinforce the value of using CarDekho and address any lingering concerns about the process.",\n    "confidence": 0.85\n  },\n  "'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:08:12.488 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9185.8
+2026-06-23 10:08:12.489 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9187.8
 
 --- Processing Turn 20: Customer ---
 Text: Do you purchase used cars yourselves, or do you connect me with buyers?
-2026-06-22 15:13:13.502 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:13.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:13.518 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:13.519 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:13.523 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:13:16.353 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Does CarDekho purchase used cars directly, or do they connect customers with buyers for selling their vehicles?",\n  "product": null\n}'
-2026-06-22 15:13:17.978 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1624.9 | query="Does CarDekho purchase used cars directly, or do they connect customers with buyers for selling their vehicles?"
-2026-06-22 15:13:17.979 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:13:17.995 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=15.1 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:13:17.996 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho connects you with buyers for selling your vehicle; they do not purchase used cars directly."\n}'
-2026-06-22 15:13:19.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1289.4 | answer_len=100 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is still discussing the selling of their old car."\n  ],\n  "reason": "The current turn is a follow-up question related to the previous topic of selling the old car."\n}'
+2026-06-23 10:08:12.507 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:08:12.556 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:08:12.560 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:08:12.562 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:08:12.571 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Router Trace] Router input text: 'Do you purchase used cars yourselves, or do you connect me with buyers?'
+[GROQ RAW RESPONSE] schema=RouterOutput raw='{\n  "is_informational_question": true,\n  "reason": "The customer is asking about the process of purchasing used cars, specifically whether the company buys them directly or connects them with buyers, which requires knowledge retrieval."\n}'
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=rag_answer
+2026-06-23 10:08:20.235 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
+[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Does CarDekho purchase used cars directly, or do they connect customers with buyers for selling their used cars?",\n  "product": null\n}'
+2026-06-23 10:08:21.785 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1550.3 | query="Does CarDekho purchase used cars directly, or do they connect customers with buyers for selling their used cars?"
+2026-06-23 10:08:21.787 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
+2026-06-23 10:08:21.858 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=70.4 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
+[Stage Trace] Start generate_assist_response: active_stage=Objection Handling
+2026-06-23 10:08:21.862 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
+[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "CarDekho connects you directly with buyers for selling your used car."\n}'
+2026-06-23 10:08:22.886 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1024.7 | answer_len=69 | fallback_used=false
+[Stage Trace] End generate_assist_response: active_stage=Objection Handling
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about the process of selling their old car, which relates to dealer choice."\n  ],\n  "reason": "The current turn continues the discussion about how the customer can sell their used car, which is still within the context of dealer choice."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [],\n  "reason": "The current turn continues to address the customer\'s concerns about dealer choice, which is still within the objection handling phase.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:13:23.091 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=9572.4
-2026-06-22 15:13:23.092 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=9573.4
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "properties": {\n    "should_pitch": true,\n    "pitch": "CarDekho connects you with buyers for your used car, ensuring a smooth selling process. Many satisfied customers have successfully sold their cars through our platform, benefiting from our AI-based valuation tool that helps set a fair price. Would you like to hear some testimonials?",\n    "reason": "Providing testimonials and reiterating the benefits of using CarDekho will help build trust and address any lingering concerns about the se'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:08:31.265 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=18702.1
+2026-06-23 10:08:31.266 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=18706.2
 
 --- Processing Turn 21: Worker ---
 Text: We have options for that.
-2026-06-22 15:13:23.110 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:23.120 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:23.120 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:23.120 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:23.124 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Worker mentioned options for selling the old car."\n  ],\n  "reason": "The current turn continues the discussion about selling the old car without introducing a new topic."\n}'
+2026-06-23 10:08:31.300 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
+2026-06-23 10:08:31.317 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
+2026-06-23 10:08:31.317 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
+2026-06-23 10:08:31.317 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
+[Stage Trace] Start ingest_turn: active_stage=Objection Handling
+2026-06-23 10:08:31.326 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
+[Stage Trace] End ingest_turn: active_stage=Objection Handling route=context_only
+[Stage Trace] Start run_post_rag_intelligence: active_stage=Objection Handling
+[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "dealer choice",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn continues to address the previous topic of dealer choice without introducing a new customer concern or discussion theme."\n}'
+[GROQ RAW RESPONSE] schema=StageChangeOutput raw='{\n  "stage_changed": false,\n  "previous_stage": "Objection Handling",\n  "new_stage": "Objection Handling",\n  "confidence": 0.8,\n  "status": "same_stage",\n  "stage_change_evidence": [\n    "The current turn continues to address the customer\'s concerns about dealer options."\n  ],\n  "reason": "The conversation remains focused on handling objections related to dealer choice.",\n  "is_topic_only_change": true,\n  "active_topic": "dealer choice",\n  "next_stage_guidance": ""\n}'
 [GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:13:26.621 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3500.3
-2026-06-22 15:13:26.621 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3501.4
-
---- Processing Turn 22: Customer ---
-Text: How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me.
-2026-06-22 15:13:26.635 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:26.646 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:26.647 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:26.647 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:26.650 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:13:26.656 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "How can I determine the fair market value for my old WagonR to ensure I am not underpaid when selling it?",\n  "product": null\n}'
-2026-06-22 15:13:28.125 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1469.5 | query="How can I determine the fair market value for my old WagonR to ensure I am not underpaid when selling it?"
-2026-06-22 15:13:28.127 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:13:28.147 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=19.7 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:13:28.148 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "You can get an instant AI-based valuation of your WagonR on our platform, which provides an accurate, fair market valuation based on various factors like make, model, year, and current market demand. This ensures you receive a transparent, data-driven price."\n}'
-2026-06-22 15:13:29.767 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1619.2 | answer_len=258 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about the value of their old car, which relates to selling it."\n  ],\n  "reason": "The customer is still discussing the selling of their old car, seeking assurance on its value."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:13:33.364 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6717.0
-2026-06-22 15:13:33.365 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6718.2
-
---- Processing Turn 23: Worker ---
-Text: That’s understandable.
-2026-06-22 15:13:33.391 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:33.402 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:33.402 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:33.403 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:33.407 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of understanding and does not introduce a new topic."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:13:36.527 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=3124.6
-2026-06-22 15:13:36.528 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=3125.8
-
---- Processing Turn 24: Customer ---
-Text: What factors are actually considered while calculating my car’s value?
-2026-06-22 15:13:36.544 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:36.557 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:36.557 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:36.557 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:36.561 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:13:36.567 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "What factors are considered when calculating the value of my car?",\n  "product": null\n}'
-2026-06-22 15:13:37.832 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1265.2 | query="What factors are considered when calculating the value of my car?"
-2026-06-22 15:13:37.834 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:13:37.858 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=22.9 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:13:37.860 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "The value of your car is calculated based on factors such as make, model, year, variant, mileage, city, and current market demand, using an AI-based valuation tool."\n}'
-2026-06-22 15:13:39.346 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1486.1 | answer_len=164 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is asking about factors affecting car value, which relates to selling their old car."\n  ],\n  "reason": "The inquiry is a clarification related to the previous topic of selling the old car."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  }\n}'
-2026-06-22 15:13:43.285 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6727.8
-2026-06-22 15:13:43.286 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6728.7
-
---- Processing Turn 25: Worker ---
-Text: Several factors are considered.
-2026-06-22 15:13:43.320 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:43.329 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:43.330 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:43.330 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:43.334 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "The worker\'s response about several factors being considered is a continuation of the discussion about the valuation of the old car."\n  ],\n  "reason": "The current turn does not introduce a new customer concern or topic; it elaborates on the existing topic of selling the old car."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:13:51.278 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7946.8
-2026-06-22 15:13:51.278 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7948.8
-
---- Processing Turn 26: Customer ---
-Text: Depending on the resale value, I may still need a loan for the remaining amount.
-2026-06-22 15:13:51.296 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:51.312 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:51.313 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:51.313 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:51.319 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:13:51.327 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "I may need a loan for the remaining amount after considering the resale value of my old car. What options do you have for loans?",\n  "product": null\n}'
-2026-06-22 15:13:52.591 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1263.6 | query="I may need a loan for the remaining amount after considering the resale value of my old car. What options do you have for loans?"
-2026-06-22 15:13:52.593 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:13:52.632 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=38.0 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:13:52.634 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "Rupyy facilitates used car loans typically starting from Rs 50,000 up to the full value of the car, with loan tenures ranging from 12 to 84 months. Interest rates vary based on your CIBIL score, income, and the bank\'s policy. You can apply online for a personalized quote."\n}'
-2026-06-22 15:13:54.434 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1800.4 | answer_len=272 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is discussing the financial implications of selling their old car.",\n    "The mention of needing a loan relates back to the topic of selling the old car."\n  ],\n  "reason": "The current turn continues to discuss the financial aspects related to selling the old car."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  }\n}'
-2026-06-22 15:13:57.933 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6619.7
-2026-06-22 15:13:57.934 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6621.2
-
---- Processing Turn 27: Worker ---
-Text: We can definitely assist.
-2026-06-22 15:13:57.958 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:13:57.970 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:13:57.970 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:13:57.971 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:13:57.974 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [],\n  "reason": "The current turn is a confirmation of assistance regarding the previous topic of selling the old car."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "covered_items_updates": {}\n}'
-2026-06-22 15:14:00.791 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=2820.7
-2026-06-22 15:14:00.793 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=2822.2
-
---- Processing Turn 28: Customer ---
-Text: Is the loan application completely online, or will I have to visit a bank branch?
-2026-06-22 15:14:00.810 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:14:00.827 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:14:00.828 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:14:00.828 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:14:00.835 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-2026-06-22 15:14:00.845 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_started
-[GROQ RAW RESPONSE] schema=RewriteQuestion raw='{\n  "rewriten_question": "Is the loan application process for the loan completely online, or will I need to visit a bank branch?",\n  "product": null\n}'
-2026-06-22 15:14:02.115 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=enrichment_completed | duration_ms=1269.4 | query="Is the loan application process for the loan completely online, or will I need to visit a bank branch?"
-2026-06-22 15:14:02.117 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_started
-2026-06-22 15:14:02.138 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=retrieval_completed | duration_ms=20.5 | chunks=3 | filter_product= | provider=advanced | mode=hybrid
-2026-06-22 15:14:02.141 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_started
-[GROQ RAW RESPONSE] schema=QueryResponse raw='{\n  "answer": "The loan application process is fully digital, with no paperwork or branch visits required."\n}'
-2026-06-22 15:14:03.445 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=final_generation_completed | duration_ms=1304.1 | answer_len=91 | fallback_used=false
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Customer is inquiring about the loan application process, which is related to selling their old car."\n  ],\n  "reason": "The inquiry about the loan application is still connected to the customer\'s intent to sell their old car and potentially finance a new one."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  }\n}'
-2026-06-22 15:14:07.556 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=6726.7
-2026-06-22 15:14:07.557 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=6729.1
-
---- Processing Turn 29: Worker ---
-Text: Mostly online.
-2026-06-22 15:14:07.585 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_started
-2026-06-22 15:14:07.598 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=transcript_persist_completed
-2026-06-22 15:14:07.598 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_submitted
-2026-06-22 15:14:07.599 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_started | thread=asyncio_0
-2026-06-22 15:14:07.603 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_started
-[GROQ RAW RESPONSE] schema=TopicChangeOutput raw='{\n  "topic_changed": false,\n  "previous_topic": "selling old car",\n  "new_topic": "NA",\n  "topic_confidence": 0.0,\n  "status": "same_topic",\n  "evidence": [\n    "Current turn discusses the loan application process related to selling the old car."\n  ],\n  "reason": "The current turn is a clarification about the loan application process, which is still related to the topic of selling the old car."\n}'
-[GROQ RAW RESPONSE] schema=ChecklistExtractionOutput raw='{\n  "properties": {\n    "covered_items_updates": {}\n  },\n  "title": "ChecklistExtractionOutput",\n  "type": "object"\n}'
-2026-06-22 15:14:12.575 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=4976.1
-2026-06-22 15:14:12.576 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=4977.4
+[GROQ RAW RESPONSE] schema=StagePitchOutput raw='{\n  "should_pitch": true,\n  "pitch": "We can provide you with testimonials from satisfied customers who have successfully sold their cars through our platform. Additionally, let me highlight the benefits of using CarDekho for your used car sale, including our AI-based valuation tool that ensures you get a fair price.",\n  "reason": "This will help build trust and reinforce the advantages of using CarDekho, addressing any lingering concerns about the selling process.",\n  "confidence": 0.9\n}'
+[Stage Trace] End run_post_rag_intelligence: active_stage=Objection Handling
+2026-06-23 10:08:39.196 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_worker_completed | thread=asyncio_0 | duration_ms=7878.6
+2026-06-23 10:08:39.197 | [APITiming] | call_id=test_sequential_env_session | chunk_id=0 | turn_id=0 | event=langgraph_to_thread_completed | duration_ms=7880.1
 
 ✅ JSON output saved to cardekho.json

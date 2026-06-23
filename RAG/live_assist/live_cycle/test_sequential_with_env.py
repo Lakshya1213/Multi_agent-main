@@ -62,19 +62,19 @@ async def main():
     {"speaker": "Worker", "text": "Sure."},
 
     {"speaker": "Customer", "text": "Do you purchase used cars yourselves, or do you connect me with buyers?"},
-    {"speaker": "Worker", "text": "We have options for that."},
+    {"speaker": "Worker", "text": "We have options for that."}
 
-    {"speaker": "Customer", "text": "How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me."},
-    {"speaker": "Worker", "text": "That’s understandable."},
+    # {"speaker": "Customer", "text": "How do I know whether I’m getting the right value for my old car? I don’t want someone to underpay me."},
+    # {"speaker": "Worker", "text": "That’s understandable."},
 
-    {"speaker": "Customer", "text": "What factors are actually considered while calculating my car’s value?"},
-    {"speaker": "Worker", "text": "Several factors are considered."},
+    # {"speaker": "Customer", "text": "What factors are actually considered while calculating my car’s value?"},
+    # {"speaker": "Worker", "text": "Several factors are considered."},
 
-    {"speaker": "Customer", "text": "Depending on the resale value, I may still need a loan for the remaining amount."},
-    {"speaker": "Worker", "text": "We can definitely assist."},
+    # {"speaker": "Customer", "text": "Depending on the resale value, I may still need a loan for the remaining amount."},
+    # {"speaker": "Worker", "text": "We can definitely assist."},
 
-    {"speaker": "Customer", "text": "Is the loan application completely online, or will I have to visit a bank branch?"},
-    {"speaker": "Worker", "text": "Mostly online."}
+    # {"speaker": "Customer", "text": "Is the loan application completely online, or will I have to visit a bank branch?"},
+    # {"speaker": "Worker", "text": "Mostly online."}
 
     # {"speaker": "Customer", "text": "Which banks do you work with? I’d like to compare interest rates."},
     # {"speaker": "Worker", "text": "We have multiple banking partners."},

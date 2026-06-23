@@ -44,6 +44,11 @@ class QuestionAgentOutput(BaseModel):
     confidence: float = 0.0
 
 
+class RouterOutput(BaseModel):
+    is_informational_question: bool = False
+    reason: str = ""
+
+
 class StageChangeOutput(BaseModel):
     stage_changed: bool = False
     previous_stage: str = NA
@@ -120,6 +125,7 @@ def context_payload(
         "active_stage": active_stage or NA,
         "active_topic": active_topic or NA,
         "configured_stages": _json(configured_stages),
+        "configured_stage_hint": _json(configured_stages),
         "configured_topics": _json(configured_topics),
         "configured_checklist": _json(configured_checklist),
     }
@@ -140,7 +146,7 @@ Core rules:
 * Call purpose should describe why this call is happening in plain business language.
 * Call stage should describe the current functional phase of the call: what this part of the conversation is trying to accomplish.
 * Configured Stage Hint should be a broad list of possible stages that may occur in this call type based on the detected call purpose.
-* If an optional configured stage hint is provided, use it as guidance only. Do not force-fit the current stage into it unless the evidence supports it.
+* CRITICAL: If an optional configured stage hint is provided, you MUST select the current stage ONLY from that list. Do NOT invent new stage names or use generic names that are not in that list.
 * If no configured stages are provided, infer a broad, reusable stage label.
 * Keep stage labels generic and industry-agnostic.
 * Do not create product-specific, company-specific, or topic-level stage names.
@@ -500,7 +506,7 @@ Core rules:
 * A topic is what is being discussed. Do not mark a stage change only because the topic changed.
 * Use the current accepted stage as the anchor.
 * Change stage only when the current turn or recent conversation shows a clear functional shift.
-* If configured stage hints are provided, use them as guidance, but do not force-fit the call into them.
+* CRITICAL: If configured stage hints are provided, you MUST select the new stage ONLY from that list. Do NOT invent new stage names or use generic names that are not in that list.
 * If configured stage hints are not provided, infer a broad, reusable stage label from the conversation.
 * Prefer stable stage tracking over frequent stage changes.
 * Do not over-specialize stage names. Use broad labels that can work across industries.
@@ -775,6 +781,10 @@ STAGE_PITCH_USER_PROMPT = """
 ## Current Topic
 {active_topic}
 
+## Checklist Progress for New Stage
+Covered Items: {covered_items}
+Missing Items: {missing_items}
+
 ## Current Turn
 Speaker: {speaker}
 Text: {turn_text}
@@ -791,7 +801,7 @@ Text: {turn_text}
 ## Retrieved Knowledge Snippets
 {rag_context}
 
-Generate advisor guidance for moving the call forward in the new stage.
+Generate advisor guidance for moving the call forward in the new stage, focusing on covering the remaining missing checklist items.
 
 Return JSON only.
 """.strip()

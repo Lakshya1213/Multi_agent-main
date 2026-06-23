@@ -33,8 +33,10 @@ from live_assist.live_cycle.intelligence.lifecycle import (
     StageChangeOutput,
     StagePitchOutput,
     TopicChangeOutput,
+    RouterOutput,
     context_payload,
     na_checklist,
+    _json,
 )
 from live_assist.live_cycle.intelligence.checklist import update_checklist
 from live_assist.live_cycle.intelligence.defaults import DEFAULT_MUST_COVER_BY_STAGE, DEFAULT_STAGE_ORDER
@@ -297,13 +299,33 @@ def _format_conversation_turns(turns: list[dict[str, str]]) -> str:
 
 def ingest_turn(state: LiveAssistState) -> dict[str, Any]:
     started_at = time.perf_counter()
+    print(f"[Stage Trace] Start ingest_turn: active_stage={state.active_stage}")
     api_timing(state.session_id, "langgraph_started", chunk_id=state.chunk_id, turn_id=state.turn_id)
     speaker = state.speaker or Speaker.UNKNOWN.value
     text = (state.turn_text or state.question or "").strip()
     last_5_turns = [dict(turn) for turn in state.last_5_turns]
     conversation_turn_count = state.conversation_turn_count
 
-    should_generate = state.manual_question or speaker == Speaker.CUSTOMER.value
+    should_generate = False
+    if state.manual_question:
+        should_generate = True
+    elif speaker == Speaker.CUSTOMER.value:
+        # Check if this customer turn is an informational question that requires RAG retrieval
+        try:
+            import time as _time
+            print(f"[Router Trace] Router input text: '{text}'")
+            router_decision = _invoke_intelligence(
+                RouterOutput,
+                "You are a routing agent that decides whether a customer statement is a direct question seeking information that requires looking up knowledge/rules.",
+                f"Customer statement: {text}\nRunning summary of the call: {state.running_summary}\nTimestamp: {_time.time()}\n\nDecide if this turn is an informational question requiring knowledge retrieval/lookup. Return is_informational_question as true if yes, or false if it is just a greeting, sharing of preference details (like budget, experience, horizon), answering the advisor's question, or expressing general confusion/discovery."
+            )
+            should_generate = router_decision.is_informational_question
+            debug_log(f"[Router decision] question={text} is_informational={should_generate} reason={router_decision.reason}")
+        except Exception as e:
+            # Fallback to true on exception to be safe
+            debug_log(f"[Router Error] Failed to classify turn, falling back to RAG: {e}")
+            should_generate = True
+
     route = "rag_answer" if should_generate else "context_only"
 
     if text and not state.manual_question:
@@ -337,6 +359,7 @@ def ingest_turn(state: LiveAssistState) -> dict[str, Any]:
         duration_ms=(time.perf_counter() - started_at) * 1000,
         text=text,
     )
+    print(f"[Stage Trace] End ingest_turn: active_stage={state.active_stage} route={route}")
     return {
         "turn_text": text,
         "question": state.question or text,
@@ -473,6 +496,7 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
     purpose_status = str(stored_state.get("purpose_status") or state.purpose_status or "not_started")
     purpose_confidence = float(stored_state.get("purpose_confidence") or state.purpose_confidence or 0.0)
     active_stage = str(stored_state.get("active_stage") or state.active_stage or "NA")
+    print(f"[Stage Trace] Start run_post_rag_intelligence: active_stage={active_stage}")
     previous_stage = active_stage
     stage_status = str(stored_state.get("stage_status") or state.stage_status or "not_started")
     stage_confidence = float(stored_state.get("stage_confidence") or state.stage_confidence or 0.0)
@@ -557,27 +581,39 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                     and _accepted(purpose_stage.call_purpose)
                     and _accepted(purpose_stage.stage_hint)
                 ):
-                    call_purpose = purpose_stage.call_purpose
-                    purpose_status = "accepted"
-                    purpose_confidence = purpose_stage.purpose_confidence
-                    active_stage = purpose_stage.stage_hint
-                    stage_status = "accepted"
-                    stage_confidence = purpose_stage.stage_confidence
-                    stage_reason = purpose_stage.reason
-                    stage_evidence = list(purpose_stage.evidence or [])
-                    stage_history.append(
-                        {
-                            "turn": state.conversation_turn_count,
-                            "stage": active_stage,
-                            "confidence": stage_confidence,
-                            "reason": purpose_stage.reason,
-                        }
-                    )
-                    intelligence_status = "initial_purpose_stage_accepted"
-                else:
-                    purpose_status = "insufficient_evidence"
-                    stage_status = "insufficient_evidence"
-                    intelligence_status = "initial_purpose_stage_insufficient"
+                    # Ensure the initial stage hint is valid if configured_stages is provided
+                    matched_stage = None
+                    if configured_stages:
+                        for s in configured_stages:
+                            if s.lower() == purpose_stage.stage_hint.lower():
+                                matched_stage = s
+                                break
+                    else:
+                        matched_stage = purpose_stage.stage_hint
+
+                    if matched_stage:
+                        call_purpose = purpose_stage.call_purpose
+                        purpose_status = "accepted"
+                        purpose_confidence = purpose_stage.purpose_confidence
+                        active_stage = matched_stage
+                        stage_status = "accepted"
+                        stage_confidence = purpose_stage.stage_confidence
+                        stage_reason = purpose_stage.reason
+                        stage_evidence = list(purpose_stage.evidence or [])
+                        stage_history.append(
+                            {
+                                "turn": state.conversation_turn_count,
+                                "stage": active_stage,
+                                "confidence": stage_confidence,
+                                "reason": purpose_stage.reason,
+                            }
+                        )
+                        intelligence_status = "initial_purpose_stage_accepted"
+                    else:
+                        print(f"[Stage Trace] Rejected invalid initial stage hint: {purpose_stage.stage_hint}")
+                        purpose_status = "insufficient_evidence"
+                        stage_status = "insufficient_evidence"
+                        intelligence_status = "initial_purpose_stage_insufficient"
                 intelligence_events.append(
                     {
                         "type": intelligence_status,
@@ -717,30 +753,52 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                         call_purpose=call_purpose,
                         active_stage=active_stage,
                         active_topic=current_topic,
+                        stage_history=_json(stage_history),
                     ),
                 )
                 if (
-                    stage_change.status == "changed"
-                    and stage_change.stage_changed
+                    (stage_change.status in ("changed", "stage_changed") or stage_change.stage_changed)
                     and stage_change.confidence >= settings.stage_change_threshold
                     and _accepted(stage_change.new_stage)
                 ):
-                    previous_stage = active_stage
-                    active_stage = stage_change.new_stage
-                    stage_confidence = stage_change.confidence
-                    stage_status = "accepted"
-                    stage_reason = stage_change.reason
-                    stage_evidence = list(stage_change.evidence or [])
-                    stage_history.append(
-                        {
-                            "turn": state.conversation_turn_count,
-                            "stage": active_stage,
-                            "previous_stage": previous_stage,
-                            "confidence": stage_confidence,
-                            "reason": stage_change.reason,
-                        }
-                    )
-                    intelligence_status = "stage_changed"
+                    # Ensure the new stage is valid if configured_stages is provided
+                    matched_stage = None
+                    if configured_stages:
+                        for s in configured_stages:
+                            if s.lower() == stage_change.new_stage.lower():
+                                matched_stage = s
+                                break
+                    else:
+                        matched_stage = stage_change.new_stage
+
+                    if matched_stage:
+                        previous_stage = active_stage
+                        active_stage = matched_stage
+                        stage_confidence = stage_change.confidence
+                        stage_status = "accepted"
+                        stage_reason = stage_change.reason
+                        stage_evidence = list(stage_change.evidence or [])
+                        stage_history.append(
+                            {
+                                "turn": state.conversation_turn_count,
+                                "stage": active_stage,
+                                "previous_stage": previous_stage,
+                                "confidence": stage_confidence,
+                                "reason": stage_change.reason,
+                            }
+                        )
+                        intelligence_status = "stage_changed"
+                    else:
+                        print(f"[Stage Trace] Rejected invalid stage transition to: {stage_change.new_stage}")
+                        intelligence_events.append(
+                            {
+                                "type": "stage_same",
+                                "text": active_stage,
+                                "confidence": stage_change.confidence,
+                                "reason": f"Rejected transition to invalid stage '{stage_change.new_stage}'.",
+                                "metadata": stage_change.model_dump(),
+                            }
+                        )
                 else:
                     intelligence_events.append(
                         {
@@ -752,6 +810,9 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                         }
                     )
         except Exception as exc:
+            import traceback
+            print(f"[INTELLIGENCE ERROR] Exception in post-RAG intelligence: {exc}")
+            traceback.print_exc()
             intelligence_status = "intelligence_failed"
             intelligence_events.append(
                 {
@@ -823,8 +884,29 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                 }
             )
 
-    # Run Stage Pitch Agent if the stage transitioned on this turn
-    if active_stage != previous_stage and _accepted(active_stage):
+    # Run Checklist Updates
+    if _accepted(active_stage):
+        must_cover = configured_checklist.get(active_stage) or DEFAULT_MUST_COVER_BY_STAGE.get(active_stage, [])
+        checklist_status_by_stage = stored_state.get("checklist_status_by_stage") or {}
+        if not isinstance(checklist_status_by_stage, dict):
+            checklist_status_by_stage = {}
+        existing_status = checklist_status_by_stage.get(active_stage)
+        
+        checklist = update_checklist(
+            stage=active_stage,
+            transcript=state.turn_text or state.question or "",
+            speaker=state.speaker or "",
+            existing_status=existing_status,
+            must_cover_items=must_cover,
+            checklist_questions=playbook.get("checklist_questions"),
+        )
+        checklist_status_by_stage[active_stage] = checklist.get("final_status") or {}
+    else:
+        checklist_status_by_stage = {}
+        checklist = na_checklist("NA")
+
+    # Run Stage Pitch Agent (Call Driver) to generate guidance for the current stage on every turn
+    if _accepted(active_stage):
         try:
             pitch = _invoke_intelligence(
                 StagePitchOutput,
@@ -836,6 +918,8 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                     previous_stage=previous_stage,
                     new_stage=active_stage,
                     active_topic=current_topic,
+                    covered_items=_json(checklist.get("covered_items", [])),
+                    missing_items=_json(checklist.get("missing_items", [])),
                 ),
             )
             if pitch.should_pitch and pitch.pitch and pitch.confidence >= 0.65:
@@ -863,27 +947,6 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
                 f"[Stage Pitch Agent Error] call={session_id} error={type(exc).__name__}: {str(exc)}"
             )
 
-    # Run Checklist Updates
-    if _accepted(active_stage):
-        must_cover = configured_checklist.get(active_stage) or DEFAULT_MUST_COVER_BY_STAGE.get(active_stage, [])
-        checklist_status_by_stage = stored_state.get("checklist_status_by_stage") or {}
-        if not isinstance(checklist_status_by_stage, dict):
-            checklist_status_by_stage = {}
-        existing_status = checklist_status_by_stage.get(active_stage)
-        
-        checklist = update_checklist(
-            stage=active_stage,
-            transcript=state.turn_text or state.question or "",
-            speaker=state.speaker or "",
-            existing_status=existing_status,
-            must_cover_items=must_cover,
-            checklist_questions=playbook.get("checklist_questions"),
-        )
-        checklist_status_by_stage[active_stage] = checklist.get("final_status") or {}
-    else:
-        checklist_status_by_stage = {}
-        checklist = na_checklist("NA")
-
     new_state = {
         "call_purpose": call_purpose,
         "purpose_status": purpose_status,
@@ -903,8 +966,10 @@ def run_post_rag_intelligence(state: LiveAssistState) -> dict[str, Any]:
         "last_intelligence_turn": state.conversation_turn_count,
         "stage_history": stage_history,
         "topic_history": topic_history,
+        "call_driver_guidance": call_driver,
     }
     playbook_store.save_call_state(user_id, session_id, new_state)
+    print(f"[Stage Trace] End run_post_rag_intelligence: active_stage={active_stage}")
     return {
         "call_role": str(playbook.get("role", "")),
         "call_objective": str(playbook.get("objective", "")),
@@ -1178,6 +1243,7 @@ def _knowledge_fallback_answer(state: LiveAssistState) -> str:
 
 def generate_assist_response(state: LiveAssistState) -> dict[str, Any]:
     started_at = time.perf_counter()
+    print(f"[Stage Trace] Start generate_assist_response: active_stage={state.active_stage}")
     api_timing(state.session_id, "final_generation_started", chunk_id=state.chunk_id, turn_id=state.turn_id)
     if state.rag_fallback_query_used and state.rag_top_chunks:
         final_answer = _knowledge_fallback_answer(state)
@@ -1191,6 +1257,7 @@ def generate_assist_response(state: LiveAssistState) -> dict[str, Any]:
             answer_len=len(final_answer),
             fallback_used="true",
         )
+        print(f"[Stage Trace] End generate_assist_response: active_stage={state.active_stage}")
         return {
             "answer": final_answer,
             "generation_duration_ms": generation_duration_ms,
@@ -1220,6 +1287,7 @@ def generate_assist_response(state: LiveAssistState) -> dict[str, Any]:
             answer_len=8,
         )
         debug_log("Final generation | duration_ms=0.0 | answer_len=8")
+        print(f"[Stage Trace] End generate_assist_response: active_stage={state.active_stage}")
         return {
             "answer": "NO_MATCH",
             "generation_duration_ms": 0.0,
@@ -1287,6 +1355,7 @@ def generate_assist_response(state: LiveAssistState) -> dict[str, Any]:
             fallback_used="false",
             error=type(exc).__name__,
         )
+        print(f"[Stage Trace] End generate_assist_response: active_stage={state.active_stage}")
         return {
             "answer": "",
             "generation_duration_ms": generation_duration_ms,
@@ -1347,6 +1416,7 @@ def generate_assist_response(state: LiveAssistState) -> dict[str, Any]:
                 },
             },
         )
+    print(f"[Stage Trace] End generate_assist_response: active_stage={state.active_stage}")
     return {
         "answer": final_answer,
         "generation_duration_ms": generation_duration_ms,
